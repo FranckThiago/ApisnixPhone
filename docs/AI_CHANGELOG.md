@@ -6,14 +6,16 @@ Demande de Franck : `CallbackForm` dans le calendrier du haut (date, heure,
 numéro, nom, note ; personnel ou groupe), modification et suppression. L’alerte
 d’un rappel suit désormais son heure : reporté ou modifié, il est annoncé de
 nouveau. Pas de changement serveur. 405 tests, typage, lint, build ; parcours
-vérifié en démonstration (1440 et 375 px). Non publié. Manuels non modifiés.
+vérifié en démonstration (1440 et 375 px). Publié le 30 novembre à 12:33:22 Douala,
+release `20261130-calendrier`. Manuels non modifiés.
 
 ## Date, heure et calendrier dans la barre du haut — 30 novembre 2026
 
 Demande de Franck : `TopbarCalendar` entre la recherche et la ligne, cliquable,
 avec les rappels personnels à faire par jour (`callbacksByDay`, testé). FR/EN/ES.
 405 tests, typage, lint, build ; vérifié en démonstration à 375, 768, 1024 et
-1440 px, clair et sombre. Non publié. Manuels clients non modifiés.
+1440 px, clair et sombre. Publié le 30 novembre à 12:33:22 Douala,
+release `20261130-calendrier`. Manuels clients non modifiés.
 
 ## Messages d’échec courts dans ApisnixPhone — 30 novembre 2026
 

@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Date, calendrier et rappels manuels — 30 novembre 2026
+
+Release active **`20261130-calendrier`**, source `6ec49a0`, depuis
+**12:33:22 Douala** sur Hermes, sur accord explicite de Franck : date et heure
+dans la barre du haut, calendrier des rappels, saisie par l’agent. Build live
+isolé avec `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,
+`main-z5Y-bKyJ.js` et `main-B_60dhvS.css` changent. Archive sans `._*`, SHA-256
+`b7ad9676f2b2b3aa74b7daef173ae1ed0f74913e1c36702ad3c31edf5fe25ecd`.
+405 tests, typage, lint, build ; fichiers servis vérifiés en HTTPS, page publique
+sans erreur console. Pas essayé sur une ligne réelle. Sauvegarde :
+`/root/apisnix-phone-backups/20261130-calendrier/`. Retour : repointer
+`current` sur **20261130-textes-courts**.
+
 ## Messages d’échec courts — 30 novembre 2026
 
-Release active **`20261130-textes-courts`**, source `fd30d1d`, depuis
+Release **`20261130-textes-courts`** (remplacée le 30 novembre à 12:33:22), source `fd30d1d`, depuis
 **11:59:30 Douala** sur Hermes, sur accord explicite de Franck : une phrase,
 « Réessayez. », puis le code SIP. Build live isolé avec
 `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,
