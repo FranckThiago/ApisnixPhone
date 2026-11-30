@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Messages d’échec courts — 30 novembre 2026
+
+Release active **`20261130-textes-courts`**, source `fd30d1d`, depuis
+**11:59:30 Douala** sur Hermes, sur accord explicite de Franck : une phrase,
+« Réessayez. », puis le code SIP. Build live isolé avec
+`VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,
+`main-C9QsDXO_.js` et `main-C7P6QKO9.css` changent. Archive sans `._*`, SHA-256
+`a4f050ff835ddde687e92577c04e81dc3442c70f0dc0320596195489c3ef28be`.
+404 tests, typage, lint, build ; fichiers servis vérifiés en HTTPS. Pas essayé
+sur un appel réel. Sauvegarde :
+`/root/apisnix-phone-backups/20261130-textes-courts/`. Retour : repointer
+`current` sur **20261130-causes-deduites**.
+
 ## Causes Q.850 déduites ignorées — 30 novembre 2026
 
-Release active **`20261130-causes-deduites`**, source `d8d2da1`, depuis
+Release **`20261130-causes-deduites`** (remplacée le 30 novembre à 11:59:30), source `d8d2da1`, depuis
 **11:40:56 Douala** sur Hermes, sur accord explicite de Franck : 404 prudent,
 403/21 neutre, 480/19 de nouveau rapproché du journal. Build live isolé avec
 `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html` et

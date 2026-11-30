@@ -6,7 +6,8 @@ Demande de Franck : comme Agent CRM, une phrase, « Réessayez. », puis « Code
 SIP … » sur sa ligne, en FR/EN/ES (carte d’appel et détail du journal, `pre-line`).
 Refus d’horaires sans « Réessayez », APX-CREDIT inchangé ; messages de connexion
 non modifiés. 404 tests, typage, lint, build ; vérifié sur le banc de
-diagnostics. Non publié. Manuels clients non modifiés.
+diagnostics. Publié le 30 novembre à 11:59:30 Douala, release
+`20261130-textes-courts`. Manuels clients non modifiés.
 
 ## Causes Q.850 déduites ignorées dans ApisnixPhone — 30 novembre 2026
 
