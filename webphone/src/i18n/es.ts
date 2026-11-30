@@ -829,93 +829,93 @@ export const es: Record<MessageKey, string> = {
   'sip.micKept': '{reason} Se sigue usando el micrófono anterior.',
   'sip.outputFailed': 'Estos auriculares no se pueden seleccionar; se usa la salida del sistema.',
   'sip.creditExhausted': 'APX-CREDIT — crédito agotado o insuficiente. Contacte con su administrador para recargar la cuenta. (SIP {status})',
-  "sip.callLimit": "El servidor indica un límite de llamadas simultáneas. Finalice una llamada o inténtelo más tarde. (SIP {status})",
-  'sip.noRates': 'SIP {status} — el operador no tiene una tarifa para este destino.',
-  'sip.noRoute': 'SIP {status} — el operador no tiene una ruta para este destino.',
-  'sip.routePolicy': 'SIP {status} — llamada bloqueada por una regla de enrutamiento del operador.',
-  'sip.consentNeeded': 'SIP {status} — el operador indica que se requiere autorización para llamar a este destino.',
-  'sip.470': 'SIP 470 — llamada rechazada por la ruta telefónica.',
-  'sip.402': 'SIP 402 Payment Required — el servidor requiere un pago. Contacte con su administrador.',
-  "sip.403": "Llamada no autorizada por el servidor. No se ha indicado el motivo exacto; contacte con su administrador. (SIP {status})",
-  "sip.404": "Destino no encontrado en esta ruta. Compruebe el número y el prefijo; este rechazo no demuestra que el número esté fuera de servicio. (SIP {status})",
-  "sip.480": "Destino temporalmente no disponible. No se ha indicado un motivo más preciso; inténtelo más tarde. (SIP {status})",
-  "sip.486": "El servidor clasificó la llamada como ocupada. Inténtelo más tarde. (SIP {status})",
-  "sip.488": "Parámetros de audio rechazados. El servidor no aceptó el medio o el códec; contacte con su administrador. (SIP {status})",
-  "sip.503": "Servicio o capacidad telefónica no disponible. Inténtelo más tarde; este código por sí solo no identifica la causa. (SIP {status})",
+  "sip.callLimit": "El servidor indica un límite de llamadas simultáneas.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.noRates": "El operador no tiene una tarifa para este destino.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.noRoute": "El operador no tiene una ruta para este destino.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.routePolicy": "Llamada bloqueada por una regla de enrutamiento del operador.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.consentNeeded": "El operador indica que se requiere autorización para llamar a este destino.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.470": "Llamada rechazada por la ruta telefónica.\nVuelva a intentarlo.\nCódigo: SIP 470",
+  "sip.402": "El servidor requiere un pago.\nVuelva a intentarlo.\nCódigo: SIP 402",
+  "sip.403": "Llamada no autorizada por el servidor.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.404": "Destino no encontrado en esta ruta.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.480": "Destino temporalmente no disponible.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.486": "El servidor clasificó la llamada como ocupada.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.488": "Parámetros de audio rechazados.\nVuelva a intentarlo.\nCódigo: SIP {status}",
+  "sip.503": "Servicio o capacidad telefónica no disponible.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.400": "Solicitud de llamada no válida. Compruebe el número; si persiste, contacte con su administrador. (SIP {status})",
+  "sip.400": "Solicitud de llamada no válida.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.401": "Autenticación de llamada rechazada. Reconecte la línea; si persiste, contacte con su administrador. (SIP {status})",
+  "sip.401": "Autenticación de llamada rechazada.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.408": "Se agotó el tiempo de respuesta al establecer la llamada. Inténtelo más tarde. (SIP {status})",
+  "sip.408": "Se agotó el tiempo de respuesta al establecer la llamada.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.410": "Destino retirado o número cambiado según el servidor. Compruebe los datos del contacto. (SIP {status})",
+  "sip.410": "Destino retirado o número cambiado según el servidor.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.430": "La conexión telefónica del destinatario no está disponible. Inténtelo más tarde. (SIP {status})",
+  "sip.430": "La conexión telefónica del destinatario no está disponible.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.481": "Sesión de llamada no encontrada en el servidor. Vuelva a llamar. (SIP {status})",
+  "sip.481": "Sesión de llamada no encontrada en el servidor.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.482": "Se detectó un bucle de enrutamiento. Contacte con su administrador para comprobar la ruta telefónica. (SIP {status})",
+  "sip.482": "Se detectó un bucle de enrutamiento.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.484": "Número incompleto o formato rechazado. Compruebe su longitud y prefijo. (SIP {status})",
+  "sip.484": "Número incompleto o formato rechazado.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.485": "El destino es ambiguo para el servidor. Compruebe el número o la extensión. (SIP {status})",
+  "sip.485": "El destino es ambiguo para el servidor.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.487": "El intento de llamada se canceló antes de ser atendido. (SIP {status})",
+  "sip.487": "El intento de llamada se canceló antes de ser atendido.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.491": "Ya hay otra operación de llamada en curso. Espere un momento y vuelva a intentarlo. (SIP {status})",
+  "sip.491": "Ya hay otra operación de llamada en curso.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.500": "Error interno del servidor telefónico. Vuelva a intentarlo; si persiste, contacte con su administrador. (SIP {status})",
+  "sip.500": "Error interno del servidor telefónico.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.501": "El servidor no admite esta función de llamada. Contacte con su administrador. (SIP {status})",
+  "sip.501": "El servidor no admite esta función de llamada.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.502": "Fallo de la pasarela del operador. Vuelva a intentarlo; si persiste, contacte con su administrador. (SIP {status})",
+  "sip.502": "Fallo de la pasarela del operador.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.504": "El siguiente operador no respondió a tiempo. Inténtelo más tarde. (SIP {status})",
+  "sip.504": "El siguiente operador no respondió a tiempo.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.603": "Llamada rechazada por el destinatario o su red. Inténtelo más tarde o utilice otro medio de contacto. (SIP {status})",
+  "sip.603": "Llamada rechazada por el destinatario o su red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.other": "La llamada falló con un código no reconocido. Comunique este código a su administrador. (SIP {status})",
+  "sip.other": "La llamada falló con un código no reconocido.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.busy": "El servidor clasificó la llamada como ocupada. Inténtelo más tarde. (SIP {status})",
+  "sip.busy": "El servidor clasificó la llamada como ocupada.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.notResponding": "La red indicó que el terminal llamado no responde. Inténtelo más tarde. (SIP {status})",
+  "sip.notResponding": "La red indicó que el terminal llamado no responde.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.noAnswer": "Sin respuesta según la red. Se agotó el tiempo de espera; vuelva a llamar más tarde. (SIP {status})",
+  "sip.noAnswer": "Sin respuesta según la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.absent": "Abonado ausente o terminal no localizable según la red. Inténtelo más tarde. (SIP {status})",
+  "sip.absent": "Abonado ausente o terminal no localizable según la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.rejected": "Llamada rechazada por la red o el destinatario. El servidor no precisó el motivo. (SIP {status})",
+  "sip.rejected": "Llamada rechazada por la red o el destinatario.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.unallocated": "La red indicó un número no asignado. Compruebe el número y el prefijo. (SIP {status})",
+  "sip.unallocated": "La red indicó un número no asignado.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.numberChanged": "La red indica que el número ha cambiado. Compruebe los datos del contacto. (SIP {status})",
+  "sip.numberChanged": "La red indica que el número ha cambiado.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.destinationDown": "Destino fuera de servicio según la red. Inténtelo más tarde. (SIP {status})",
+  "sip.destinationDown": "Destino fuera de servicio según la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.invalidNumber": "La red indicó un formato de número no válido. Compruebe su longitud y prefijo. (SIP {status})",
+  "sip.invalidNumber": "La red indicó un formato de número no válido.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.capacity": "Sin canales disponibles o congestión de red según el servidor. Espere y vuelva a intentarlo. (SIP {status})",
+  "sip.capacity": "Sin canales disponibles o congestión de red según el servidor.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.networkDown": "Red telefónica fuera de servicio según el servidor. Inténtelo más tarde. (SIP {status})",
+  "sip.networkDown": "Red telefónica fuera de servicio según el servidor.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.temporaryNetwork": "Fallo temporal de la red telefónica. Inténtelo más tarde. (SIP {status})",
+  "sip.temporaryNetwork": "Fallo temporal de la red telefónica.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.serviceDenied": "Servicio telefónico no autorizado para esta llamada según la red. Contacte con su administrador. (SIP {status})",
+  "sip.serviceDenied": "Servicio telefónico no autorizado para esta llamada según la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.mediaUnavailable": "La capacidad de audio solicitada no está disponible en la red. Contacte con su administrador. (SIP {status})",
+  "sip.mediaUnavailable": "La capacidad de audio solicitada no está disponible en la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.incompatible": "Equipos o parámetros de audio incompatibles según la red. Contacte con su administrador. (SIP {status})",
+  "sip.incompatible": "Equipos o parámetros de audio incompatibles según la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.timeout": "Se agotó el tiempo de establecimiento de la llamada en la red. Inténtelo más tarde. (SIP {status})",
+  "sip.timeout": "Se agotó el tiempo de establecimiento de la llamada en la red.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.callingHours": "Llamada rechazada fuera del horario permitido por el operador. Inténtelo en el horario autorizado. (SIP {status})",
+  "sip.callingHours": "Llamada rechazada fuera del horario permitido por el operador.\nCódigo: SIP {status}",
 
-  "sip.destinationDenied": "Destino explícitamente bloqueado por el operador. Contacte con su administrador para comprobar los destinos permitidos. (SIP {status})",
+  "sip.destinationDenied": "Destino explícitamente bloqueado por el operador.\nVuelva a intentarlo.\nCódigo: SIP {status}",
 
-  "sip.serverBusy": "El servidor clasificó la llamada como ocupada. Inténtelo más tarde. (SIP 480)",
+  "sip.serverBusy": "El servidor clasificó la llamada como ocupada.\nVuelva a intentarlo.\nCódigo: SIP 480",
 
-  "sip.serverNoAnswer": "Sin respuesta: el servidor clasificó esta llamada como no atendida. Vuelva a llamar más tarde. (SIP 480)",
+  "sip.serverNoAnswer": "Sin respuesta: el servidor clasificó esta llamada como no atendida.\nVuelva a intentarlo.\nCódigo: SIP 480",
 
   // Demonstration data
   'demo.teamAbidjan': 'Equipo Abiyán',

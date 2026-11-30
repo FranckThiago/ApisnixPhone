@@ -6,7 +6,9 @@ Sources : `webphone/src/telephony/callDiagnostics.ts`, contrôleur SIP,
 
 ## Contrat
 
-Un échec affiche un motif lisible, une action utile et le code SIP reçu. Le
+Un échec affiche une phrase courte, « Réessayez. », puis le code SIP reçu sur sa
+propre ligne, comme Agent CRM (30 novembre 2026). Sans « Réessayez » : refus
+d’horaires ; APX-CREDIT inchangé. Le
 même diagnostic reste dans l’historique observé du téléphone. Le texte libre
 opérateur n’est jamais affiché, enregistré ou journalisé par cette fonction.
 Le code générique ne permet pas de déduire une restriction commerciale.

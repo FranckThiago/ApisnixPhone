@@ -61,3 +61,17 @@ describe('call diagnostics from explicit server evidence', () => {
     expect(reject(504).failure).toBe(t('sip.504', { status: 504 }));
   });
 });
+
+describe('short failure texts, as in the agent screen', () => {
+  it('shows one sentence, a retry and the code in every language', () => {
+    for (const [lang, text] of [
+      ['fr', 'Destination introuvable sur cette route.\nRéessayez.\nCode : SIP 404'],
+      ['en', 'Destination not found on this route.\nTry again.\nCode: SIP 404'],
+      ['es', 'Destino no encontrado en esta ruta.\nVuelva a intentarlo.\nCódigo: SIP 404'],
+    ] as const) { setLanguage(lang); expect(reject(404).failure).toBe(text); }
+  });
+  it('never suggests an immediate retry outside calling hours or without credit', () => {
+    expect(reject(403, '', 'Outside allowed calling hours').failure).not.toMatch(/Réessayez/);
+    expect(reject(403, '', 'Insufficient Balance').failure).toMatch(/^APX-CREDIT/);
+  });
+});

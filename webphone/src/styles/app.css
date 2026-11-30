@@ -416,6 +416,7 @@ input[type=range] { accent-color: var(--brand); }
 .annonce-maj { border-left-color: #7c5cd6; background: #f5f1ff; }
 :root[data-theme='dark'] .annonce-maj { border-left-color: #a99cff; background: #1d1a3f; }
 .annonce-alerte { border-left-color: var(--danger); background: var(--danger-soft); }
+.call-failure, .detail-failure dd { white-space: pre-line; } /* Reason, retry, then the code on its own line (Franck, 30 Nov 2026). */
 .call-failure { padding: 11px 13px; border-radius: 12px; background: var(--danger-soft); border: 1px solid color-mix(in srgb, var(--danger) 50%, transparent); color: var(--text); font-weight: 600; font-size: 13px; text-align: left; }
 .toast-danger { border-left-color: var(--danger); } .toast-success { border-left-color: var(--green); }
 

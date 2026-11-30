@@ -207,7 +207,7 @@ export function Journal({ lineHistory, onSeen }: { lineHistory: ReturnType<typeo
                             <dd className={call.did ? 'mono' : 'muted'}>{call.did ? describeNumber(call.did, 'inbound').display : t('detail.didUnknown')}</dd></div>}
                           <div className="detail-start"><dt><CalendarDays size={13} aria-hidden="true" />{t('detail.start')}</dt><dd>{t('detail.startValue', { day: formatDay(call.startedAt), time: formatTime(call.startedAt) })}</dd></div>
                           <div><dt>{t('detail.outcome')}</dt><dd><span className={`detail-outcome detail-outcome-${call.outcome}`}>{outcomeLabel(call.outcome)}</span></dd></div>
-                          {call.failure && <div><dt>{t('detail.diagnostic')}</dt><dd>{call.failure}</dd></div>}
+                          {call.failure && <div className="detail-failure"><dt>{t('detail.diagnostic')}</dt><dd>{call.failure}</dd></div>}
                           <div className="detail-duration"><dt><Clock3 size={13} aria-hidden="true" />{t('detail.talk')}</dt><dd>{seconds ? formatDuration(seconds) : '—'}</dd></div>
                         </dl>
                         {scope === 'device' && <div className="tags" role="group" aria-label={t('detail.tags')}>
