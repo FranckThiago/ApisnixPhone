@@ -1,5 +1,12 @@
 # Journal des changements
 
+## Calendrier ApisnixPhone au style d’Agent CRM — 30 novembre 2026
+
+Demande de Franck : grand titre, « ‹ Aujourd’hui › », six semaines avec les jours
+voisins (`calendarGrid`, testé), jour courant bleu, fond blanc et jaune (nuit :
+bleu marine). Points et rappels inchangés. 406 tests, typage, lint, build ;
+vérifié en démonstration (clair, sombre, 375 px). Non publié. Manuels non modifiés.
+
 ## Rappels saisis à la main dans le calendrier — 30 novembre 2026
 
 Demande de Franck : `CallbackForm` dans le calendrier du haut (date, heure,

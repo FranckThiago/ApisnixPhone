@@ -248,6 +248,7 @@ export const fr = {
   'demo.bannerTitle': 'Démonstration',
   'demo.bannerText': 'Données fictives · aucun appel réel, aucun microphone utilisé',
   'topbar.search': 'Un contact, un numéro, une action…',
+  'calendar.eyebrow': 'Calendrier',
   'calendar.open': 'Calendrier des rappels — {date}',
   'calendar.title': 'Calendrier des rappels',
   'calendar.count': 'Rappels à faire : {count}',

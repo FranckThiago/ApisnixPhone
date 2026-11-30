@@ -250,6 +250,7 @@ export const en: Record<MessageKey, string> = {
   'demo.bannerTitle': 'Demonstration',
   'demo.bannerText': 'Sample data · no real call, no microphone used',
   'topbar.search': 'A contact, a number, an action…',
+  'calendar.eyebrow': 'Calendar',
   'calendar.open': 'Callback calendar — {date}',
   'calendar.title': 'Callback calendar',
   'calendar.count': 'Callbacks to do: {count}',

@@ -2,7 +2,7 @@ import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Pencil, Plus, Trash2, 
 import { useEffect, useId, useRef, useState } from 'react';
 import { useApp, useData } from '../../app/AppContext';
 import { useNow } from '../../app/clock';
-import { calendarDays, callbacksByDay, toLocalInput } from '../../domain/callbacks';
+import { calendarGrid, callbacksByDay, toLocalInput } from '../../domain/callbacks';
 import { formatDay, formatTime } from '../../domain/format';
 import type { Callback } from '../../domain/types';
 import { dateFormat, useI18n } from '../../i18n';
@@ -69,22 +69,24 @@ function CalendarPanel({ id, now, editing, setEditing, onClose }: { id: string; 
         <CallbackForm key={editing === 'new' ? 'new' : editing.id} day={selected} callback={editing === 'new' ? undefined : editing}
           onCancel={() => setEditing(null)} onSavedGroup={() => { setView('callbacks'); onClose(); }} onSaved={day => { setEditing(null); setSelected(day); setMonth(day.slice(0, 7)); }} />
       ) : (<>
-      <div className="scheduler-month">
-        <button type="button" className="icon-button" aria-label={t('scheduler.previousMonth')} onClick={() => changeMonth(-1)}><ChevronLeft size={18} /></button>
-        <b aria-live="polite">{dateFormat({ month: 'long', year: 'numeric' }).format(monthStart)}</b>
-        <button type="button" className="icon-button" aria-label={t('scheduler.nextMonth')} onClick={() => changeMonth(1)}><ChevronRight size={18} /></button>
-        <button type="button" className="icon-button danger" aria-label={t('action.close')} title={t('action.close')} onClick={onClose}><X size={18} /></button>
+      <header className="calendar-head">
+        <div><small>{t('calendar.eyebrow')}</small><h2 aria-live="polite">{dateFormat({ month: 'long', year: 'numeric' }).format(monthStart)}</h2></div>
+        <button type="button" className="calendar-square calendar-close" aria-label={t('action.close')} title={t('action.close')} onClick={onClose}><X size={17} /></button>
+      </header>
+      <div className="calendar-nav">
+        <button type="button" className="calendar-square" aria-label={t('scheduler.previousMonth')} title={t('scheduler.previousMonth')} onClick={() => changeMonth(-1)}><ChevronLeft size={18} /></button>
+        <button type="button" className="calendar-today" onClick={() => { setSelected(today); setMonth(today.slice(0, 7)); }}>{t('day.today')}</button>
+        <button type="button" className="calendar-square" aria-label={t('scheduler.nextMonth')} title={t('scheduler.nextMonth')} onClick={() => changeMonth(1)}><ChevronRight size={18} /></button>
       </div>
-      <div className="scheduler-days">
-        {Array.from({ length: 7 }, (_, day) => <span key={day} className="scheduler-weekday" aria-hidden="true">{dateFormat({ weekday: 'short' }).format(new Date(2026, 0, 5 + day))}</span>)}
-        {calendarDays(month).map((day, index) => {
-          if (!day) return <span key={`blank-${index}`} />;
+      <div className="calendar-grid">
+        {Array.from({ length: 7 }, (_, day) => <span key={day} className="calendar-weekday" aria-hidden="true">{dateFormat({ weekday: 'short' }).format(new Date(2026, 0, 5 + day)).replace('.', '')}</span>)}
+        {calendarGrid(month).map(day => {
           const due = byDay.get(day) ?? [];
           const label = dateFormat({ dateStyle: 'full' }).format(new Date(`${day}T12:00`));
           return <button key={day} type="button" aria-pressed={day === selected} aria-current={day === today ? 'date' : undefined}
-            className={due.some(callback => callback.dueAt <= now) ? 'has-late' : due.length ? 'has-due' : undefined}
+            className={[day.slice(0, 7) === month ? '' : 'outside', due.some(callback => callback.dueAt <= now) ? 'has-late' : due.length ? 'has-due' : ''].join(' ').trim() || undefined}
             aria-label={due.length ? `${label} — ${t('calendar.count', { count: due.length })}` : label}
-            onClick={() => setSelected(day)}>{Number(day.slice(8))}</button>;
+            onClick={() => { setSelected(day); setMonth(day.slice(0, 7)); }}>{Number(day.slice(8))}</button>;
         })}
       </div>
       <div className="calendar-list">
@@ -101,7 +103,7 @@ function CalendarPanel({ id, now, editing, setEditing, onClose }: { id: string; 
             </li>
           ))}</ul>
         )}
-        {selected >= today && <button type="button" className="primary" onClick={() => setEditing('new')}><Plus size={16} /> {t('calendar.new')}</button>}
+        {selected >= today && <button type="button" className="calendar-new" onClick={() => setEditing('new')}><Plus size={16} /> {t('calendar.new')}</button>}
         <button type="button" className="ghost" onClick={() => { setView('callbacks'); onClose(); }}>{t('calendar.all')}</button>
       </div>
       </>)}

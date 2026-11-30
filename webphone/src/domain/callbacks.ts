@@ -83,3 +83,12 @@ export function calendarDays(month: string): Array<string | null> {
     return day > 0 && day <= count ? `${month}-${String(day).padStart(2, '0')}` : null;
   });
 }
+
+/** Six full Monday-first weeks around a month, with the neighbouring days, as in the agent screen calendar. */
+export function calendarGrid(month: string): string[] {
+  const first = new Date(`${month}-01T12:00`);
+  if (!/^\d{4}-\d{2}$/.test(month) || !Number.isFinite(first.getTime())) return [];
+  const offset = (first.getDay() + 6) % 7;
+  return Array.from({ length: 42 }, (_, index) =>
+    toLocalInput(new Date(first.getFullYear(), first.getMonth(), index - offset + 1, 12).getTime()).slice(0, 10));
+}

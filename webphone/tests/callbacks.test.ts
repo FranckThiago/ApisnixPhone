@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDays, callbacksByDay, groupCallbacks, isUrgentCallback, parseCallbackMoment, quickOptions, toLocalInput } from '../src/domain/callbacks';
+import { calendarDays, calendarGrid, callbacksByDay, groupCallbacks, isUrgentCallback, parseCallbackMoment, quickOptions, toLocalInput } from '../src/domain/callbacks';
 import { DataStore } from '../src/storage/DataStore';
 
 describe('callbacks', () => {
@@ -76,5 +76,15 @@ describe('callbacksByDay', () => {
     const entry = (id: string, when: string, doneAt?: number) => ({ id, number: '1', dueAt: at(when), createdAt: 0, doneAt });
     const days = callbacksByDay([entry('late', '2026-11-30T23:59'), entry('next', '2026-12-01T00:00'), entry('early', '2026-11-30T08:00'), entry('done', '2026-11-30T09:00', 1)]);
     expect([...days].map(([day, list]) => [day, list.map(item => item.id)])).toEqual([['2026-11-30', ['early', 'late']], ['2026-12-01', ['next']]]);
+  });
+});
+
+describe('calendarGrid', () => {
+  it('always shows six Monday-first weeks with the neighbouring days', () => {
+    const grid = calendarGrid('2026-11');
+    expect([grid.length, grid[0], grid[6], grid[35], grid.at(-1)]).toEqual([42, '2026-10-26', '2026-11-01', '2026-11-30', '2026-12-06']);
+    expect(calendarGrid('2027-02')[0]).toBe('2027-02-01');
+    expect(new Set(calendarGrid('2026-03')).size).toBe(42);
+    expect(calendarGrid('x')).toEqual([]);
   });
 });
