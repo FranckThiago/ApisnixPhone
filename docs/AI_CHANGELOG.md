@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Rappels saisis à la main dans le calendrier — 30 novembre 2026
+
+Demande de Franck : `CallbackForm` dans le calendrier du haut (date, heure,
+numéro, nom, note ; personnel ou groupe), modification et suppression. L’alerte
+d’un rappel suit désormais son heure : reporté ou modifié, il est annoncé de
+nouveau. Pas de changement serveur. 405 tests, typage, lint, build ; parcours
+vérifié en démonstration (1440 et 375 px). Non publié. Manuels non modifiés.
+
 ## Date, heure et calendrier dans la barre du haut — 30 novembre 2026
 
 Demande de Franck : `TopbarCalendar` entre la recherche et la ligne, cliquable,

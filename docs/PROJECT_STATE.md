@@ -399,7 +399,11 @@ Entre la recherche et l’état de la ligne : date et heure de l’appareil, com
 l’écran agent (longue avec secondes, courte, ou icône seule selon la place). Un
 clic ouvre le mois ; un point jaune marque les jours avec rappels personnels à
 faire, rouge si l’un est en retard ; le jour choisi liste heure, nom, numéro et
-note. Lecture seule ; les rappels de groupe n’y figurent pas.
+note. « Nouveau rappel » : date, heure, numéro, nom et note saisis par l’agent,
+personnel ou groupe si l’équipe l’a (`CallbackForm`) ; modification et
+suppression des rappels personnels. Les rappels de groupe ne figurent pas dans
+le calendrier : après enregistrement, la page Rappels s’ouvre. Un rappel reporté
+ou modifié est annoncé à sa nouvelle heure.
 
 ## Rappels urgents en rouge et calendrier allégé — 27 novembre 2026
 

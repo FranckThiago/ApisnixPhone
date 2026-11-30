@@ -87,8 +87,10 @@ function Workspace() {
   const dueCallbacks = callbacks.filter(callback => !callback.doneAt && callback.dueAt <= now);
   useEffect(() => {
     for (const callback of dueCallbacks) {
-      if (announced.current.has(callback.id)) continue;
-      announced.current.add(callback.id);
+      // By moment too: a callback put off or edited is announced again at its new time.
+      const alert = `${callback.id}:${callback.dueAt}`;
+      if (announced.current.has(alert)) continue;
+      announced.current.add(alert);
       // Already late when the page opened: the badge is enough, no burst of alerts.
       if (now - callback.dueAt > 90_000) continue;
       const label = callback.name ?? callback.number;

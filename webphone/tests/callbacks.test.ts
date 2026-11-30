@@ -49,6 +49,8 @@ describe('callbacks', () => {
     groups = groupCallbacks(store.getSnapshot().callbacks, now);
     expect([groups.overdue.length, groups.today.length, groups.upcoming.length, groups.done.length]).toEqual([0, 0, 1, 2]);
     const later = groups.upcoming[0]!;
+    store.updateCallback(later.id, { number: '0033199000000', name: 'Edited', note: undefined });
+    expect(store.getSnapshot().callbacks.find(item => item.id === later.id)).toMatchObject({ number: '0033199000000', name: 'Edited', dueAt: later.dueAt });
     store.updateCallback(later.id, { dueAt: now - 1 });
     expect(groupCallbacks(store.getSnapshot().callbacks, now).overdue).toHaveLength(1);
     store.removeCallback(later.id);

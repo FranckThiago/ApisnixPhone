@@ -1,52 +1,60 @@
-import { CalendarDays, ChevronLeft, ChevronRight, Clock3, X } from 'lucide-react';
+import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useApp, useData } from '../../app/AppContext';
 import { useNow } from '../../app/clock';
 import { calendarDays, callbacksByDay, toLocalInput } from '../../domain/callbacks';
 import { formatDay, formatTime } from '../../domain/format';
+import type { Callback } from '../../domain/types';
 import { dateFormat, useI18n } from '../../i18n';
+import { CallbackForm } from './CallbackForm';
+
+/** What the panel edits: nothing, a new callback, or an existing one. */
+type Editing = null | 'new' | Callback;
 
 /** Date and time of the device in the top bar, as in the agent screen; a click opens the month and its callbacks. */
 export function TopbarCalendar() {
   const { t } = useI18n();
   const now = useNow();
   const [open, setOpen] = useState(false);
+  const [editing, setEditing] = useState<Editing>(null);
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
 
   useEffect(() => {
     if (!open) return;
-    const outside = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
+    // Nothing typed is lost to a stray click, and Escape leaves the form before the calendar.
+    const outside = (event: PointerEvent) => { if (!editing && !root.current?.contains(event.target as Node)) setOpen(false); };
     const escape = (event: KeyboardEvent) => {
       if (event.key !== 'Escape') return;
+      if (editing) return setEditing(null);
       setOpen(false);
       trigger.current?.focus();
     };
     document.addEventListener('pointerdown', outside);
     document.addEventListener('keydown', escape);
     return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
-  }, [open]);
+  }, [open, editing]);
 
   const fullDate = dateFormat({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
   return (
     <div className="topbar-date" ref={root}>
       {/* The label leaves the ticking time out, so a screen reader is not interrupted every second. */}
       <button type="button" ref={trigger} className="topbar-clock" aria-expanded={open} aria-controls={open ? panelId : undefined}
-        aria-label={t('calendar.open', { date: fullDate })} title={t('calendar.open', { date: fullDate })} onClick={() => setOpen(!open)}>
+        aria-label={t('calendar.open', { date: fullDate })} title={t('calendar.open', { date: fullDate })} onClick={() => { setEditing(null); setOpen(!open); }}>
         <CalendarDays size={17} aria-hidden="true" />
         <span className="clock-long">{fullDate} · {dateFormat({ hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now)}</span>
         <span className="clock-short">{dateFormat({ weekday: 'short', day: 'numeric', month: 'short' }).format(now)} · {formatTime(now)}</span>
       </button>
-      {open && <CalendarPanel id={panelId} now={now} onClose={() => setOpen(false)} />}
+      {open && <CalendarPanel id={panelId} now={now} editing={editing} setEditing={setEditing} onClose={() => { setEditing(null); setOpen(false); }} />}
     </div>
   );
 }
 
-function CalendarPanel({ id, now, onClose }: { id: string; now: number; onClose(): void }) {
+function CalendarPanel({ id, now, editing, setEditing, onClose }: { id: string; now: number; editing: Editing; setEditing(next: Editing): void; onClose(): void }) {
   const { t } = useI18n();
   const { callbacks } = useData();
-  const { setView } = useApp();
+  const { setView, store } = useApp();
   const today = toLocalInput(now).slice(0, 10);
   const [selected, setSelected] = useState(today);
   const [month, setMonth] = useState(today.slice(0, 7));
@@ -57,6 +65,10 @@ function CalendarPanel({ id, now, onClose }: { id: string; now: number; onClose(
 
   return (
     <section id={id} className="calendar-panel" role="dialog" aria-label={t('calendar.title')}>
+      {editing ? (
+        <CallbackForm key={editing === 'new' ? 'new' : editing.id} day={selected} callback={editing === 'new' ? undefined : editing}
+          onCancel={() => setEditing(null)} onSavedGroup={() => { setView('callbacks'); onClose(); }} onSaved={day => { setEditing(null); setSelected(day); setMonth(day.slice(0, 7)); }} />
+      ) : (<>
       <div className="scheduler-month">
         <button type="button" className="icon-button" aria-label={t('scheduler.previousMonth')} onClick={() => changeMonth(-1)}><ChevronLeft size={18} /></button>
         <b aria-live="polite">{dateFormat({ month: 'long', year: 'numeric' }).format(monthStart)}</b>
@@ -82,11 +94,17 @@ function CalendarPanel({ id, now, onClose }: { id: string; now: number; onClose(
             <li key={callback.id} className={callback.dueAt <= now ? 'late' : ''}>
               <span className="calendar-time"><Clock3 size={14} aria-hidden="true" />{formatTime(callback.dueAt)}</span>
               <span><b>{callback.name ?? callback.number}</b>{callback.name && <small>{callback.number}</small>}{callback.note && <small>{callback.note}</small>}</span>
+              <span className="calendar-actions">
+                <button type="button" className="icon-button" aria-label={t('calendar.edit')} title={t('calendar.edit')} onClick={() => setEditing(callback)}><Pencil size={15} /></button>
+                <button type="button" className="icon-button danger" aria-label={t('callbacks.delete')} title={t('callbacks.delete')} onClick={() => store.removeCallback(callback.id)}><Trash2 size={15} /></button>
+              </span>
             </li>
           ))}</ul>
         )}
+        {selected >= today && <button type="button" className="primary" onClick={() => setEditing('new')}><Plus size={16} /> {t('calendar.new')}</button>}
         <button type="button" className="ghost" onClick={() => { setView('callbacks'); onClose(); }}>{t('calendar.all')}</button>
       </div>
+      </>)}
     </section>
   );
 }

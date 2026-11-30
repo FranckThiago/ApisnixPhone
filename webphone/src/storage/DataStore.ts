@@ -166,7 +166,7 @@ export class DataStore {
     return callback;
   }
 
-  updateCallback(id: string, patch: Partial<Pick<Callback, 'dueAt' | 'note' | 'doneAt'>>) {
+  updateCallback(id: string, patch: Partial<Pick<Callback, 'number' | 'name' | 'dueAt' | 'note' | 'doneAt'>>) {
     this.commit({ callbacks: this.data.callbacks.map(callback => (callback.id === id ? { ...callback, ...patch } : callback)) });
   }
 
