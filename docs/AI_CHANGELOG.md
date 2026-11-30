@@ -1,5 +1,12 @@
 # Journal des changements
 
+## Date, heure et calendrier dans la barre du haut — 30 novembre 2026
+
+Demande de Franck : `TopbarCalendar` entre la recherche et la ligne, cliquable,
+avec les rappels personnels à faire par jour (`callbacksByDay`, testé). FR/EN/ES.
+405 tests, typage, lint, build ; vérifié en démonstration à 375, 768, 1024 et
+1440 px, clair et sombre. Non publié. Manuels clients non modifiés.
+
 ## Messages d’échec courts dans ApisnixPhone — 30 novembre 2026
 
 Demande de Franck : comme Agent CRM, une phrase, « Réessayez. », puis « Code :

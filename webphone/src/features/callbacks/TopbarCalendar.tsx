@@ -1,0 +1,92 @@
+import { CalendarDays, ChevronLeft, ChevronRight, Clock3, X } from 'lucide-react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { useApp, useData } from '../../app/AppContext';
+import { useNow } from '../../app/clock';
+import { calendarDays, callbacksByDay, toLocalInput } from '../../domain/callbacks';
+import { formatDay, formatTime } from '../../domain/format';
+import { dateFormat, useI18n } from '../../i18n';
+
+/** Date and time of the device in the top bar, as in the agent screen; a click opens the month and its callbacks. */
+export function TopbarCalendar() {
+  const { t } = useI18n();
+  const now = useNow();
+  const [open, setOpen] = useState(false);
+  const root = useRef<HTMLDivElement>(null);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const panelId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const outside = (event: PointerEvent) => { if (!root.current?.contains(event.target as Node)) setOpen(false); };
+    const escape = (event: KeyboardEvent) => {
+      if (event.key !== 'Escape') return;
+      setOpen(false);
+      trigger.current?.focus();
+    };
+    document.addEventListener('pointerdown', outside);
+    document.addEventListener('keydown', escape);
+    return () => { document.removeEventListener('pointerdown', outside); document.removeEventListener('keydown', escape); };
+  }, [open]);
+
+  const fullDate = dateFormat({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  return (
+    <div className="topbar-date" ref={root}>
+      {/* The label leaves the ticking time out, so a screen reader is not interrupted every second. */}
+      <button type="button" ref={trigger} className="topbar-clock" aria-expanded={open} aria-controls={open ? panelId : undefined}
+        aria-label={t('calendar.open', { date: fullDate })} title={t('calendar.open', { date: fullDate })} onClick={() => setOpen(!open)}>
+        <CalendarDays size={17} aria-hidden="true" />
+        <span className="clock-long">{fullDate} · {dateFormat({ hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now)}</span>
+        <span className="clock-short">{dateFormat({ weekday: 'short', day: 'numeric', month: 'short' }).format(now)} · {formatTime(now)}</span>
+      </button>
+      {open && <CalendarPanel id={panelId} now={now} onClose={() => setOpen(false)} />}
+    </div>
+  );
+}
+
+function CalendarPanel({ id, now, onClose }: { id: string; now: number; onClose(): void }) {
+  const { t } = useI18n();
+  const { callbacks } = useData();
+  const { setView } = useApp();
+  const today = toLocalInput(now).slice(0, 10);
+  const [selected, setSelected] = useState(today);
+  const [month, setMonth] = useState(today.slice(0, 7));
+  const byDay = callbacksByDay(callbacks);
+  const monthStart = new Date(`${month}-01T12:00`);
+  const changeMonth = (offset: number) => setMonth(toLocalInput(new Date(monthStart.getFullYear(), monthStart.getMonth() + offset, 1, 12).getTime()).slice(0, 7));
+  const list = byDay.get(selected) ?? [];
+
+  return (
+    <section id={id} className="calendar-panel" role="dialog" aria-label={t('calendar.title')}>
+      <div className="scheduler-month">
+        <button type="button" className="icon-button" aria-label={t('scheduler.previousMonth')} onClick={() => changeMonth(-1)}><ChevronLeft size={18} /></button>
+        <b aria-live="polite">{dateFormat({ month: 'long', year: 'numeric' }).format(monthStart)}</b>
+        <button type="button" className="icon-button" aria-label={t('scheduler.nextMonth')} onClick={() => changeMonth(1)}><ChevronRight size={18} /></button>
+        <button type="button" className="icon-button danger" aria-label={t('action.close')} title={t('action.close')} onClick={onClose}><X size={18} /></button>
+      </div>
+      <div className="scheduler-days">
+        {Array.from({ length: 7 }, (_, day) => <span key={day} className="scheduler-weekday" aria-hidden="true">{dateFormat({ weekday: 'short' }).format(new Date(2026, 0, 5 + day))}</span>)}
+        {calendarDays(month).map((day, index) => {
+          if (!day) return <span key={`blank-${index}`} />;
+          const due = byDay.get(day) ?? [];
+          const label = dateFormat({ dateStyle: 'full' }).format(new Date(`${day}T12:00`));
+          return <button key={day} type="button" aria-pressed={day === selected} aria-current={day === today ? 'date' : undefined}
+            className={due.some(callback => callback.dueAt <= now) ? 'has-late' : due.length ? 'has-due' : undefined}
+            aria-label={due.length ? `${label} — ${t('calendar.count', { count: due.length })}` : label}
+            onClick={() => setSelected(day)}>{Number(day.slice(8))}</button>;
+        })}
+      </div>
+      <div className="calendar-list">
+        <p className="calendar-day">{formatDay(new Date(`${selected}T12:00`).getTime(), now)}</p>
+        {list.length === 0 ? <p className="calendar-empty">{t('calendar.empty')}</p> : (
+          <ul>{list.map(callback => (
+            <li key={callback.id} className={callback.dueAt <= now ? 'late' : ''}>
+              <span className="calendar-time"><Clock3 size={14} aria-hidden="true" />{formatTime(callback.dueAt)}</span>
+              <span><b>{callback.name ?? callback.number}</b>{callback.name && <small>{callback.number}</small>}{callback.note && <small>{callback.note}</small>}</span>
+            </li>
+          ))}</ul>
+        )}
+        <button type="button" className="ghost" onClick={() => { setView('callbacks'); onClose(); }}>{t('calendar.all')}</button>
+      </div>
+    </section>
+  );
+}

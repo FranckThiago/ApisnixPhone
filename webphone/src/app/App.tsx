@@ -15,6 +15,7 @@ import { useAnnouncements } from '../features/announcements/useAnnouncements';
 import { Login } from '../features/auth/Login';
 import { ConnectionPill, PhoneDock } from '../features/calls/PhoneDock';
 import { Callbacks } from '../features/callbacks/Callbacks';
+import { TopbarCalendar } from '../features/callbacks/TopbarCalendar';
 import { Contacts } from '../features/contacts/Contacts';
 import { Journal } from '../features/history/Journal';
 import { useLineHistory, useServerCallOutcome } from '../features/history/useLineHistory';
@@ -171,6 +172,7 @@ function Workspace() {
         <header className="topbar">
           <button type="button" className="palette-trigger" onClick={() => setPaletteOpen(true)}>
             <Search size={17} aria-hidden="true" /><span>{t('topbar.search')}</span><Kbd>{/Mac|iPhone|iPad/.test(navigator.platform) ? '⌘K' : 'Ctrl K'}</Kbd></button>
+          <TopbarCalendar />
           <ConnectionPill />
           <button type="button" className="icon-button" aria-label={t(dark ? 'theme.toLight' : 'theme.toDark')} onClick={() => {
             const theme = dark ? 'light' : 'dark'; store.setPreferences({ theme }); applyTheme(theme);

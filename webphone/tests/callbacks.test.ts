@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDays, groupCallbacks, isUrgentCallback, parseCallbackMoment, quickOptions, toLocalInput } from '../src/domain/callbacks';
+import { calendarDays, callbacksByDay, groupCallbacks, isUrgentCallback, parseCallbackMoment, quickOptions, toLocalInput } from '../src/domain/callbacks';
 import { DataStore } from '../src/storage/DataStore';
 
 describe('callbacks', () => {
@@ -65,5 +65,14 @@ describe('isUrgentCallback', () => {
   });
   it('never flags a callback already done', () => {
     expect(isUrgentCallback({ dueAt: now - 60_000, doneAt: now }, now)).toBe(false);
+  });
+});
+
+describe('callbacksByDay', () => {
+  it('groups what is left to do by local day, in time order, across midnight', () => {
+    const at = (value: string) => new Date(value).getTime();
+    const entry = (id: string, when: string, doneAt?: number) => ({ id, number: '1', dueAt: at(when), createdAt: 0, doneAt });
+    const days = callbacksByDay([entry('late', '2026-11-30T23:59'), entry('next', '2026-12-01T00:00'), entry('early', '2026-11-30T08:00'), entry('done', '2026-11-30T09:00', 1)]);
+    expect([...days].map(([day, list]) => [day, list.map(item => item.id)])).toEqual([['2026-11-30', ['early', 'late']], ['2026-12-01', ['next']]]);
   });
 });

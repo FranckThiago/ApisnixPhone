@@ -393,6 +393,14 @@ discrets sur numéro/date/durée. 229 tests, typage, lint, build live et rendu c
 à 375 px et sur ordinateur contrôlés ; données et manuels inchangés.
 Sauvegarde, preuve HTTPS et retour dans OPERATIONS.
 
+## Date, heure et calendrier dans la barre du haut — 30 novembre 2026
+
+Entre la recherche et l’état de la ligne : date et heure de l’appareil, comme
+l’écran agent (longue avec secondes, courte, ou icône seule selon la place). Un
+clic ouvre le mois ; un point jaune marque les jours avec rappels personnels à
+faire, rouge si l’un est en retard ; le jour choisi liste heure, nom, numéro et
+note. Lecture seule ; les rappels de groupe n’y figurent pas.
+
 ## Rappels urgents en rouge et calendrier allégé — 27 novembre 2026
 
 Un rappel dû dans 5 minutes ou moins, ou déjà en retard, a son bouton d’appel

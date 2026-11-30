@@ -57,12 +57,22 @@ export function parseCallbackMoment(date: string, time: string): number {
   return Number.isFinite(stamp) && toLocalInput(stamp) === `${date}T${time}` ? stamp : NaN;
 }
 
-/** A Monday-first month, padded to full weeks for the visible calendar. */
 /** A callback this close, or already late, calls for attention: its call button turns red and blinks. */
 export const CALLBACK_URGENT_MS = 5 * 60_000;
 export const isUrgentCallback = (callback: { dueAt: number; doneAt?: number | null }, now: number) =>
   !callback.doneAt && callback.dueAt - now <= CALLBACK_URGENT_MS;
 
+/** Callbacks still to do, by local day (`YYYY-MM-DD`) and in time order. */
+export function callbacksByDay(callbacks: readonly Callback[]): Map<string, Callback[]> {
+  const days = new Map<string, Callback[]>();
+  for (const callback of callbacks.filter(entry => !entry.doneAt).sort((a, b) => a.dueAt - b.dueAt)) {
+    const day = toLocalInput(callback.dueAt).slice(0, 10);
+    days.set(day, [...(days.get(day) ?? []), callback]);
+  }
+  return days;
+}
+
+/** A Monday-first month, padded to full weeks for the visible calendar. */
 export function calendarDays(month: string): Array<string | null> {
   const first = new Date(`${month}-01T12:00`);
   if (!/^\d{4}-\d{2}$/.test(month) || !Number.isFinite(first.getTime())) return [];
