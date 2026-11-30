@@ -98,5 +98,11 @@ Jusqu’au 27 novembre au soir, le PBX n’envoyait pas l’en-tête `Reason: Q.
 « 603 Decline » de l’opérateur était vu en `403`. Depuis ~21:40 Douala,
 `use_q850_reason=yes` est actif dans `sip.conf` : les refus portent la cause,
 donc l’étape 2 de l’ordre de lecture s’applique. Fiche, sauvegarde et retour :
-dépôt de gestion, `docs/Q850_REASON_20261127.md`. Non encore observé sur un
-appel réel en échec.
+dépôt de gestion, `docs/Q850_REASON_20261127.md`. Affichage constaté sur
+un appel réel (404).
+
+**Correction du 30 novembre :** sans cause envoyée par l’opérateur, Asterisk la
+déduit du code SIP (404 → 1, 480 → 19, 403 et 603 → 21). L’étape 2 affiche alors
+une déduction comme un fait, et un 480 avec cause 19 ne reçoit plus
+`awaitingServerOutcome` : le rapprochement avec le journal est contourné. Lu dans
+le code, non mesuré ; correction à faire.
