@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Calendrier vert et bouton téléphone entier — 30 novembre 2026
+
+Release active **`20261130-calendrier-vert`**, source `360a4a8`, depuis
+**13:23:08 Douala** sur Hermes, sur accord explicite de Franck : calendrier au
+style d’Agent CRM avec halo vert, barre mobile devant la page. Build live isolé
+avec `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,
+`main-BbzIWJZs.js` et `main-1jQ4zhYT.css` changent. Archive sans `._*`, SHA-256
+`5f06e241b6b56e9ed821380ea15214abad6e9eecf333632dd45b701539323985`.
+406 tests, typage, lint, build ; fichiers servis vérifiés en HTTPS, page publique
+sans erreur console. Pas essayé sur un iPhone. Sauvegarde :
+`/root/apisnix-phone-backups/20261130-calendrier-vert/`. Retour : repointer
+`current` sur **20261130-calendrier**.
+
 ## Date, calendrier et rappels manuels — 30 novembre 2026
 
-Release active **`20261130-calendrier`**, source `6ec49a0`, depuis
+Release **`20261130-calendrier`** (remplacée le 30 novembre à 13:23:08), source `6ec49a0`, depuis
 **12:33:22 Douala** sur Hermes, sur accord explicite de Franck : date et heure
 dans la barre du haut, calendrier des rappels, saisie par l’agent. Build live
 isolé avec `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,

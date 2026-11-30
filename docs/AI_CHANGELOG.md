@@ -6,14 +6,16 @@ Demande de Franck (capture, aussi sur iPhone) : la page se dessinait par-dessus 
 haut du bouton téléphone de la barre du bas ; la barre passe devant (`z-index`),
 reproduit puis corrigé. Calendrier : halo vert, largeur bornée en affichage mobile
 forcé, sans légende ni badge décalé. 406 tests, typage, lint, build ; vérifié à 375 et
-1139 px. Pas essayé sur un iPhone. Non publié. Manuels non modifiés.
+1139 px. Pas essayé sur un iPhone. Publié le 30 novembre à 13:23:08
+Douala, release `20261130-calendrier-vert`. Manuels non modifiés.
 
 ## Calendrier ApisnixPhone au style d’Agent CRM — 30 novembre 2026
 
 Demande de Franck : grand titre, « ‹ Aujourd’hui › », six semaines avec les jours
 voisins (`calendarGrid`, testé), jour courant bleu, fond blanc et jaune (nuit :
 bleu marine). Points et rappels inchangés. 406 tests, typage, lint, build ;
-vérifié en démonstration (clair, sombre, 375 px). Non publié. Manuels non modifiés.
+vérifié en démonstration (clair, sombre, 375 px). Publié le 30 novembre à 13:23:08
+Douala, release `20261130-calendrier-vert`. Manuels non modifiés.
 
 ## Rappels saisis à la main dans le calendrier — 30 novembre 2026
 
