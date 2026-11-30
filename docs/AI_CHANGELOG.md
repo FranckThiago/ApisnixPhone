@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Bouton téléphone entier sur mobile, halo vert du calendrier — 30 novembre 2026
+
+Demande de Franck (capture, aussi sur iPhone) : la page se dessinait par-dessus le
+haut du bouton téléphone de la barre du bas ; la barre passe devant (`z-index`),
+reproduit puis corrigé. Calendrier : halo vert, largeur bornée en affichage mobile
+forcé, sans légende ni badge décalé. 406 tests, typage, lint, build ; vérifié à 375 et
+1139 px. Pas essayé sur un iPhone. Non publié. Manuels non modifiés.
+
 ## Calendrier ApisnixPhone au style d’Agent CRM — 30 novembre 2026
 
 Demande de Franck : grand titre, « ‹ Aujourd’hui › », six semaines avec les jours
