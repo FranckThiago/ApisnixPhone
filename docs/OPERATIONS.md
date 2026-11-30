@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Causes Q.850 déduites ignorées — 30 novembre 2026
+
+Release active **`20261130-causes-deduites`**, source `d8d2da1`, depuis
+**11:40:56 Douala** sur Hermes, sur accord explicite de Franck : 404 prudent,
+403/21 neutre, 480/19 de nouveau rapproché du journal. Build live isolé avec
+`VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html` et
+`main-ChllT1xY.js` changent. Archive sans `._*`, SHA-256
+`df90f07c233c5c651948da167ca18c76dac16328e7bb4c30cc21f869fd97fa0a`.
+402 tests, typage, lint, build ; fichiers servis vérifiés en HTTPS. Pas essayé
+sur un appel réel. Sauvegarde :
+`/root/apisnix-phone-backups/20261130-causes-deduites/`. Retour : repointer
+`current` sur **20261127-journal-icones**.
+
 ## Icônes des statistiques du journal en couleur — 27 novembre 2026
 
-Release active **`20261127-journal-icones`**, source `677d2af`, depuis
+Release **`20261127-journal-icones`** (remplacée le 30 novembre à 11:40:56), source `677d2af`, depuis
 **22:31:19 Douala** sur Hermes, sur accord explicite de Franck : icône
 « Sortants aboutis » verte, « Manqués » rouge. Contient aussi les diagnostics
 d’appel de `20261127-diagnostics`. Build live isolé avec

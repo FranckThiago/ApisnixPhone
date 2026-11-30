@@ -7,7 +7,8 @@ fait des causes qu’Asterisk déduit du code SIP : 404 « non attribué », et 
 qui ne consultait plus le journal (occupé / sans réponse). Ces paires sont
 ignorées ; 403/21 garde « rejeté par le réseau ou le destinataire » mais n’est
 plus compté comme refusé par la personne. 402 tests (13 échouaient avant),
-typage, lint, build. Non publié. Manuels clients non modifiés.
+typage, lint, build. Publié le 30 novembre à 11:40:56 Douala, release
+`20261130-causes-deduites`. Manuels clients non modifiés.
 
 ## Icônes des statistiques du journal en couleur — 27 novembre 2026
 
