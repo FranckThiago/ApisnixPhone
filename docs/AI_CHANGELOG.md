@@ -1,5 +1,14 @@
 # Journal des changements
 
+## Causes Q.850 déduites ignorées dans ApisnixPhone — 30 novembre 2026
+
+Demande de Franck. L’activation de Q.850 sur le PBX faisait afficher comme un
+fait des causes qu’Asterisk déduit du code SIP : 404 « non attribué », et 480/19
+qui ne consultait plus le journal (occupé / sans réponse). Ces paires sont
+ignorées ; 403/21 garde « rejeté par le réseau ou le destinataire » mais n’est
+plus compté comme refusé par la personne. 402 tests (13 échouaient avant),
+typage, lint, build. Non publié. Manuels clients non modifiés.
+
 ## Icônes des statistiques du journal en couleur — 27 novembre 2026
 
 Demande de Franck : dans le journal, l’icône « Sortants aboutis » est verte et

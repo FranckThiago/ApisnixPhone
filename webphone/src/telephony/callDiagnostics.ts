@@ -30,6 +30,13 @@ const CAUSES: Record<number, [MessageKey, CallOutcome]> = {
   65: ['sip.mediaUnavailable', 'failed'], 88: ['sip.incompatible', 'failed'], 102: ['sip.timeout', 'failed'],
 };
 
+/**
+ * Causes Asterisk deduces from the status alone (chan_sip hangup_sip2cause / hangup_cause2sip) when the
+ * carrier sends none. Such a pair proves nothing more than the status. 403/21 is handled apart: the PBX
+ * also turns a declined 603 into it.
+ */
+const IMPLIED: Record<number, number> = { 404: 1, 408: 18, 410: 22, 480: 19, 484: 28, 486: 17, 488: 58, 500: 38, 502: 27, 503: 34, 504: 102 };
+
 /** Split protocol/parameter lists without interpreting delimiters inside quoted text. */
 function fields(value: string, separator: string): string[] {
   const parts: string[] = [];
@@ -75,7 +82,11 @@ export function describeCallRejection(message: RejectedCallMessage): CallDiagnos
     return [Number(values[0]!.split('=')[1]!.trim())];
   });
   const known = [...new Set(causes.filter(cause => cause in CAUSES))];
-  if (known.length === 1) { const [key, classified] = CAUSES[known[0]!]!; return result(key, classified); }
+  if (known.length === 1 && known[0] !== IMPLIED[status]) {
+    const [key, classified] = CAUSES[known[0]!]!;
+    // A carrier 403 and a declined 603 both arrive as 403/21: neutral text, and never « declined by the person ».
+    return result(key, status === 403 && known[0] === 21 ? 'failed' : classified);
+  }
   // Exact known phrases only: do not turn an arbitrary sentence containing "busy" into a diagnosis.
   if (matches(/^(?:User busy|Busy Here|Busy Everywhere|Line busy|Ligne occupee)$/i)) return result('sip.busy', 'busy');
   if (matches(/^(?:No answer|No answer from (?:the )?user|No user responding)$/i)) return result('sip.noAnswer', 'no-answer');

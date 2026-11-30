@@ -399,11 +399,11 @@ describe('SIP controller', () => {
     expect(h.phone.getSnapshot().call).toMatchObject({ phase: 'ended', failure: t(key, { status }) });
   });
 
-  it('refines only the same ended generic 480, and ignores stale server results', async () => {
+  it.each([undefined, 'Q.850;cause=19'])('refines only the same ended generic 480 (Reason %s), and ignores stale server results', async header => {
     const h = harness(); await ready(h);
     h.phone.call('first', '+33100000001'); await vi.advanceTimersByTimeAsync(0);
     const id = h.phone.getSnapshot().call!.id;
-    h.invite.onReject(480); h.delegate.onCallHangup(session('out')); await Promise.resolve();
+    h.invite.onReject(480, 'Temporarily unavailable', header); h.delegate.onCallHangup(session('out')); await Promise.resolve();
     h.phone.confirmFailure('another-call', 'busy');
     expect(h.phone.getSnapshot().call?.outcome).toBe('failed');
     h.phone.confirmFailure(id, 'busy');

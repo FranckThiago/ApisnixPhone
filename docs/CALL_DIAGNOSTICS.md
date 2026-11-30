@@ -18,6 +18,9 @@ Ordre de lecture :
    d’appels simultanés et autorisation requise.
 2. Cause numérique de l’en-tête **Q.850 Reason**, si une seule cause connue
    concordante est présente. Un `SIP;cause=17` n’est pas une cause Q.850.
+   Une cause que le code SIP implique déjà (404/1, 408/18, 410/22, 480/19, 484/28,
+   486/17, 488/58, 500/38, 502/27, 503/34, 504/102) est ignorée : Asterisk la
+   déduit. 403/21 garde un texte neutre, issue « échec » (403 opérateur ou 603).
 3. Phrases précises reconnues (occupé, absence de réponse, numéro non attribué).
 4. Sens du code SIP seul, ou message avec le code inconnu.
 
@@ -102,7 +105,8 @@ dépôt de gestion, `docs/Q850_REASON_20261127.md`. Affichage constaté sur
 un appel réel (404).
 
 **Correction du 30 novembre :** sans cause envoyée par l’opérateur, Asterisk la
-déduit du code SIP (404 → 1, 480 → 19, 403 et 603 → 21). L’étape 2 affiche alors
-une déduction comme un fait, et un 480 avec cause 19 ne reçoit plus
-`awaitingServerOutcome` : le rapprochement avec le journal est contourné. Lu dans
-le code, non mesuré ; correction à faire.
+déduit du code SIP. Entre le 27 novembre au soir et cette correction, un 404
+s’affichait « non attribué » et un 480/19 perdait le rapprochement avec le
+journal (reproduit par test). Corrigé dans `callDiagnostics.ts` ; publication
+décrite dans OPERATIONS.md. Limite : une cause réellement envoyée mais identique
+à la déduction n’est pas distinguable.

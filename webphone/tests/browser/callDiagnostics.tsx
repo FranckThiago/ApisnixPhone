@@ -49,7 +49,7 @@ export function Preview() {
       <button onClick={() => simulate(480, '', 'Q.850;cause=17')}>Occupé Q.850</button>
       <button onClick={() => simulate(404)}>404 générique</button>
       <button onClick={() => simulate(403, 'Insufficient Balance')}>Crédit insuffisant</button>
-      <button onClick={() => simulate(480, '', 'Q.850;cause=19')}>Sans réponse</button>
+      <button onClick={() => simulate(480, '', 'Q.850;cause=18')}>Sans réponse</button>
       <button onClick={() => simulate(480, 'Call limit reached')}>Limite d’appels</button>
       <button onClick={() => simulate(488)}>Audio refusé</button>
     </div>

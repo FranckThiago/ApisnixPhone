@@ -14,11 +14,26 @@ describe('call diagnostics from explicit server evidence', () => {
     }
   });
   it.each([
-    [19, 'no-answer', 'sip.noAnswer'], [18, 'no-answer', 'sip.notResponding'], [1, 'failed', 'sip.unallocated'],
+    [18, 'no-answer', 'sip.notResponding'], [1, 'failed', 'sip.unallocated'],
     [3, 'failed', 'sip.noRoute'], [21, 'declined', 'sip.rejected'], [28, 'failed', 'sip.invalidNumber'],
     [34, 'failed', 'sip.capacity'], [38, 'failed', 'sip.networkDown'], [88, 'failed', 'sip.incompatible'],
   ] as const)('recognises Q.850 %s while preserving the received SIP code', (cause, outcome, key) => {
     expect(reject(480, `Q.850;cause=${cause}`)).toEqual({ outcome, failure: t(key, { status: 480 }) });
+  });
+  it.each([[404, 1], [408, 18], [410, 22], [480, 19], [484, 28], [486, 17], [488, 58], [500, 38], [502, 27], [503, 34], [504, 102]])(
+    'treats %s with Q.850 %s as the bare status: Asterisk deduces that cause from it', (status, cause) => {
+      expect(reject(status, `Q.850;cause=${cause}`)).toEqual(reject(status));
+    });
+  it('keeps a 480 open to the line journal when its no-answer cause was only deduced', () => {
+    expect(reject(480, 'Q.850;cause=19')).toEqual({ outcome: 'failed', failure: t('sip.480', { status: 480 }), awaitingServerOutcome: true });
+  });
+  it('does not say who refused a 403: a carrier 403 and a declined 603 look the same here', () => {
+    expect(reject(403, 'Q.850;cause=21')).toEqual({ outcome: 'failed', failure: t('sip.rejected', { status: 403 }) });
+  });
+  it('still trusts a cause that its status does not imply', () => {
+    expect(reject(404, 'Q.850;cause=3').failure).toBe(t('sip.noRoute', { status: 404 }));
+    expect(reject(480, 'Q.850;cause=20').failure).toBe(t('sip.absent', { status: 480 }));
+    expect(reject(503, 'Q.850;cause=1').failure).toBe(t('sip.unallocated', { status: 503 }));
   });
   it('does not call a generic 404 an unallocated number or a generic 403 a credit issue', () => {
     expect(reject(404).failure).toBe(t('sip.404', { status: 404 }));
