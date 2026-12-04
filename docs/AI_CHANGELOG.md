@@ -1,5 +1,14 @@
 # Journal des changements
 
+## Calendrier : jour choisi plein, aujourd’hui encadré — 4 décembre 2026
+
+Demande de Franck (modèle : calendrier du CRM commercial) : dans le calendrier de
+la barre du haut, le jour choisi devient plein et foncé, et aujourd’hui n’est plus
+qu’encadré d’un liseré ambre (`--today-ring`, #f5a300) ; même liseré dans le
+planificateur de rappel. CSS seulement (`webphone/src/styles/app.css`). 406 tests,
+lint, build ; vérifié en démonstration locale, thème sombre. Non publié : la mise
+en ligne attend l’accord de Franck. Manuels non modifiés.
+
 ## Bouton téléphone entier sur mobile, halo vert du calendrier — 30 novembre 2026
 
 Demande de Franck (capture, aussi sur iPhone) : la page se dessinait par-dessus le
