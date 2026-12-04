@@ -1,8 +1,22 @@
 # Construction et validation
 
+## Calendrier : jour choisi plein, aujourd’hui encadré — 4 décembre 2026
+
+Release active **`20261204-calendrier-encadre`**, source `93d4e5e`, depuis
+**14:49:09 Douala** sur Hermes, sur accord explicite de Franck : jour choisi
+plein et foncé, aujourd’hui encadré d’un liseré ambre. Build live isolé avec
+`VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`, le nom de
+`main-BdFhpMTQ.js` (contenu identique au précédent, même SHA-256) et
+`main-DIAHCZp8.css` changent. Archive sans `._*`, SHA-256
+`71b8b6a52de4371db4d5171f385d4431fbb438a499f0b89117872a6abffbfd4f`.
+406 tests, lint, build ; fichiers servis vérifiés en HTTPS. Pas regardé dans
+une session connectée en production. Sauvegarde :
+`/root/apisnix-phone-backups/20261204-calendrier-encadre/`. Retour : repointer
+`current` sur **20261130-calendrier-vert**.
+
 ## Calendrier vert et bouton téléphone entier — 30 novembre 2026
 
-Release active **`20261130-calendrier-vert`**, source `360a4a8`, depuis
+Release **`20261130-calendrier-vert`** (remplacée le 4 décembre à 14:49:09), source `360a4a8`, depuis
 **13:23:08 Douala** sur Hermes, sur accord explicite de Franck : calendrier au
 style d’Agent CRM avec halo vert, barre mobile devant la page. Build live isolé
 avec `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,
