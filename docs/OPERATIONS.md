@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Réglages Audio : enregistrer 10 s et s’écouter — 7 décembre 2026
+
+Release active **`20261207-reecoute`**, source `e196b21`, depuis
+**14:05:50 Douala** sur Hermes, sur accord explicite de Franck : bouton
+« Enregistrer 10 s et m’écouter » sous le test du micro. Build live isolé avec
+`VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`,
+`main-GgKm8xqr.js` et `main-BR9ri_wb.css` changent. Archive sans `._*`, SHA-256
+`b75a8a54c6c84bce049c1528f52dda344e72e640ea43693f14197cb492a41f52`.
+410 tests, typage, lint, build ; fichiers servis vérifiés en HTTPS. Pas essayé
+avec un vrai micro ni dans une session connectée en production. Sauvegarde :
+`/root/apisnix-phone-backups/20261207-reecoute/`. Retour : repointer
+`current` sur **20261204-calendrier-encadre**.
+
 ## Calendrier : jour choisi plein, aujourd’hui encadré — 4 décembre 2026
 
-Release active **`20261204-calendrier-encadre`**, source `93d4e5e`, depuis
+Release **`20261204-calendrier-encadre`** (remplacée le 7 décembre à 14:05:50), source `93d4e5e`, depuis
 **14:49:09 Douala** sur Hermes, sur accord explicite de Franck : jour choisi
 plein et foncé, aujourd’hui encadré d’un liseré ambre. Build live isolé avec
 `VITE_CALL_WAITING_LINES=*` ; 270 fichiers, seuls `index.html`, le nom de

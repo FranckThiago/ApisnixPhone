@@ -12,7 +12,8 @@ Moteur `webphone/src/telephony/voiceEcho.ts`, interface dans `AudioSettings.tsx`
 textes fr/en/es, aperçu local `webphone/tests/browser/micTest.html` (la démonstration
 masque le test du micro). 410 tests, typage, lint, build ; parcours complet vérifié en
 local avec un son de synthèse, le navigateur intégré bloquant le micro : **pas encore
-essayé avec un vrai micro**. Non publié. Manuels non modifiés.
+essayé avec un vrai micro**. Publié le 7 décembre à 14:05:50 Douala, release
+`20261207-reecoute`, sur accord de Franck. Manuels non modifiés.
 
 ## Calendrier : jour choisi plein, aujourd’hui encadré — 4 décembre 2026
 
