@@ -1405,7 +1405,8 @@ Le même jour, lot 4 et retours de Franck : adaptateur SIP.js 0.21.2
 (`SipPhoneController`), choisi par `VITE_APP_MODE=live` ; chaîne micro avec
 **sensibilité réglable** (0–200 %) et changement de micro en cours d'appel,
 volume d'écoute, choix de sortie si le navigateur le permet, test du micro avec
-niveau, sonnerie générée, verrou d'un seul onglet par compte. **Rappels
+niveau et réécoute de sa voix (enregistrement de 10 s relu une fois, non publié au
+7 décembre 2026), sonnerie générée, verrou d'un seul onglet par compte. **Rappels
 planifiés** : depuis la fin d'appel, le journal ou une fiche ; vue Rappels,
 carte sous le clavier, pastille, alerte à l'échéance, clôture automatique quand
 le numéro a été joint. Affichage des pays selon ses règles : `0…` = France,

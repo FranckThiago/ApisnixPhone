@@ -1,4 +1,4 @@
-import { Headphones, Mic, RotateCcw, Square } from 'lucide-react';
+import { Headphones, Mic, Play, RotateCcw, Square } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { useApp, useData, usePhone } from '../../app/AppContext';
 import { AudioOutput } from './AudioOutput';
@@ -7,6 +7,7 @@ import { VolumeMark } from '../../components/VolumeMark';
 import { MAX_VOLUME, volumeTone } from '../../domain/types';
 import { rich, useI18n, type MessageKey } from '../../i18n';
 import { MicPipeline, microphoneErrorMessage } from '../../telephony/audio';
+import { VOICE_ECHO_SECONDS, VoiceEcho, type VoiceEchoPhase } from '../../telephony/voiceEcho';
 
 type MicAccess = PermissionState | 'unknown';
 
@@ -82,54 +83,94 @@ function MicPermission({ demo, onAllowed }: { demo: boolean; onAllowed(): void }
   );
 }
 
-/** Opens the microphone only while the test runs, and always releases it. */
-function MicTest({ onAllowed }: { onAllowed(): void }) {
+/** Opens the microphone only while the test or the voice recording runs, and always releases it. */
+export function MicTest({ onAllowed }: { onAllowed(): void }) {
   const { preferences } = useData();
+  const { call } = usePhone();
   const { t } = useI18n();
   const [level, setLevel] = useState(0);
   const [running, setRunning] = useState(false);
   const [error, setError] = useState('');
+  const [echo, setEcho] = useState<{ phase: VoiceEchoPhase; left: number }>({ phase: 'idle', left: 0 });
   const pipeline = useRef<MicPipeline | null>(null);
   const frame = useRef(0);
+  const voiceEcho = useRef<VoiceEcho | null>(null);
+  const inCall = Boolean(call);
 
-  const stop = () => {
+  const closeMic = () => {
     cancelAnimationFrame(frame.current);
     pipeline.current?.close();
     pipeline.current = null;
     setRunning(false);
     setLevel(0);
   };
+  const stop = () => {
+    voiceEcho.current?.stop();
+    closeMic();
+  };
   useEffect(() => stop, []);
+  // A call that starts takes over: the recording and its playback never run over a conversation.
+  useEffect(() => { if (inCall) voiceEcho.current?.stop(); }, [inCall]);
 
-  const start = async () => {
-    if (pipeline.current) return;
+  const start = async (): Promise<MediaStream | null> => {
+    if (pipeline.current) return null;
     setError('');
     const mic = new MicPipeline({ deviceId: preferences.inputDevice,
                                   echoCancellation: preferences.echoCancellation, noiseSuppression: preferences.noiseSuppression });
     pipeline.current = mic;
     setRunning(true);
+    let stream: MediaStream;
     try {
-      await mic.open(true);
+      stream = await mic.open(true);
     } catch (failure) {
       mic.close();
-      if (pipeline.current !== mic) return;
+      if (pipeline.current !== mic) return null;
       pipeline.current = null;
       setRunning(false);
-      return setError(microphoneErrorMessage(failure));
+      setError(microphoneErrorMessage(failure));
+      return null;
     }
-    if (pipeline.current !== mic) return;
+    if (pipeline.current !== mic) return null;
     onAllowed();
     const meter = mic.createMeter();
     const tick = () => { if (meter) setLevel(meter()); frame.current = requestAnimationFrame(tick); };
     tick();
+    return stream;
   };
+
+  const record = async () => {
+    stop();
+    const stream = await start();
+    if (!stream) return;
+    voiceEcho.current ??= new VoiceEcho((phase, left) => setEcho({ phase, left }));
+    try {
+      voiceEcho.current.start(stream, { sink: preferences.outputDevice, volume: preferences.volume }, closeMic);
+    } catch {
+      stop();
+      setError(t('mic.echoUnavailable'));
+    }
+  };
+
+  const recording = echo.phase === 'recording';
+  const playing = echo.phase === 'playing';
+  const hint = error ? error
+    : recording ? t('mic.echoRecording', { seconds: echo.left })
+    : playing ? t('mic.echoPlaying')
+    : running ? t(level > 0.92 ? 'mic.tooLoud' : 'mic.speak')
+    : t(inCall ? 'mic.echoInCall' : 'mic.onlyDuringTest');
 
   return (
     <div className="mic-test">
-      <button type="button" className="ghost" onClick={running ? stop : () => void start()}>{running ? <><Square size={15} /> {t('mic.stopTest')}</> : <><Mic size={16} /> {t('mic.test')}</>}</button>
+      <button type="button" className="ghost" disabled={recording || playing} onClick={running ? stop : () => void start()}>{running && !recording ? <><Square size={15} /> {t('mic.stopTest')}</> : <><Mic size={16} /> {t('mic.test')}</>}</button>
       <div className={'meter' + (level > 0.92 ? ' clipping' : '')} role="meter" aria-label={t('mic.level')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(level * 100)}>
         <i style={{ width: `${Math.round(level * 100)}%` }} /></div>
-      <small>{error || t(running ? (level > 0.92 ? 'mic.tooLoud' : 'mic.speak') : 'mic.onlyDuringTest')}</small>
+      {VoiceEcho.supported() && (
+        <button type="button" className={'ghost mic-echo' + (recording ? ' recording' : '')} disabled={inCall}
+          onClick={recording ? () => voiceEcho.current?.listenNow() : playing ? stop : () => void record()}>
+          {recording ? <><Play size={15} /> {t('mic.echoListenNow')}</> : playing ? <><Square size={15} /> {t('mic.echoStop')}</>
+            : <><Headphones size={16} /> {t('mic.echoStart', { seconds: VOICE_ECHO_SECONDS })}</>}</button>
+      )}
+      <small aria-live="polite">{hint}</small>
     </div>
   );
 }

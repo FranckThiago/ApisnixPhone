@@ -1,5 +1,19 @@
 # Journal des changements
 
+## Réglages Audio : enregistrer 10 s et s’écouter — 7 décembre 2026
+
+Demande de Franck. Sous « Tester le micro » (barre de niveau, déjà en place avec le
+choix du micro et de la sortie), un bouton **Enregistrer 10 s et m’écouter** : le micro
+choisi est enregistré dix secondes (ou moins : « Écouter maintenant »), relâché, puis
+relu une fois sur la sortie choisie. Choix de Franck : pas de retour de voix en direct
+(larsen sans casque, rien à oublier d’allumé). Rien n’est conservé ni envoyé. Bouton
+inactif pendant un appel ; un appel qui démarre coupe l’enregistrement ou la lecture.
+Moteur `webphone/src/telephony/voiceEcho.ts`, interface dans `AudioSettings.tsx`,
+textes fr/en/es, aperçu local `webphone/tests/browser/micTest.html` (la démonstration
+masque le test du micro). 410 tests, typage, lint, build ; parcours complet vérifié en
+local avec un son de synthèse, le navigateur intégré bloquant le micro : **pas encore
+essayé avec un vrai micro**. Non publié. Manuels non modifiés.
+
 ## Calendrier : jour choisi plein, aujourd’hui encadré — 4 décembre 2026
 
 Demande de Franck (modèle : calendrier du CRM commercial) : dans le calendrier de
