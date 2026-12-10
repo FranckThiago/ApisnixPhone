@@ -2,7 +2,7 @@
 
 ## Guide technique d'intégration client
 
-**Édition 1.3 - 10 décembre 2026**
+**Édition 1.4 - 10 décembre 2026**
 
 Intégrer un téléphone dans un CRM ou un site HTTPS, avec un accès individuel par phone et des événements exploitables par l'application cliente.
 
@@ -46,7 +46,8 @@ ApisnixPhone API est, dans cette version, un **SDK JavaScript avec une interface
 
 | Disponible dans le SDK v1 | Hors du contrat v1 |
 | --- | --- |
-| Montage du téléphone et suivi de son état | Création de phones, SSO ou connexion par clé API |
+| Montage du téléphone et suivi de son état | Création de phones, SSO par fournisseur d'identité |
+| Connexion automatique par ticket, sur activation (chapitre 18) | Connexion du phone sans son mot de passe |
 | Préparation d'un numéro | Appel automatique, réponse ou raccrochage depuis le CRM |
 | Événements d'appel observés par le panneau | Livraison durable au serveur CRM par le SDK : utiliser les webhooks (chapitre 17) |
 | Identifiant, sens, numéro, phase et dates d'appel | Export complet du journal, contacts, notes et qualifications |
@@ -316,9 +317,9 @@ Les types `connection`, `direction`, `phase` et `outcome` sont des chaînes. Pr�
 
 ### Séparer les accès du CRM et du téléphone
 
-Les accès phone sont saisis dans l'iframe du domaine APISNIX. Ne jamais les placer dans le code, une URL, une variable publique de build, un stockage du CRM, des journaux, un outil d'analyse ou une capture de support. L'identifiant public facultatif `phone` ne remplace pas le mot de passe.
+Les accès phone sont saisis dans l'iframe du domaine APISNIX, ou transmis par votre serveur avec la connexion automatique du chapitre 18. Ne jamais les placer dans le code, une URL, une variable publique de build, un stockage du CRM, des journaux, un outil d'analyse ou une capture de support. L'identifiant public facultatif `phone` ne remplace pas le mot de passe.
 
-Le canal SDK ne transmet ni mot de passe ni jeton de session. Les API utilisées à l'intérieur du téléphone restent privées au service : ne pas les appeler directement depuis votre backend ou le navigateur CRM. Aucun secret administrateur n'est requis par cette intégration.
+Le canal SDK ne transmet ni mot de passe ni jeton de session ; le ticket du chapitre 18 est à usage unique. Les API utilisées à l'intérieur du téléphone restent privées au service : ne pas les appeler directement depuis votre backend ou le navigateur CRM. Aucun secret administrateur n'est requis par cette intégration.
 
 Une autorisation d'origine couvre toutes les pages de cette origine, pas un chemin précis. Le client doit maîtriser les scripts exécutés sur son CRM, y compris ceux de ses prestataires. Un script du CRM peut lire les événements confiés au CRM.
 
@@ -354,7 +355,7 @@ Le téléphone autorise l'encadrement de `/embed` seulement pour les intégratio
 
 ### Session individuelle
 
-Le panneau utilise une session de données limitée à la ligne, conservée en mémoire et valable au maximum 8 heures. Elle ne dépend pas des cookies tiers du CRM. Le CRM n'a pas à récupérer ni renouveler son jeton. Un rechargement de l'iframe exige une nouvelle connexion ; à expiration, rouvrir la session dans le téléphone.
+Le panneau utilise une session de données limitée à la ligne, conservée en mémoire et valable au maximum 8 heures. Elle ne dépend pas des cookies tiers du CRM. Le CRM n'a pas à récupérer ni renouveler son jeton. Un rechargement de l'iframe exige une nouvelle connexion, saisie par l'agent ou automatique si l'option du chapitre 18 est activée ; à expiration, rouvrir la session dans le téléphone.
 
 La connexion téléphonique et la session des données sont distinctes. Une session de données expirée ou révoquée ne garantit pas l'arrêt immédiat de SIP. Les états SDK décrivent la téléphonie ; consulter aussi les messages dans le panneau pour le journal et les autres données.
 
@@ -797,4 +798,53 @@ def authentique(secret, horodatage, corps_brut, signature):
 - L'adresse doit être en HTTPS sur le port 443, avec un certificat valide et un nom de domaine public ; les redirections ne sont pas suivies.
 - Le téléchargement d'un enregistrement annoncé par webhook passe par l'API serveur, donc par votre clé.
 
-**Fin du guide - édition 1.3.**
+<!-- pagebreak -->
+
+## 18. Connexion automatique
+
+Par défaut, l'agent saisit les accès de son phone dans le panneau, et les ressaisit après chaque rechargement de la page. Si votre CRM recharge la page à chaque écran, APISNIX peut activer pour vous la **connexion automatique** : votre serveur, qui a déjà identifié l'agent, connecte lui-même son phone. Cette option est désactivée tant qu'APISNIX ne l'a pas activée pour votre intégration ; elle utilise votre clé d'accès du chapitre 16.
+
+### Déroulement
+
+1. Votre serveur demande un ticket pour le phone de l'agent connecté à votre CRM.
+2. Votre page transmet ce ticket au panneau avec `signIn`.
+3. Le panneau se connecte ; l'agent n'a rien à saisir.
+
+```bash
+curl -X POST https://phone.apisnix-crm.com/api/v1/phone-sessions \
+  -H "Authorization: Bearer $APISNIX_KEY" -H "Content-Type: application/json" \
+  -d '{"phone": "1013", "password": "<mot de passe du phone>"}'
+```
+
+La réponse contient `ticket` (commence par `apxt_`) et `expires_in` (60 secondes). Le ticket ne sert qu'une fois, uniquement dans une page de votre origine autorisée.
+
+```js
+phone = createApisnixPhone({ container, url: 'https://phone.apisnix-crm.com', onEvent(event) {
+  if (event.type === 'state' && !event.state.sessionOpen && !asked) {
+    asked = true;
+    fetch('/mon-crm/ticket-telephone', { method: 'POST' })   // votre serveur appelle APISNIX
+      .then(response => response.json())
+      .then(({ ticket }) => phone.signIn(ticket))
+      .then(code => console.log(code));
+  }
+} });
+```
+
+| Résultat | Signification |
+| --- | --- |
+| `signed-in` | Le phone est connecté. |
+| `already-connected` | Une session est déjà ouverte ou en cours d'ouverture. |
+| `sign-in-refused` | Ticket invalide, expiré, déjà utilisé, ou option désactivée. |
+| `sign-in-failed` | Ticket accepté, mais la ligne n'a pas pu se connecter (mot de passe, réseau). |
+
+La demande de ticket répond `403` avec `auto-login-disabled` si l'option n'est pas activée, et `404` si le phone n'appartient pas à votre équipe. `signIn` attend jusqu'à 45 secondes.
+
+### Règles à respecter
+
+- Demander le ticket **depuis votre serveur**, jamais depuis le navigateur : la clé et les mots de passe des phones ne doivent pas apparaître dans une page.
+- Conserver les mots de passe des phones dans votre coffre de secrets, associés à vos comptes agents. APISNIX ne les conserve pas.
+- Demander un ticket neuf à chaque chargement de page ; ne pas le stocker ni le journaliser.
+- Ne pas reconnecter un agent qui vient de se déconnecter volontairement du panneau.
+- Sans action de l'agent dans la page, le navigateur peut retenir la sonnerie du premier appel entrant : prévoir un clic de l'agent dans votre CRM après son arrivée.
+
+**Fin du guide - édition 1.4.**

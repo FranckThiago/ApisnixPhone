@@ -1,6 +1,6 @@
 # Exemple client ApisnixPhone API
 
-Exemple SDK inchangé, livré avec le guide édition 1.3, 10 décembre 2026. Lire le guide technique joint avant utilisation.
+Exemple SDK inchangé, livré avec le guide édition 1.4, 10 décembre 2026. Lire le guide technique joint avant utilisation.
 
 ## Installation
 

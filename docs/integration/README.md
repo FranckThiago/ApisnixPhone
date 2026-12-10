@@ -1,9 +1,9 @@
 # Documentation technique à remettre aux clients
 
-Édition française 1.3 du 10 décembre 2026 : contrat SDK navigateur v1, API serveur et webhooks.
+Édition française 1.4 du 10 décembre 2026 : contrat SDK navigateur v1, API serveur, webhooks et connexion automatique.
 
 - [Guide maintenable](INTEGRATION_API_FR.md).
-- [PDF prêt à transmettre](../../output/pdf/ApisnixPhone-API-Guide-integration-FR.pdf), 24 pages.
+- [PDF prêt à transmettre](../../output/pdf/ApisnixPhone-API-Guide-integration-FR.pdf), 25 pages.
 - [Kit client](../../output/ApisnixPhone-API-Kit-integration-FR.zip) : PDF, source Markdown et dossier [exemple](exemple/README.md).
 - [Contrat interne et historique de validation](../WEBPHONE_EMBED.md), non inclus dans le kit.
 
@@ -81,3 +81,11 @@ renvoient à ces chapitres. Le contrat du SDK, l'exemple et les captures sont
 inchangés. 24 pages et 17 signets ; pages 19 à 24 rendues avec Poppler et relues.
 Source technique et état de publication : dépôt de gestion,
 `docs/API_SERVEUR_CRM.md` et `supervision/ops/HERMES.md`.
+
+## Édition 1.4 : connexion automatique
+
+Demande de Franck du 10 décembre 2026 (« publies et refais la doc »). Chapitre 18 :
+ticket à usage unique demandé par le serveur du client (`POST /api/v1/phone-sessions`),
+méthode `signIn(ticket)` du SDK, codes de résultat et règles. L'option est éteinte
+par défaut et activée CRM par CRM par APISNIX. Passages des chapitres 2, 6 et 7
+ajustés. 25 pages et 18 signets ; page 25 rendue avec Poppler et relue.

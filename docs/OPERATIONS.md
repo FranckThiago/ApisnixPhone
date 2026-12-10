@@ -1,5 +1,22 @@
 # Construction et validation
 
+## Connexion automatique par ticket (intégrations CRM) — 10 décembre 2026
+
+Release active **`20261210-connexion-auto`**, source `16d26bd`, depuis
+**13:22:35 Douala** sur Hermes, sur demande de Franck (« publies ») : le SDK
+gagne `signIn(ticket)` et le panneau embarqué échange le ticket puis se connecte
+par le parcours habituel. Sans ticket, rien ne change pour les agents ; l'option
+est éteinte par défaut côté service (dépôt de gestion, `docs/API_SERVEUR_CRM.md`).
+Build live avec `VITE_CALL_WAITING_LINES=*`, réglages comparés au bundle
+précédent (domaine, WSS, contrôle de blocage identiques) ; 270 fichiers, seuls
+`index.html`, `apisnix-embed.js`, `client-DbKo4spx.js` et `main-CqIhc6Cx.js`
+changent, anciens fichiers conservés pour les onglets ouverts. Archive SHA-256
+`ce23653d300383c36d1ad4e07a2eb756b804ee41722ceb4a3ce19e914fe819d4`.
+416 tests, typage, lint ; fichiers servis vérifiés en HTTPS. **Non essayé avec
+un vrai CRM ni une vraie ligne** : aucune intégration cliente n'existe.
+Sauvegarde : `/root/apisnix-phone-backups/20261210-connexion-auto/`. Retour :
+repointer `current` sur **20261207-reecoute**.
+
 ## Réglages Audio : enregistrer 10 s et s’écouter — 7 décembre 2026
 
 Release active **`20261207-reecoute`**, source `e196b21`, depuis
