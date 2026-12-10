@@ -2,11 +2,11 @@
 
 ## Guide technique d'intégration client
 
-**Édition 1.2 - 23 octobre 2026**
+**Édition 1.3 - 10 décembre 2026**
 
 Intégrer un téléphone dans un CRM ou un site HTTPS, avec un accès individuel par phone et des événements exploitables par l'application cliente.
 
-Ce guide s'adresse aux développeurs du CRM et à l'administrateur chargé de l'activation. Il décrit le SDK navigateur v1 de la version publiée le 23 octobre 2026.
+Ce guide s'adresse aux développeurs du CRM et à l'administrateur chargé de l'activation. Il décrit le SDK navigateur v1 de la version publiée le 23 octobre 2026, puis l'API serveur et les webhooks ajoutés le 10 décembre 2026 (chapitres 16 et 17).
 
 **Service :** https://phone.apisnix-crm.com
 
@@ -19,6 +19,8 @@ Ce guide s'adresse aux développeurs du CRM et à l'administrateur chargé de l'
 - Préparer le numéro d'un contact, puis laisser l'agent lancer l'appel.
 - Réagir aux appels entrants, aux changements d'état et à la fin d'un appel.
 - Associer les événements observés à une fiche CRM, selon vos règles métier.
+- Récupérer depuis votre serveur les appels de votre équipe et leurs enregistrements (chapitre 16).
+- Être prévenu par webhook à chaque étape d'un appel, même navigateur fermé (chapitre 17).
 
 ### Composition du kit
 
@@ -40,17 +42,17 @@ Le kit ne contient aucun accès réel. Les identifiants et numéros des exemples
 
 ### Le point d'entrée public
 
-ApisnixPhone API est, dans cette version, un **SDK JavaScript avec une interface téléphonique embarquée dans une iframe**. Le CRM dialogue avec ce panneau. Ce n'est pas une API REST publique de création de lignes, de facturation ou d'export de données.
+ApisnixPhone API est, dans cette version, un **SDK JavaScript avec une interface téléphonique embarquée dans une iframe**. Le CRM dialogue avec ce panneau. Ce n'est pas une API REST publique de création de lignes ou de facturation. Depuis l'édition 1.3, une API serveur en lecture seule et des webhooks complètent le SDK pour les appels et les enregistrements : chapitres 16 et 17.
 
 | Disponible dans le SDK v1 | Hors du contrat v1 |
 | --- | --- |
 | Montage du téléphone et suivi de son état | Création de phones, SSO ou connexion par clé API |
 | Préparation d'un numéro | Appel automatique, réponse ou raccrochage depuis le CRM |
-| Événements d'appel observés par le panneau | Webhooks et livraison durable au serveur CRM |
+| Événements d'appel observés par le panneau | Livraison durable au serveur CRM par le SDK : utiliser les webhooks (chapitre 17) |
 | Identifiant, sens, numéro, phase et dates d'appel | Export complet du journal, contacts, notes et qualifications |
-| Issue d'appel lorsqu'elle est connue | Audio, enregistrements, DTMF et diagnostic SIP transmis au CRM |
+| Issue d'appel lorsqu'elle est connue | Audio, DTMF et diagnostic SIP transmis au CRM ; les enregistrements se récupèrent par l'API serveur (chapitre 16) |
 
-Le journal, les contacts et les enregistrements éventuellement accessibles **dans le téléphone** ne deviennent pas des données accessibles au site parent. Les fonctions de la ligne restent soumises aux droits et services activés pour le client.
+Le journal, les contacts et les enregistrements éventuellement accessibles **dans le téléphone** ne deviennent pas des données accessibles au site parent : la page du CRM ne les reçoit jamais. Seul votre serveur, avec sa clé, peut lire les appels et les enregistrements de l'équipe (chapitre 16). Les fonctions de la ligne restent soumises aux droits et services activés pour le client.
 
 ### Activation par l'administrateur APISNIX
 
@@ -300,7 +302,7 @@ Si vous persistez des activités, associer l'identifiant d'appel à votre contex
 
 Les événements décrivent les appels observés par ce panneau lorsqu'il est ouvert. Ils ne sont ni des webhooks, ni une file de messages persistante. Ne pas supposer une livraison exactement une fois, une réception de toutes les phases ou un rattrapage après fermeture du CRM.
 
-Le journal **du téléphone** peut récupérer des appels manqués à la reconnexion ; cette récupération ne produit pas un export historique équivalent vers le CRM. Un besoin de synchronisation exhaustive, de statistiques certifiées ou d'enregistrement serveur doit faire l'objet d'une interface supplémentaire avec APISNIX.
+Le journal **du téléphone** peut récupérer des appels manqués à la reconnexion ; cette récupération ne produit pas un export historique équivalent vers le CRM. Pour une synchronisation fiable des appels et la récupération des enregistrements, utiliser l'API serveur (chapitre 16) et les webhooks (chapitre 17). Des statistiques certifiées restent hors de ce contrat.
 
 ### Compatibilité
 
@@ -367,7 +369,7 @@ L'ouverture de la même ligne ailleurs peut reprendre sa connexion. Utiliser un 
 | Mot de passe, jeton ou secret SIP | Non. |
 | Historique complet et appels manqués récupérés du serveur | Non. |
 | Contacts, noms privés, notes, qualifications, rappels | Non. |
-| Audio, enregistrements et DTMF | Non. |
+| Audio, enregistrements et DTMF | Non par le SDK. Enregistrements : par l'API serveur, chapitre 16. |
 
 Les numéros et événements d'appel peuvent constituer des données personnelles. Définir les accès CRM, l'information des utilisateurs, les champs conservés, la durée de conservation et les modalités d'effacement selon votre contexte. Désactiver la capture de ces données dans les outils d'analyse ou de replay non nécessaires. Le kit n'ajoute aucun stockage persistant ni télémétrie côté CRM.
 
@@ -532,7 +534,7 @@ Les accès individuels sont remis séparément. Ni le guide, ni le kit, ni le co
 
 Conserver votre propre code d'intégration dans votre dépôt, avec sa recette. Lors d'une évolution du CRM, vérifier particulièrement le routeur, la CSP, la Permissions-Policy et les scripts de sécurité ou de mesure qui pourraient interagir avec le panneau.
 
-Utiliser l'URL officielle du SDK. Ne pas maintenir une copie isolée de `apisnix-embed.js` sans ses modules et une procédure de mise à jour convenue. Le contrat décrit ici porte sur la version v1 ; une extension REST, un SSO, des webhooks ou des commandes supplémentaires doivent être documentés séparément avant utilisation.
+Utiliser l'URL officielle du SDK. Ne pas maintenir une copie isolée de `apisnix-embed.js` sans ses modules et une procédure de mise à jour convenue. Le contrat du SDK porte sur la version v1. L'API serveur et les webhooks sont décrits aux chapitres 16 et 17 ; un SSO ou des commandes supplémentaires doivent être documentés séparément avant utilisation.
 
 ### Références de cette édition
 
@@ -662,4 +664,137 @@ L’administrateur choisit l’équipe, son activation et le champ Entreprise.
 Capture du module publié, filtrée sur des équipes de test ; aucun client activé
 automatiquement. Le changement prend effet à la prochaine connexion.
 
-**Fin du guide - édition 1.2.**
+<!-- pagebreak -->
+
+## 16. API serveur : appels et enregistrements
+
+Cette API permet à **votre serveur** de lire les appels des phones de votre équipe et de télécharger leurs enregistrements, sans navigateur ouvert. Elle est en lecture seule et ne remplace pas le SDK : le panneau reste le seul moyen de téléphoner.
+
+### Clé d'accès
+
+APISNIX crée la clé pour votre intégration et vous la transmet une seule fois. Elle commence par `apxk_`. La conserver côté serveur uniquement, dans votre coffre de secrets : ne jamais la placer dans une page, une application mobile, une URL ou un dépôt de code. En cas de doute, demander son renouvellement : l'ancienne clé cesse de fonctionner immédiatement.
+
+Chaque requête porte l'en-tête `Authorization: Bearer <clé>` vers `https://phone.apisnix-crm.com`.
+
+| Requête | Réponse |
+| --- | --- |
+| `GET /api/v1/calls` | Appels de l'équipe, du plus ancien au plus récent. |
+| `GET /api/v1/calls/<id>` | Un appel, par exemple pour revoir si son enregistrement est prêt. |
+| `GET /api/v1/recordings/<id>/audio` | Le fichier audio, MP3 ou WAV ; l'en-tête `Range` est accepté. |
+
+<!-- pagebreak -->
+
+### Lister les appels
+
+| Paramètre | Rôle |
+| --- | --- |
+| `since`, `until` | Bornes sur le début de l'appel : date ISO 8601 avec fuseau, ou secondes Unix. |
+| `limit` | 1 à 200 appels par page ; 200 par défaut. |
+| `cursor` | Valeur `next_cursor` de la page précédente ; `null` signale la fin. |
+
+```json
+{
+  "calls": [{
+    "id": 24, "phone": "1013", "direction": "outbound",
+    "number": "33612345678",
+    "started_at": "2026-12-10T09:58:41Z",
+    "answered_at": "2026-12-10T09:58:49Z",
+    "ended_at": "2026-12-10T10:02:00Z",
+    "status": "ended", "outcome": "ANSWERED", "talk_seconds": 191,
+    "recordings": [{
+      "id": "pbx:123", "created_at": "2026-12-10T09:58:41Z",
+      "duration": 190, "status": "available",
+      "audio_url": "https://phone.apisnix-crm.com/api/v1/recordings/pbx:123/audio"
+    }]
+  }],
+  "next_cursor": null
+}
+```
+
+`direction` vaut `outbound` ou `inbound`. `status` vaut `in_progress` ou `ended` ; `outcome` n'est renseigné qu'une fois l'appel terminé. Un enregistrement est `processing` pendant sa conversion, quelques minutes après l'appel, puis `available`.
+
+```bash
+curl -H "Authorization: Bearer $APISNIX_KEY" \
+  "https://phone.apisnix-crm.com/api/v1/calls?since=2026-12-10T00:00:00Z"
+```
+
+### Erreurs
+
+| Code | Signification |
+| --- | --- |
+| 400 | Paramètre invalide. |
+| 401 | Clé absente, invalide ou révoquée. |
+| 403 | Intégration suspendue. |
+| 404 | Appel ou enregistrement inconnu, ou hors de votre équipe. |
+| 409 | Enregistrement pas encore prêt : réessayer quelques minutes plus tard. |
+| 429 | Plus de 120 requêtes par minute. |
+
+### Limites
+
+- La clé ne voit que les phones actuellement rattachés à votre équipe, à partir de leur rattachement, sur trois mois d'historique au plus.
+- Les contacts, notes, qualifications et secrets ne sont pas exposés.
+- L'identifiant d'appel de l'API n'est pas celui des événements du SDK navigateur : rapprocher les deux par phone, numéro et heure.
+- Les enregistrements n'existent que si l'enregistrement des appels est activé pour vos lignes. Ils peuvent contenir des données personnelles : définir vos règles d'accès, de conservation et d'information des personnes.
+
+<!-- pagebreak -->
+
+## 17. Webhooks
+
+Avec un webhook, APISNIX prévient votre serveur à chaque étape d'un appel de votre équipe, même si aucun navigateur n'est ouvert. Vous indiquez à APISNIX une adresse HTTPS ; APISNIX vous transmet une seule fois un secret de signature commençant par `whsec_`.
+
+| Événement | Envoyé quand |
+| --- | --- |
+| `call.started` | Un appel commence sur un phone de l'équipe. |
+| `call.answered` | L'appel est décroché. |
+| `call.ended` | L'appel est terminé ; `missed` vaut `true` pour un appel entrant non décroché. |
+| `recording.available` | L'enregistrement de l'appel est prêt à être téléchargé. |
+| `webhook.test` | Test déclenché par APISNIX à votre demande. |
+
+### Message reçu
+
+Chaque événement est un `POST` JSON. `data.call` a exactement la forme décrite au chapitre 16 ; `recording.available` ajoute `data.recording`.
+
+```json
+{
+  "id": "evt_3_c24_ended",
+  "type": "call.ended",
+  "created_at": "2026-12-10T10:02:01Z",
+  "data": { "call": { "id": 24, "phone": "1013" }, "missed": false }
+}
+```
+
+| En-tête | Contenu |
+| --- | --- |
+| `X-Apisnix-Event` | Type de l'événement. |
+| `X-Apisnix-Delivery` | Identifiant unique de l'événement, identique lors d'un nouvel essai. |
+| `X-Apisnix-Timestamp` | Heure d'envoi, en secondes Unix. |
+| `X-Apisnix-Signature` | `v1=` suivi du HMAC-SHA256, en hexadécimal, de `timestamp + "." + corps brut` avec votre secret. |
+
+<!-- pagebreak -->
+
+### Vérifier la signature
+
+Calculer la signature sur le corps **brut** reçu, avant toute analyse JSON, et la comparer en temps constant. Refuser un horodatage vieux de plus de cinq minutes.
+
+```python
+import hashlib, hmac
+
+def authentique(secret, horodatage, corps_brut, signature):
+    attendu = 'v1=' + hmac.new(secret.encode(),
+        horodatage.encode() + b'.' + corps_brut,
+        hashlib.sha256).hexdigest()
+    return hmac.compare_digest(attendu, signature)
+```
+
+### Règles de livraison
+
+- Répondre par un code 2xx en moins de six secondes ; traiter ensuite l'événement de votre côté.
+- Un même événement peut arriver deux fois : ignorer un `X-Apisnix-Delivery` déjà traité.
+- Après un échec, APISNIX réessaie après 30 secondes, 2 minutes, 10 minutes, 30 minutes puis toutes les heures ; les événements suivants attendent et repartent dans l'ordre au premier succès.
+- Un événement non remis au bout de 24 heures est abandonné : rattraper alors les appels avec `GET /api/v1/calls`.
+- Seuls les appels postérieurs à la mise en place du webhook sont envoyés.
+- Un appel connu d'APISNIX seulement une fois terminé donne un seul `call.ended`.
+- L'adresse doit être en HTTPS sur le port 443, avec un certificat valide et un nom de domaine public ; les redirections ne sont pas suivies.
+- Le téléchargement d'un enregistrement annoncé par webhook passe par l'API serveur, donc par votre clé.
+
+**Fin du guide - édition 1.3.**

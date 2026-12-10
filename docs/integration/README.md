@@ -1,9 +1,9 @@
 # Documentation technique à remettre aux clients
 
-Édition française 1.2 du 23 octobre 2026, contrat SDK navigateur v1.
+Édition française 1.3 du 10 décembre 2026 : contrat SDK navigateur v1, API serveur et webhooks.
 
 - [Guide maintenable](INTEGRATION_API_FR.md).
-- [PDF prêt à transmettre](../../output/pdf/ApisnixPhone-API-Guide-integration-FR.pdf), 19 pages.
+- [PDF prêt à transmettre](../../output/pdf/ApisnixPhone-API-Guide-integration-FR.pdf), 24 pages.
 - [Kit client](../../output/ApisnixPhone-API-Kit-integration-FR.zip) : PDF, source Markdown et dossier [exemple](exemple/README.md).
 - [Contrat interne et historique de validation](../WEBPHONE_EMBED.md), non inclus dans le kit.
 
@@ -69,3 +69,15 @@ prochaine connexion, poste/droits conservés, expiration et recette client. Capt
 d’administration incluse dans le PDF et le ZIP ; le SDK externe conserve son
 contrat. 19 pages et 15 signets. La source détaillée est `VICIDIAL_PILOT.md` ;
 les recettes du premier pilote synthétique restent identifiées comme historiques.
+
+## Édition 1.3 : API serveur et webhooks
+
+Demande de Franck du 10 décembre 2026. Chapitre 16 : lecture des appels de
+l'équipe et téléchargement des enregistrements par le serveur du client, avec
+une clé `apxk_`. Chapitre 17 : webhooks `call.started`, `call.answered`,
+`call.ended`, `recording.available`, signature HMAC et règles de livraison.
+Les passages qui disaient les webhooks et les enregistrements hors contrat
+renvoient à ces chapitres. Le contrat du SDK, l'exemple et les captures sont
+inchangés. 24 pages et 17 signets ; pages 19 à 24 rendues avec Poppler et relues.
+Source technique et état de publication : dépôt de gestion,
+`docs/API_SERVEUR_CRM.md` et `supervision/ops/HERMES.md`.
