@@ -52,6 +52,18 @@ describe('SDK lifecycle', () => {
     expect(vi.getTimerCount()).toBe(0);
     h.client.destroy();
   });
+  it('signs in with a single-use ticket only, and waits longer for the line', async () => {
+    const h = harness(); h.receive({ type: 'ready' });
+    await expect(h.client.signIn('1001:password')).resolves.toBe('sign-in-refused');
+    const ticket = 'apxt_' + 'a'.repeat(43);
+    const promise = h.client.signIn(ticket);
+    const request = h.frame.contentWindow.postMessage.mock.calls.at(-1)![0];
+    expect(request).toMatchObject({ type: 'sign-in', ticket });
+    vi.advanceTimersByTime(20_000);
+    h.receive({ type: 'result', requestId: request.requestId, code: 'signed-in' });
+    await expect(promise).resolves.toBe('signed-in');
+    h.client.destroy();
+  });
   it('bounds handshake and command waits, and clears pending requests on destroy', async () => {
     const h = harness(); vi.advanceTimersByTime(12_000);
     expect(h.onError).toHaveBeenCalledWith('handshake-timeout');

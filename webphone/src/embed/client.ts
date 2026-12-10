@@ -1,4 +1,4 @@
-import { PROTOCOL, phoneEvent, safeOrigin, type PhoneEvent, type ResultCode } from './protocol';
+import { PROTOCOL, TICKET, phoneEvent, safeOrigin, type PhoneEvent, type ResultCode } from './protocol';
 import { validContact, type CustomerContact } from './contact';
 export type { CustomerContact } from './contact';
 export type { PhoneEvent, PublicCall, PublicState } from './protocol';
@@ -81,11 +81,11 @@ export function createApisnixPhone(options: EmbedOptions) {
     hello();
     if (Date.now() - lastMessage > 5000 && !lost) { lost = true; options.onError?.('heartbeat-timeout'); }
   }, 1000) : undefined;
-  const request = (payload: Record<string, unknown>): Promise<ResultCode> => {
+  const request = (payload: Record<string, unknown>, wait = 5000): Promise<ResultCode> => {
     if (destroyed || !ready) return Promise.reject(new Error('phone-not-ready'));
     const requestId = crypto.randomUUID();
     return new Promise((resolve, reject) => {
-      const timer = setTimeout(() => { pending.delete(requestId); reject(new Error('command-timeout')); }, 5000);
+      const timer = setTimeout(() => { pending.delete(requestId); reject(new Error('command-timeout')); }, wait);
       pending.set(requestId, { resolve, reject, timer });
       send({ ...payload, requestId });
     });
@@ -100,6 +100,15 @@ export function createApisnixPhone(options: EmbedOptions) {
     setContact(contact: CustomerContact | null, callId?: string): Promise<ResultCode> {
       if (!validContact(contact) || callId !== undefined && (typeof callId !== 'string' || callId.length > 200)) return Promise.resolve('invalid-contact');
       return request({ type: 'set-contact', contact, callId });
+    },
+    /**
+     * Automatic sign-in, when APISNIX enabled it for this CRM: pass the single-use ticket your server just
+     * obtained from POST /api/v1/phone-sessions. Resolves once the line is connected or refused.
+     */
+    signIn(ticket: string): Promise<ResultCode> {
+      if (destroyed || !ready) return Promise.reject(new Error('phone-not-ready'));
+      if (typeof ticket !== 'string' || !TICKET.test(ticket)) return Promise.resolve('sign-in-refused');
+      return request({ type: 'sign-in', ticket }, 45_000);
     },
     /** Removing the iframe disconnects its line and can end an ongoing call. */
     destroy() {

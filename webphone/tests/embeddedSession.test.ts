@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { HttpRecordingsSource } from '../src/recordings/client';
-import { configureEmbeddedSession, clearEmbeddedSession, openEmbeddedSession, sessionFetch } from '../src/http/embeddedSession';
+import { configureEmbeddedSession, clearEmbeddedSession, openEmbeddedSession, redeemTicket, sessionFetch } from '../src/http/embeddedSession';
 
 const secret = 'a'.repeat(43);
 beforeEach(() => { vi.stubGlobal('location', { origin: 'https://phone.example' }); configureEmbeddedSession('https://crm.example'); });
@@ -19,6 +19,18 @@ describe('embedded HTTP transport', () => {
     expect(new Headers(init.headers).get('X-CSRF-Token')).toBe('csrf');
     clearEmbeddedSession(); await sessionFetch('/api/me');
     expect(new Headers((fetcher.mock.calls as unknown as [string, RequestInit][])[2]![1].headers).has('Authorization')).toBe(false);
+  });
+  it('redeems a ticket with the parent origin, without cookies, and treats any refusal as no access', async () => {
+    const fetcher = vi.fn(async () => Response.json({ username: 'fiction', password: 'fiction-password' })); vi.stubGlobal('fetch', fetcher);
+    await expect(redeemTicket('/api', 'apxt_' + 'a'.repeat(43))).resolves.toEqual({ username: 'fiction', password: 'fiction-password' });
+    const [url, init] = (fetcher.mock.calls as unknown as [string, RequestInit][])[0]!;
+    expect(url).toBe('/api/embed-ticket');
+    expect(init).toMatchObject({ method: 'POST', credentials: 'omit', redirect: 'error' });
+    expect(new Headers(init.headers).get('X-Apisnix-Embed-Origin')).toBe('https://crm.example');
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'invalid-ticket' }, { status: 401 })));
+    await expect(redeemTicket('/api', 'apxt_' + 'a'.repeat(43))).resolves.toBeNull();
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ username: 'fiction' })));
+    await expect(redeemTicket('/api', 'apxt_' + 'a'.repeat(43))).resolves.toBeNull();
   });
   it('refuses all off-origin and static destinations before fetch', async () => {
     const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);

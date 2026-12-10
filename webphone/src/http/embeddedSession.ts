@@ -20,6 +20,16 @@ export async function openEmbeddedSession(base: string, username: string, passwo
   return response;
 }
 
+/** Exchanges the CRM's single-use ticket for the line's access. Kept in memory by the caller only, never stored. */
+export async function redeemTicket(base: string, ticket: string): Promise<{ username: string; password: string } | null> {
+  const response = await sessionFetch(base + '/embed-ticket', { method: 'POST',
+    headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ ticket }), signal: AbortSignal.timeout(15000) });
+  if (!response.ok) return null;
+  const value = await response.json() as { username?: unknown; password?: unknown };
+  return typeof value.username === 'string' && typeof value.password === 'string' && value.username && value.password
+    ? { username: value.username, password: value.password } : null;
+}
+
 export const sessionFetch: typeof fetch = (input, init) => {
   if (!parentOrigin) return fetch(input, init);
   // Never forward the bearer to another origin, a static file or a redirect.

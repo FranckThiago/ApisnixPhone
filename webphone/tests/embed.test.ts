@@ -42,6 +42,11 @@ describe('embedded origin boundary', () => {
   });
 });
 describe('embedded commands and public events', () => {
+  it('accepts a well-formed sign-in ticket and nothing that looks like a password', () => {
+    expect(command({ ...base, type: 'sign-in', requestId: 'req-1', ticket: 'apxt_' + 'a'.repeat(43) })).toBe(true);
+    for (const ticket of ['secret', 'apxt_short', 'apxk_' + 'a'.repeat(43), 42, undefined]) expect(command({ ...base, type: 'sign-in', requestId: 'req-1', ticket })).toBe(false);
+    expect(command({ ...base, type: 'sign-in', requestId: 'req-1', username: '1001', password: 'secret' })).toBe(false);
+  });
   it('accepts only bounded prepare-call commands, not credential or call-control commands', () => {
     expect(command({ ...base, type: 'prepare-call', requestId: 'req-1', number: '+33 1 00 00 00 01' })).toBe(true);
     for (const value of [null, [], {}, { ...base, type: 'login', username: '1001', password: 'secret' }, { ...base, type: 'call', number: '1001' }, { ...base, type: 'prepare-call', requestId: 'req-1', number: '1'.repeat(41) }, { ...base, type: 'prepare-call', requestId: 'req-1', number: 1001 }]) expect(command(value)).toBe(false);

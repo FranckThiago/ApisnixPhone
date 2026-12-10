@@ -1,10 +1,10 @@
-import { configureEmbeddedSession } from '../http/embeddedSession';
+import { configureEmbeddedSession, redeemTicket } from '../http/embeddedSession';
 import { useEffect, useRef, useState } from 'react';
 import { LogOut, ShieldCheck } from 'lucide-react';
 import { App } from '../app/App';
 import { AppProvider, useApp, usePhone } from '../app/AppContext';
 import { useI18n } from '../i18n';
-import { allowedOrigins, authorizedMessage, command, envelope, PROTOCOL, type PhoneEvent } from './protocol';
+import { allowedOrigins, authorizedMessage, command, envelope, PROTOCOL, type PhoneEvent, type ResultCode } from './protocol';
 import { prepareResult, publicCall, publicState } from './state';
 import { validContact, visibleContact, type ContactContext } from './contact';
 import { ContactCard } from './ContactCard';
@@ -12,9 +12,11 @@ import { ConferencePhone } from '../vicidial/ConferencePhone';
 
 type Parent = { origin: string; channel: string };
 const origins = allowedOrigins(import.meta.env.VITE_EMBED_ALLOWED_ORIGINS, location.origin, import.meta.env.VITE_APP_MODE !== 'live', import.meta.env.DEV);
+const apiBase = String(import.meta.env.VITE_RECORDINGS_URL ?? '/api').replace(/\/$/, '');
 const conferenceMode = new URLSearchParams(location.search).get('mode') === 'conference';
 function Phone({ parent }: { parent: Parent }) {
-  const { phone, sessionOpen, setDial, setView, logout } = useApp();
+  const { phone, sessionOpen, setDial, setView, login, logout } = useApp();
+  const signingIn = useRef(false);
   const snapshot = usePhone();
   const { t } = useI18n();
   const seenCalls = useRef(new Map<string, string>());
@@ -47,6 +49,18 @@ function Phone({ parent }: { parent: Parent }) {
         send({ type: 'result', requestId: event.data.requestId, code });
         return;
       }
+      if (event.data.type === 'sign-in') {
+        const { requestId, ticket } = event.data;
+        const answer = (code: ResultCode) => send({ type: 'result', requestId, code });
+        if (sessionOpen || signingIn.current) { answer('already-connected'); return; }
+        signingIn.current = true;
+        // The ticket is spent whatever happens next; the access it gives is handed to the ordinary sign-in.
+        void redeemTicket(apiBase, ticket).then(async access => {
+          if (!access) return answer('sign-in-refused');
+          answer(await login(access) ? 'signed-in' : 'sign-in-failed');
+        }).catch(() => answer('sign-in-failed')).finally(() => { signingIn.current = false; });
+        return;
+      }
       const code = conferenceMode ? 'call-in-progress' : prepareResult(event.data.number, phone.getSnapshot(), sessionOpen);
       if (code === 'prepared') {
         if (phone.getSnapshot().call?.phase === 'ended') phone.dismiss();
@@ -56,7 +70,7 @@ function Phone({ parent }: { parent: Parent }) {
     };
     window.addEventListener('message', receive);
     return () => window.removeEventListener('message', receive);
-  }, [parent, phone, sessionOpen, setDial, setView]);
+  }, [parent, phone, sessionOpen, setDial, setView, login]);
   useEffect(() => {
     window.parent.postMessage({ protocol: PROTOCOL, channel: parent.channel, type: 'state', state: publicState(snapshot, sessionOpen) }, parent.origin);
     if (!sessionOpen) { seenCalls.current.clear(); return; }
