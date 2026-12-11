@@ -391,6 +391,8 @@ input[type=range] { accent-color: var(--brand); }
 .scheduler-presets { display: flex; flex-wrap: wrap; gap: 6px; }
 .scheduler-presets button { min-height: 38px; padding: 7px 10px; border: 1px solid var(--planner-border); border-radius: 10px; background: var(--planner-field); font-size: 12px; font-weight: 600; }
 .scheduler-presets button[aria-pressed=true] { background: var(--green-soft); color: var(--green-strong); border-color: var(--green); }
+.scheduler-moment { display: grid; grid-template-columns: 1.3fr 1fr; gap: 8px; } .scheduler-moment label { display: grid; gap: 5px; min-width: 0; font-size: 12px; color: var(--planner-muted); } p.scheduler-error:empty { display: none; } p.scheduler-error { color: var(--danger); font-size: 12.5px; font-weight: 600; }
+.callbacks-head-actions { display: flex; flex-wrap: wrap; align-items: flex-start; gap: 10px; } .callbacks-head-actions .calendar-new { padding: 0 16px; }
 .scheduler-calendar { border: 1px solid var(--planner-border); border-radius: 12px; padding: 10px; background: var(--planner-field); }
 .scheduler-month { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 5px; } .scheduler-month b { text-transform: capitalize; font-size: 14px; } .scheduler-month .icon-button { width: 40px; height: 40px; color: var(--planner-text); }
 .scheduler-days { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; text-align: center; }

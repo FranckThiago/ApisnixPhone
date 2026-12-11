@@ -836,12 +836,13 @@ l'interface. Pas de renouvellement de certificat exigé comme préalable.
 ### Planifier un rappel (formulaire revu le 22 octobre 2026)
 
 Depuis le journal, une fiche contact, la fin d’appel ou la page Rappels avec
-un numéro saisi : calendrier mensuel visible, choix séparé des heures et minutes
-au format 24 h, indication de l’heure locale de l’appareil, motif facultatif et
-récapitulatif complet. Les raccourcis (15 minutes, une heure, demain…) sélectionnent
+un numéro saisi. Réduit le 11 décembre 2026 (comme « Quand rappeler ? » de l’écran
+agent) : un champ date, un champ heure, motif facultatif ; la grille du mois, les
+listes heures/minutes et le récapitulatif sont retirés. Les raccourcis (15 minutes, une heure, demain…) sélectionnent
 le créneau ; seul « Planifier le rappel » l’enregistre. Les jours passés sont
-désactivés et la date/heure doit encore être future au moment de confirmer.
-Le calendrier commence le lundi ; textes et dates suivent la langue FR/EN/ES.
+refusés et la date/heure doit encore être future au moment de confirmer.
+Textes et dates suivent la langue FR/EN/ES. La page Rappels a aussi un bouton
+« Nouveau rappel » (formulaire du calendrier de la barre du haut).
 État de publication : voir PROJECT_STATE.
 
 ## 16. Livraison et reprise après chaque lot

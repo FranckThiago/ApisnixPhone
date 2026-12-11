@@ -412,9 +412,10 @@ entouré d’un contour rouge qui clignote ; le bouton reste vert, un bouton rou
 évoquant « raccrocher » (`isUrgentCallback`, `CALLBACK_URGENT_MS`) :
 carte « Rappels » sous le clavier, page Rappels et rappels de groupe. Sans
 animation si le système demande moins de mouvement (contour rouge fixe). Le
-calendrier du planificateur masque les semaines déjà passées ; les jours
-choisissables sont des cases bordées, les jours passés s’effacent, aujourd’hui
-est cerclé de vert. Le planificateur se ferme par une croix en haut à droite
+planificateur est réduit depuis le 11 décembre (pas encore publié) : choix
+rapides, un champ date, un champ heure, le motif — plus de grille du mois. La
+page Rappels porte un bouton « Nouveau rappel » qui ouvre le formulaire du
+calendrier de la barre du haut. Le planificateur se ferme par une croix en haut à droite
 (rouge au survol) ; le lien « Annuler » du bas a disparu. Sur la page Rappels,
 quand la liste fait moins de 960 px, les boutons passent sous le nom : l’heure
 et « En retard » ne sont plus coupés. L’onglet Audio n’a plus de bouton « Fermer l’accès » :

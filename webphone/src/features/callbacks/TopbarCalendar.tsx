@@ -8,6 +8,9 @@ import type { Callback } from '../../domain/types';
 import { dateFormat, useI18n } from '../../i18n';
 import { CallbackForm } from './CallbackForm';
 
+/** Asked by the « Nouveau rappel » button of the Callbacks page: opens the calendar on its new-callback form. */
+export const NEW_CALLBACK_EVENT = 'apisnix:new-callback';
+
 /** What the panel edits: nothing, a new callback, or an existing one. */
 type Editing = null | 'new' | Callback;
 
@@ -20,6 +23,12 @@ export function TopbarCalendar() {
   const root = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
   const panelId = useId();
+
+  useEffect(() => {
+    const create = () => { setEditing('new'); setOpen(true); };
+    window.addEventListener(NEW_CALLBACK_EVENT, create);
+    return () => window.removeEventListener(NEW_CALLBACK_EVENT, create);
+  }, []);
 
   useEffect(() => {
     if (!open) return;

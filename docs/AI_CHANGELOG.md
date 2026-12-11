@@ -1,5 +1,18 @@
 # Journal des changements
 
+## Rappels : bouton « Nouveau rappel » et planificateur réduit — 11 décembre 2026
+
+Demande de Franck. La page **Rappels** porte un bouton **Nouveau rappel** : il ouvre le
+calendrier de la barre du haut directement sur son formulaire (numéro, nom, date, heure,
+note), sans passer par la fin d’un appel (`NEW_CALLBACK_EVENT`, `TopbarCalendar.tsx`,
+`Callbacks.tsx`). Le planificateur « Planifier un rappel » (journal, fiche, carte d’appel,
+page Rappels) est réduit comme « Quand rappeler ? » de l’écran agent : choix rapides, un
+champ date, un champ heure, le motif ; la grille du mois, les deux listes heures/minutes
+et le résumé vert sont retirés (`CallbackScheduler.tsx`, 432 px de haut dans l’aperçu).
+Vérifié en démonstration locale (typecheck, lint, tests). **Pas encore publié** sur
+phone.apisnix-crm.com ; guides clients non modifiés (captures du planificateur à refaire
+sur demande).
+
 ## Réglages Audio : enregistrer 10 s et s’écouter — 7 décembre 2026
 
 Demande de Franck. Sous « Tester le micro » (barre de niveau, déjà en place avec le

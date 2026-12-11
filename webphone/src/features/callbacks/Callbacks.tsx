@@ -1,5 +1,5 @@
 import { GroupCallbacks, PromoteCallback } from '../../team/GroupCallbacks';
-import { AlarmClock, Check, Clock3, Phone, Trash2, Undo2 } from 'lucide-react';
+import { AlarmClock, Check, Clock3, Phone, Plus, Trash2, Undo2 } from 'lucide-react';
 import { useState } from 'react';
 import { useApp, useData } from '../../app/AppContext';
 import { useNow } from '../../app/clock';
@@ -11,6 +11,7 @@ import type { Callback } from '../../domain/types';
 import { useI18n } from '../../i18n';
 import { findContact } from '../../storage/DataStore';
 import { CallbackScheduler } from './CallbackScheduler';
+import { NEW_CALLBACK_EVENT } from './TopbarCalendar';
 
 function Row({ callback, now, overdue = false }: { callback: Callback; now: number; overdue?: boolean }) {
   const { store, placeCall } = useApp();
@@ -56,7 +57,10 @@ export function Callbacks() {
       <header className="page-head">
         <div><p className="eyebrow">{t('callbacks.eyebrow')}</p><h1><span className="swoosh">{t('callbacks.title')}</span></h1>
           <p className="lead">{t('callbacks.lead')}</p></div>
-        {typed.valid && <CallbackScheduler number={dial} />}
+        <div className="callbacks-head-actions">
+          {typed.valid && <CallbackScheduler number={dial} />}
+          <button type="button" className="calendar-new" onClick={() => window.dispatchEvent(new Event(NEW_CALLBACK_EVENT))}><Plus size={16} /> {t('calendar.new')}</button>
+        </div>
       </header>
       <GroupCallbacks />
       {pending === 0 && groups.done.length === 0 ? (
