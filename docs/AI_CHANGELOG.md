@@ -1,5 +1,15 @@
 # Journal des changements
 
+## Drapeau français pour les numéros à 9 chiffres — 11 décembre 2026
+
+Demande de Franck. Sur les DID français nationaux, l’appelant arrive en 9 chiffres, sans 0
+ni 33 (relevé de l’historique des DID du dialer). `describeNumber` le lisait déjà comme
+français pour un appel entrant, mais pas quand le même numéro revenait sans sens d’appel :
+rappel planifié, contact, clavier, palette. Un numéro de 9 chiffres qui n’est pas un numéro
+international valide et qui est un numéro français valide reçoit maintenant le drapeau
+français partout. Affichage seulement : les chiffres composés ne changent pas
+(`webphone/src/domain/numbers.ts`, tests ajustés).
+
 ## Rappels : bouton « Nouveau rappel » et planificateur réduit — 11 décembre 2026
 
 Demande de Franck. La page **Rappels** porte un bouton **Nouveau rappel** : il ouvre le

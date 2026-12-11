@@ -139,6 +139,13 @@ export function describeNumber(dialTarget: string, direction?: 'inbound' | 'outb
   }
   // Known France carrier selector: metadata only, the leading 9 is still dialled.
   const countryTarget = /^90033[1-9]\d{8}$/.test(dialTarget) ? dialTarget.slice(1) : dialTarget;
+  // Callers on the French national DIDs arrive as nine digits, without 0 or 33 (DID history, 11 December 2026).
+  // Kept that way in the journal, a callback or the dial pad, such a number is French unless it is a valid
+  // international number written with its bare country code. Display only: the digits are not changed.
+  if (/^[1-9]\d{8}$/.test(countryTarget) && !parsePhoneNumberFromString('+' + countryTarget)?.isValid()
+      && parsePhoneNumberFromString('+33' + countryTarget)?.isValid()) {
+    return { kind: 'national', country: NATIONAL_COUNTRY, countryName: countryName(NATIONAL_COUNTRY), display: dialTarget };
+  }
   const international = withCountryCode(countryTarget);
   if (international) {
     const typer = new AsYouType();
