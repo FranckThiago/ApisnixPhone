@@ -1,8 +1,23 @@
 # Construction et validation
 
+## Rappels : « Nouveau rappel » et planificateur réduit — 11 décembre 2026
+
+Release active **`20261211-nouveau-rappel`**, source `9a053eb`, depuis
+**15:45:46 Douala** sur Hermes, sur demande de Franck (« publies tout ») : bouton
+« Nouveau rappel » sur la page Rappels, planificateur réduit à date, heure et motif.
+Build live isolé du commit avec `VITE_CALL_WAITING_LINES=*`, réglages comparés au
+bundle précédent (mode, WSS, lignes : identiques) ; 270 fichiers, seuls `index.html`,
+`main-DcjE9Mkd.js` et `main-DC5FkDUL.css` changent, anciens fichiers conservés pour
+les onglets ouverts. Archive sans `._*`, SHA-256
+`44868215c4e7bb37d7b72ac8bd9f833b11be0da60f84d93083f2911f20ecda3e`.
+413 tests, typage, lint ; fichiers servis vérifiés en HTTPS. **Pas regardé dans une
+session connectée en production.** Sauvegarde :
+`/root/apisnix-phone-backups/20261211-nouveau-rappel/`. Retour : repointer
+`current` sur **20261210-connexion-auto**.
+
 ## Connexion automatique par ticket (intégrations CRM) — 10 décembre 2026
 
-Release active **`20261210-connexion-auto`**, source `16d26bd`, depuis
+Release **`20261210-connexion-auto`** (remplacée le 11 décembre à 15:45:46), source `16d26bd`, depuis
 **13:22:35 Douala** sur Hermes, sur demande de Franck (« publies ») : le SDK
 gagne `signIn(ticket)` et le panneau embarqué échange le ticket puis se connecte
 par le parcours habituel. Sans ticket, rien ne change pour les agents ; l'option

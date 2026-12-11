@@ -412,7 +412,7 @@ entouré d’un contour rouge qui clignote ; le bouton reste vert, un bouton rou
 évoquant « raccrocher » (`isUrgentCallback`, `CALLBACK_URGENT_MS`) :
 carte « Rappels » sous le clavier, page Rappels et rappels de groupe. Sans
 animation si le système demande moins de mouvement (contour rouge fixe). Le
-planificateur est réduit depuis le 11 décembre (pas encore publié) : choix
+planificateur est réduit depuis le 11 décembre (release `20261211-nouveau-rappel`) : choix
 rapides, un champ date, un champ heure, le motif — plus de grille du mois. La
 page Rappels porte un bouton « Nouveau rappel » qui ouvre le formulaire du
 calendrier de la barre du haut. Le planificateur se ferme par une croix en haut à droite

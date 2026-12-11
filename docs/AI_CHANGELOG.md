@@ -9,8 +9,8 @@ note), sans passer par la fin d’un appel (`NEW_CALLBACK_EVENT`, `TopbarCalenda
 page Rappels) est réduit comme « Quand rappeler ? » de l’écran agent : choix rapides, un
 champ date, un champ heure, le motif ; la grille du mois, les deux listes heures/minutes
 et le résumé vert sont retirés (`CallbackScheduler.tsx`, 432 px de haut dans l’aperçu).
-Vérifié en démonstration locale (typecheck, lint, tests). **Pas encore publié** sur
-phone.apisnix-crm.com ; guides clients non modifiés (captures du planificateur à refaire
+Vérifié en démonstration locale (typecheck, lint, tests). Publié le même jour sur
+phone.apisnix-crm.com (release `20261211-nouveau-rappel`, voir OPERATIONS) ; guides clients non modifiés (captures du planificateur à refaire
 sur demande).
 
 ## Réglages Audio : enregistrer 10 s et s’écouter — 7 décembre 2026
