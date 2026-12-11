@@ -1,8 +1,22 @@
 # Construction et validation
 
+## Drapeau français pour les numéros à 9 chiffres — 11 décembre 2026
+
+Release active **`20261211-drapeau-9-chiffres`**, source `3f9e028`, depuis
+**16:26:04 Douala** sur Hermes, sur demande de Franck (« gère ça aussi et publies ») :
+un numéro de 9 chiffres (appelant d’un DID français national) porte le drapeau français
+aussi hors appel entrant. Build live isolé du commit avec `VITE_CALL_WAITING_LINES=*` ;
+270 fichiers, seuls `index.html` et `main-Lv413Ien.js` changent, anciens fichiers
+conservés. Archive sans `._*`, SHA-256
+`37399da2557d7df8d5f3845050a36418a86f3774fc7ba31eb0b49b8c26462998`. 415 tests,
+typage, lint ; fichiers servis vérifiés en HTTPS. **Pas regardé dans une session
+connectée en production.** Sauvegarde :
+`/root/apisnix-phone-backups/20261211-drapeau-9-chiffres/`. Retour : repointer
+`current` sur **20261211-nouveau-rappel**.
+
 ## Rappels : « Nouveau rappel » et planificateur réduit — 11 décembre 2026
 
-Release active **`20261211-nouveau-rappel`**, source `9a053eb`, depuis
+Release **`20261211-nouveau-rappel`** (remplacée le même jour à 16:26:04), source `9a053eb`, depuis
 **15:45:46 Douala** sur Hermes, sur demande de Franck (« publies tout ») : bouton
 « Nouveau rappel » sur la page Rappels, planificateur réduit à date, heure et motif.
 Build live isolé du commit avec `VITE_CALL_WAITING_LINES=*`, réglages comparés au
