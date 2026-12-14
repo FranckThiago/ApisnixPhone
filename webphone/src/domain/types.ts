@@ -125,6 +125,29 @@ const TAG_LABELS: Record<CallTag, MessageKey> = {
   'Pas intéressé': 'tag.notInterested', 'Mauvais numéro': 'tag.wrongNumber', 'Messagerie': 'tag.voicemail',
 };
 
+/** One status per call (Franck, 14 Dec 2026): choosing one replaces the previous, choosing it again clears it. */
+export const chooseTag = (tags: readonly string[], tag: string): string[] => (tags.includes(tag) ? [] : [tag]);
+
+/** A scheduled callback marks the call « À rappeler » only when the agent has not chosen a status yet. */
+export const callbackTags = (tags: readonly string[]): string[] | null => (tags.length ? null : [CALLBACK_TAG]);
+
+/**
+ * The call this device recorded for a call of the line history, to show the agent's status and notes there.
+ * Same direction, same number (last nine digits, whatever the prefix) and a start within two minutes; the closest wins.
+ */
+export function matchLocalCall(local: readonly CallRecord[], call: { direction: CallDirection; number: string; startedAt: number }): CallRecord | undefined {
+  const tail = (value: string) => value.replace(/\D/g, '').slice(-9);
+  const wanted = tail(call.number);
+  if (wanted.length < 6) return undefined;
+  let best: CallRecord | undefined;
+  for (const record of local) {
+    const gap = Math.abs(record.startedAt - call.startedAt);
+    if (record.direction !== call.direction || gap > 120_000 || tail(record.dialTarget) !== wanted) continue;
+    if (!best || gap < Math.abs(best.startedAt - call.startedAt)) best = record;
+  }
+  return best;
+}
+
 /** A tag as shown in the current language. */
 export const tagLabel = (tag: string) => (tag in TAG_LABELS ? t(TAG_LABELS[tag as CallTag]) : tag);
 

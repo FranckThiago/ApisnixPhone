@@ -14,7 +14,7 @@ import { VolumeMark } from '../../components/VolumeMark';
 import { CallScriptCard } from './CallScriptCard';
 import { formatDuration } from '../../domain/format';
 import { countryLabel, describeNumber, filterDialCharacters, parseDialInput } from '../../domain/numbers';
-import { CALLBACK_TAG, MAX_VOLUME, outcomeLabel, tagLabel, volumeTone } from '../../domain/types';
+import { callbackTags, chooseTag, MAX_VOLUME, outcomeLabel, tagLabel, volumeTone } from '../../domain/types';
 import { useI18n, type MessageKey } from '../../i18n';
 import { findContact, searchContacts } from '../../storage/DataStore';
 import { keypadTone } from '../../telephony/audio';
@@ -222,7 +222,7 @@ function WrapUp({ call }: { call: CallSnapshot }) {
             {callTags.map(tag => {
               const active = record.tags.includes(tag);
               return <button key={tag} type="button" className={'tag' + (active ? ' active' : '')} aria-pressed={active}
-                onClick={() => store.updateCall(record.id, { tags: active ? record.tags.filter(other => other !== tag) : [...record.tags, tag] })}>{tagLabel(tag)}</button>;
+                onClick={() => store.updateCall(record.id, { tags: chooseTag(record.tags, tag) })}>{tagLabel(tag)}</button>;
             })}
           </div>
           <textarea className="note" rows={3} maxLength={500} placeholder={t('wrapup.notePlaceholder')} aria-label={t('wrapup.notePlaceholder')}
@@ -231,7 +231,7 @@ function WrapUp({ call }: { call: CallSnapshot }) {
       )}
       {/* Scheduling from a call also tags it, so the journal tells the same story. */}
       <CallbackScheduler number={callbackNumber} name={contact?.name ?? call.remoteName} tone="call"
-        onScheduled={() => { if (record && !record.tags.includes(CALLBACK_TAG)) store.updateCall(record.id, { tags: [...record.tags, CALLBACK_TAG] }); }} />
+        onScheduled={() => { const tags = record && callbackTags(record.tags); if (record && tags) store.updateCall(record.id, { tags }); }} />
       <div className="wrapup-actions">
         <button type="button" className="ghost-call" onClick={() => { phone.dismiss(); placeCall(callbackNumber); }}><RotateCcw size={16} /> {t('wrapup.callBack')}</button>
         {!contact && <button type="button" className="ghost-call" onClick={addContact}><UserPlus size={16} /> {t('wrapup.add')}</button>}

@@ -1,5 +1,22 @@
 # Journal des changements
 
+## Journal : un seul statut par appel et ligne « Notes d’appel » — 14 décembre 2026
+
+Demande de Franck. Les qualifications (Intéressé, À rappeler, Rendez-vous…) se choisissent
+désormais une seule à la fois, en fin d’appel comme dans le journal : en choisir une remplace
+la précédente, la retoucher la retire (`chooseTag`). Planifier un rappel ne met « À rappeler »
+que si aucun statut n’est déjà choisi (`callbackTags`). Les appels enregistrés avec plusieurs
+tags restent lisibles.
+
+Le détail d’un appel du journal affiche, après « Conversation », une ligne **Notes d’appel** :
+bouton « Voir la note » (qui l’affiche ou la masque) si l’agent a écrit une note, vide sinon.
+Dans l’onglet de la ligne, statut et note viennent de l’appel enregistré par ce même téléphone
+(même sens, mêmes 9 derniers chiffres, début à moins de 2 minutes : `matchLocalCall`) ; un
+appel passé depuis un autre appareil n’a donc pas de note ici. Textes FR/EN/ES. Tests :
+`tests/callStatus.test.ts`, 419 tests, typecheck, lint et build réussis ; vérifié dans la
+démo. Non publié sur Hermes. Le guide utilisateur parle encore de « un ou plusieurs tags » :
+non modifié sans demande de Franck.
+
 ## Drapeau français pour les numéros à 9 chiffres — 11 décembre 2026
 
 Demande de Franck. Sur les DID français nationaux, l’appelant arrive en 9 chiffres, sans 0

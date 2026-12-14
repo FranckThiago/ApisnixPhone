@@ -1,4 +1,4 @@
-import { ArrowDownLeft, ArrowUpRight, CalendarDays, Clock3, Info, Phone, PhoneIncoming, PhoneMissed, PhoneOutgoing, Search, Trash2, UserCheck, UserPlus, Users } from 'lucide-react';
+import { ArrowDownLeft, ArrowUpRight, CalendarDays, Clock3, Info, Phone, PhoneIncoming, PhoneMissed, PhoneOutgoing, Search, StickyNote, Trash2, UserCheck, UserPlus, Users } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, useData, usePhone } from '../../app/AppContext';
 import { useNow } from '../../app/clock';
@@ -8,7 +8,7 @@ import { Flag } from '../../components/Flag';
 import { Pagination } from '../../components/Pagination';
 import { dayKey, fold, formatDay, formatDuration, formatLongDuration, formatTime } from '../../domain/format';
 import { countryLabel, countryName, countrySearchCodes, describeNumber } from '../../domain/numbers';
-import { CALLBACK_TAG, outcomeLabel, tagLabel, talkSeconds, type CallRecord } from '../../domain/types';
+import { callbackTags, chooseTag, matchLocalCall, outcomeLabel, tagLabel, talkSeconds, type CallRecord } from '../../domain/types';
 import { useI18n, type MessageKey } from '../../i18n';
 import { findContact } from '../../storage/DataStore';
 import type { LineHistory } from '../../recordings/types';
@@ -40,6 +40,7 @@ export function Journal({ lineHistory, onSeen }: { lineHistory: ReturnType<typeo
   const [query, setQuery] = useState('');
   const [settledQuery, setSettledQuery] = useState('');
   const [openId, setOpenId] = useState<string | null>(null);
+  const [noteOpenId, setNoteOpenId] = useState<string | null>(null);
   const queryPending = query.trim() !== settledQuery;
   const isFiltered = Boolean(settledQuery) || filter !== 'all';
   const useLivePage = request.page === 1 && !isFiltered;
@@ -77,11 +78,15 @@ export function Journal({ lineHistory, onSeen }: { lineHistory: ReturnType<typeo
     else setRequest({ page: request.page });
   };
 
-  const calls: CallRecord[] = useMemo(() => scope === 'device' ? localCalls : (history?.calls ?? []).map((call): CallRecord => ({
-    id: call.id, direction: call.direction, dialTarget: call.number, startedAt: call.startedAt,
-    answeredAt: call.answeredAt, endedAt: call.endedAt ?? call.startedAt,
-    outcome: call.outcome, tags: [], did: call.did,
-  })), [scope, localCalls, history]);
+  // Line calls carry the status and notes the agent gave to the same call on this device.
+  const calls: CallRecord[] = useMemo(() => scope === 'device' ? localCalls : (history?.calls ?? []).map((call): CallRecord => {
+    const local = matchLocalCall(localCalls, call);
+    return {
+      id: call.id, direction: call.direction, dialTarget: call.number, startedAt: call.startedAt,
+      answeredAt: call.answeredAt, endedAt: call.endedAt ?? call.startedAt,
+      outcome: call.outcome, tags: local?.tags ?? [], note: local?.note, did: call.did,
+    };
+  }), [scope, localCalls, history]);
 
   const now = useNow();
   const todayKey = dayKey(now);
@@ -179,6 +184,8 @@ export function Journal({ lineHistory, onSeen }: { lineHistory: ReturnType<typeo
                 const name = contact?.name ?? call.remoteName;
                 const open = openId === call.id;
                 const seconds = talkSeconds(call);
+                const note = call.note?.trim();
+                const noteOpen = Boolean(note) && noteOpenId === call.id;
                 return (
                   <li key={call.id} className={'call-row' + (open ? ' open' : '') + (call.outcome === 'missed' ? ' is-missed' : '')}>
                     <div className="call-main">
@@ -209,19 +216,23 @@ export function Journal({ lineHistory, onSeen }: { lineHistory: ReturnType<typeo
                           <div><dt>{t('detail.outcome')}</dt><dd><span className={`detail-outcome detail-outcome-${call.outcome}`}>{outcomeLabel(call.outcome)}</span></dd></div>
                           {call.failure && <div className="detail-failure"><dt>{t('detail.diagnostic')}</dt><dd>{call.failure}</dd></div>}
                           <div className="detail-duration"><dt><Clock3 size={13} aria-hidden="true" />{t('detail.talk')}</dt><dd>{seconds ? formatDuration(seconds) : '—'}</dd></div>
+                          <div className="detail-notes"><dt><StickyNote size={13} aria-hidden="true" />{t('detail.callNotes')}</dt>
+                            <dd>{note ? <button type="button" className="ghost small" aria-expanded={noteOpen} onClick={() => setNoteOpenId(noteOpen ? null : call.id)}>
+                              {t(noteOpen ? 'detail.hideNote' : 'detail.showNote')}</button> : ''}</dd></div>
                         </dl>
+                        {noteOpen && <p className="detail-note-text">{note}</p>}
                         {scope === 'device' && <div className="tags" role="group" aria-label={t('detail.tags')}>
                           {callTags.map(tag => {
                             const active = call.tags.includes(tag);
                             return <button key={tag} type="button" className={'tag' + (active ? ' active' : '')} aria-pressed={active}
-                              onClick={() => store.updateCall(call.id, { tags: active ? call.tags.filter(other => other !== tag) : [...call.tags, tag] })}>{tagLabel(tag)}</button>;
+                              onClick={() => store.updateCall(call.id, { tags: chooseTag(call.tags, tag) })}>{tagLabel(tag)}</button>;
                           })}
                         </div>}
                         {scope === 'device' && <textarea className="note" rows={2} maxLength={500} placeholder={t('detail.notePlaceholder')} aria-label={t('detail.note')}
                           value={call.note ?? ''} onChange={event => store.updateCall(call.id, { note: event.target.value })} />}
                         <div className="detail-actions">
                           <CallbackScheduler number={call.dialTarget} name={name}
-                            onScheduled={() => { if (scope === 'device' && !call.tags.includes(CALLBACK_TAG)) store.updateCall(call.id, { tags: [...call.tags, CALLBACK_TAG] }); }} />
+                            onScheduled={() => { const tags = scope === 'device' && callbackTags(call.tags); if (tags) store.updateCall(call.id, { tags }); }} />
                           {contact ? <button type="button" className="ghost" onClick={() => openContact(contact.id)}>{t('detail.viewContact')}</button>
                             : <button type="button" className="ghost" onClick={() => {
                               const created = store.saveContact({ name: call.remoteName || call.dialTarget, numbers: [{ label: t('contact.mainLabel'), value: call.dialTarget }], favorite: false });

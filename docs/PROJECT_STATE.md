@@ -1,5 +1,13 @@
 # État du projet
 
+## Journal : un seul statut par appel, notes d’appel visibles — 14 décembre 2026
+
+Dans le code (`main`), **pas encore publié sur Hermes**. Une seule qualification par appel
+(fin d’appel et journal du téléphone) ; un rappel planifié ne remplace pas un statut choisi.
+Le détail d’un appel montre « Notes d’appel » après « Conversation » : bouton pour afficher la
+note de l’agent, vide s’il n’y en a pas. Dans l’onglet de la ligne, statut et note viennent de
+l’appel enregistré par ce même téléphone (rapprochement prudent : sens, numéro, ±2 min).
+
 ## Motifs d’échec d’appel plus précis — 27 novembre 2026
 
 En service depuis **21:00:45 Douala**, release **20261127-diagnostics**
