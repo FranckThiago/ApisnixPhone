@@ -2,7 +2,7 @@
 
 ## Journal : un seul statut par appel, notes d’appel visibles — 14 décembre 2026
 
-Dans le code (`main`), **pas encore publié sur Hermes**. Une seule qualification par appel
+En service sur Hermes depuis **15:33:13 Douala**, release **20261214-statut-notes** (source `549bfe0`). Une seule qualification par appel
 (fin d’appel et journal du téléphone) ; un rappel planifié ne remplace pas un statut choisi.
 Le détail d’un appel montre « Notes d’appel » après « Conversation » : bouton pour afficher la
 note de l’agent, vide s’il n’y en a pas. Dans l’onglet de la ligne, statut et note viennent de

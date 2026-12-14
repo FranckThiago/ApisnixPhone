@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Un seul statut par appel et « Notes d’appel » — 14 décembre 2026
+
+Release active **`20261214-statut-notes`**, source `549bfe0`, depuis **15:33:13 Douala** sur
+Hermes, sur demande de Franck (« Oui, publie ») : une seule qualification par appel, ligne
+« Notes d’appel » (bouton si l’agent a écrit une note, vide sinon) dans le détail du journal.
+Build live isolé du commit avec `VITE_CALL_WAITING_LINES=*` (mode, WSS et lignes identiques
+au bundle précédent) ; 270 fichiers, seuls `index.html`, `main-BHqsvjD6.js` et
+`main-ChmrYWns.css` changent, anciens fichiers conservés. Archive sans `._*`, SHA-256
+`3b80dddb8331101f558c22029e6944c518fb283cd19e49ece82e4e53c286cd52`. 419 tests, typage,
+lint ; fichiers servis vérifiés en HTTPS. **Pas regardé dans une session connectée en
+production.** Sauvegarde : `/root/apisnix-phone-backups/20261214-statut-notes/`. Retour :
+repointer `current` sur **20261211-drapeau-9-chiffres**.
+
 ## Drapeau français pour les numéros à 9 chiffres — 11 décembre 2026
 
-Release active **`20261211-drapeau-9-chiffres`**, source `3f9e028`, depuis
+Release **`20261211-drapeau-9-chiffres`** (remplacée le 14 décembre à 15:33:13), source `3f9e028`, depuis
 **16:26:04 Douala** sur Hermes, sur demande de Franck (« gère ça aussi et publies ») :
 un numéro de 9 chiffres (appelant d’un DID français national) porte le drapeau français
 aussi hors appel entrant. Build live isolé du commit avec `VITE_CALL_WAITING_LINES=*` ;

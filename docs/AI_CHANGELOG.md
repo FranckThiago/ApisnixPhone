@@ -14,7 +14,7 @@ Dans l’onglet de la ligne, statut et note viennent de l’appel enregistré pa
 (même sens, mêmes 9 derniers chiffres, début à moins de 2 minutes : `matchLocalCall`) ; un
 appel passé depuis un autre appareil n’a donc pas de note ici. Textes FR/EN/ES. Tests :
 `tests/callStatus.test.ts`, 419 tests, typecheck, lint et build réussis ; vérifié dans la
-démo. Non publié sur Hermes. Le guide utilisateur parle encore de « un ou plusieurs tags » :
+démo. Publié sur Hermes le 14 décembre à 15:33:13 (release `20261214-statut-notes`, voir OPERATIONS). Le guide utilisateur parle encore de « un ou plusieurs tags » :
 non modifié sans demande de Franck.
 
 ## Drapeau français pour les numéros à 9 chiffres — 11 décembre 2026
