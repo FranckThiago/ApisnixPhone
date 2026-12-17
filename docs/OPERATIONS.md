@@ -1,8 +1,20 @@
 # Construction et validation
 
+## Halos de connexion limités — 17 décembre 2026
+
+Release active **`20261217-halos`**, source `cecf954`, depuis **20:21 Douala** sur Hermes, sur
+demande de Franck (« Oui, publie ») : les halos de la page de connexion font un aller-retour puis
+s'arrêtent (sans carte graphique, ils occupaient un cœur entier) ; le contour d'un rappel urgent
+clignote par paliers, l'onglet Téléphone mobile en appel ne pulse que cinq fois. Build live isolé du
+commit avec `VITE_CALL_WAITING_LINES=*` ; seuls `index.html`, `main-BC23l9xN.js` (contenu identique au
+précédent, nom changé) et `main-ai8Hzl04.css` changent, anciens fichiers conservés. Archive SHA-256
+`71624fa5edf1da935aa45d9d6c07f947a42ec9683be3b3e8e04ad62759e77145`. 419 tests, typage ; fichiers
+servis vérifiés en HTTPS, page de connexion vue. Sauvegarde et retour (`rollback.sh`, vers
+`20261214-statut-notes`) : `/root/apisnix-phone-backups/20261217-halos/`.
+
 ## Un seul statut par appel et « Notes d’appel » — 14 décembre 2026
 
-Release active **`20261214-statut-notes`**, source `549bfe0`, depuis **15:33:13 Douala** sur
+Release **`20261214-statut-notes`** (remplacée le 17 décembre à 20:21), source `549bfe0`, depuis **15:33:13 Douala** sur
 Hermes, sur demande de Franck (« Oui, publie ») : une seule qualification par appel, ligne
 « Notes d’appel » (bouton si l’agent a écrit une note, vide sinon) dans le détail du journal.
 Build live isolé du commit avec `VITE_CALL_WAITING_LINES=*` (mode, WSS et lignes identiques
