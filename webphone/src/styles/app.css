@@ -214,7 +214,7 @@ h1 { font-size: 29px; line-height: 1.15; letter-spacing: -.8px; font-weight: 750
 .mini-call:hover:not(:disabled) { filter: brightness(1.07); } .mini-call.wide { width: 100%; }
 /* A callback due within five minutes, or late: the call button stays green (red would read as hang up),
    only a red edge around it blinks (Franck, 27 Nov 2026). */
-.mini-call.urgent, .row-call.urgent { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #ef4444; animation: urgent-edge 1s ease-in-out infinite; }
+.mini-call.urgent, .row-call.urgent { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #ef4444; animation: urgent-edge 1s steps(2, jump-none) infinite; }
 @keyframes urgent-edge { 50% { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #ef444400; } }
 @media (prefers-reduced-motion: reduce) { .mini-call.urgent, .row-call.urgent { animation: none; } }
 .contact-note { padding: 12px 14px; border-radius: 12px; background: var(--yellow-soft); border-left: 3px solid var(--yellow-strong); }
@@ -473,10 +473,11 @@ input[type=range] { accent-color: var(--brand); }
   --login-halo: .32; --login-canvas: linear-gradient(160deg, #06130f 0%, #0a1f18 55%, #061a15 100%); }
 /* `overflow: clip` et non `hidden` : le focus automatique du champ ne doit pas faire défiler la page vers les halos qui débordent. */
 .login { position: relative; isolation: isolate; overflow: hidden; overflow: clip; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); min-height: 100%; background: var(--login-canvas); }
+/* Décor : un aller-retour puis immobile. Un grand flou animé sans fin occupe un cœur entier sans carte graphique (Franck, 17 décembre 2026). */
 .login::before, .login::after, .login-glow { content: ''; position: absolute; z-index: -1; border-radius: 50%; filter: blur(70px); pointer-events: none; opacity: var(--login-halo); }
-.login::before { width: 56vmax; height: 56vmax; left: -18vmax; top: -22vmax; background: radial-gradient(circle at 35% 35%, #a7f3d0, #10b981 48%, transparent 72%); animation: login-derive-a 32s ease-in-out infinite alternate; }
-.login::after { width: 46vmax; height: 46vmax; right: -14vmax; bottom: -18vmax; background: radial-gradient(circle at 60% 60%, #d1fae5, #059669 45%, transparent 72%); animation: login-derive-b 38s ease-in-out infinite alternate; }
-.login-glow { width: 30vmax; height: 30vmax; left: 24%; top: 46%; opacity: calc(var(--login-halo) * .7); background: radial-gradient(circle, #ecfdf5, #34d399 40%, transparent 70%); animation: login-derive-c 40s ease-in-out infinite alternate; }
+.login::before { width: 56vmax; height: 56vmax; left: -18vmax; top: -22vmax; background: radial-gradient(circle at 35% 35%, #a7f3d0, #10b981 48%, transparent 72%); animation: login-derive-a 32s ease-in-out 2 alternate; }
+.login::after { width: 46vmax; height: 46vmax; right: -14vmax; bottom: -18vmax; background: radial-gradient(circle at 60% 60%, #d1fae5, #059669 45%, transparent 72%); animation: login-derive-b 38s ease-in-out 2 alternate; }
+.login-glow { width: 30vmax; height: 30vmax; left: 24%; top: 46%; opacity: calc(var(--login-halo) * .7); background: radial-gradient(circle, #ecfdf5, #34d399 40%, transparent 70%); animation: login-derive-c 40s ease-in-out 2 alternate; }
 @keyframes login-derive-a { to { transform: translate(14vmax, 12vmax) scale(1.1); } }
 @keyframes login-derive-b { to { transform: translate(-14vmax, -10vmax) scale(1.08); } }
 @keyframes login-derive-c { to { transform: translate(-12vmax, 16vmax) scale(.9); } }
@@ -543,7 +544,7 @@ input[type=range] { accent-color: var(--brand); }
   box-shadow: 0 12px 22px -8px #047857cc, 0 0 0 5px var(--canvas), inset 0 1px 0 rgb(255 255 255 / 35%); transition: transform .15s; }
 :where(:root[data-layout="mobile"]) .nav-phone .nav-item span { display: none !important; } :where(:root[data-layout="mobile"]) .nav-phone .nav-item svg, :where(:root[data-layout="mobile"]) .nav-phone .nav-item.active svg { color: #fff; } :where(:root[data-layout="mobile"]) .nav-phone .nav-item:active { transform: scale(.94); }
 :where(:root[data-layout="mobile"]) .nav-phone .nav-item.active { background: linear-gradient(160deg, #34d399, #047857); box-shadow: 0 12px 22px -8px #047857cc, 0 0 0 5px var(--canvas), 0 0 0 7px var(--green-strong); } :where(:root[data-layout="mobile"]) .nav-phone .nav-item.active::before { display: none; }
-:where(:root[data-layout="mobile"]) .nav-phone .nav-item.in-call { animation: pulse 1.4s ease-in-out infinite; }
+:where(:root[data-layout="mobile"]) .nav-phone .nav-item.in-call { animation: pulse 1.4s ease-in-out 5; }
 :where(:root[data-layout="mobile"]) .nav-item { flex-direction: column; justify-content: center; gap: 3px; padding: 7px 0; font-size: 10.5px; } :where(:root[data-layout="mobile"]) .nav-caption { display: none; } :where(:root[data-layout="mobile"]) .nav-item .badge { position: absolute; top: 3px; left: calc(50% + 8px); right: auto; margin: 0; } :where(:root[data-layout="mobile"]) .nav-item span { display: block; } :where(:root[data-layout="mobile"]) .nav-item.active::before { left: 30%; right: 30%; top: -6px; bottom: auto; width: auto; height: 3px; border-radius: 0 0 4px 4px; }
 :where(:root[data-layout="mobile"]) .call-banner { display: flex; margin: 0 14px 8px; border-radius: 12px; overflow: hidden; background: var(--success); color: #fff; font-weight: 650; }
 :where(:root[data-layout="mobile"]) .call-banner button:first-child { flex: 1; display: flex; gap: 8px; align-items: center; padding: 11px 14px; text-align: left; color: #fff; } :where(:root[data-layout="mobile"]) .banner-hangup { padding: 0 16px; background: var(--danger); color: #fff; }
