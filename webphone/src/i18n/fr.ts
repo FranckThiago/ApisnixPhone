@@ -389,6 +389,8 @@ export const fr = {
   'call.held': 'En attente',
   'call.ended': 'Appel terminé',
   'call.muted': 'Micro coupé',
+  'directory.maybe': 'Peut-être',
+  'directory.hint': 'D’après l’annuaire APISNIX : à vérifier avec la personne.',
   'call.enableSound': 'Activer le son',
   'call.dtmf': 'Touches envoyées',
   'call.decline': 'Refuser',

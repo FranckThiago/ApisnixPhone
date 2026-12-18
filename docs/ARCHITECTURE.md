@@ -558,3 +558,12 @@ expérimental : VICIdial garde la numérotation client et les qualifications ;
 le téléphone conserve la session audio, sans l’ajouter à son Journal. La
 [recette isolée](VICIDIAL_PILOT.md) reste en cours ; aucune compatibilité
 commerciale des appels automatiques n’est encore affirmée.
+
+## Annuaire « Peut-être » (18 décembre 2026)
+
+Pendant un appel dont le numéro n’est pas un contact enregistré, `useDirectoryEntry`
+(`directory/client.ts`) demande à `POST /api/directory` (numéro dans le corps) ce que
+l’annuaire APISNIX du dialer connaît : nom, adresse, e-mail, toujours affichés avec la
+mention « Peut-être ». Aucune donnée n’est gardée dans le téléphone. La démonstration
+répond pour un seul numéro fictif. La route côté supervision reste à faire ; sans elle,
+la réponse est vide et l’écran ne change pas.

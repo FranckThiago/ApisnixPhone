@@ -8,6 +8,7 @@ import { bindPageLifecycle } from '../telephony/pageLifecycle';
 import { CALL_TAGS } from '../domain/types';
 import { loadCallTags } from '../qualifications/client';
 import { loadCallScript, watchCallScript, type CallScript } from '../callScripts/client';
+import { DemoDirectorySource, HttpDirectorySource, type DirectorySource } from '../directory/client';
 import { t, language, setLanguage } from '../i18n';
 import { DataStore, findContact } from '../storage/DataStore';
 import { indexedDbPersistence } from '../storage/persistence';
@@ -42,6 +43,8 @@ interface AppValue {
   /** The recordings of the person's own phone, served by the supervision service. */
   recordings: RecordingsSource;
   voicemail: VoicemailSource;
+  /** The APISNIX directory: a possible name for a number that is not a saved contact. */
+  directory: DirectorySource;
   /** APISNIX announcements written in the PBX administration; fictional in the demonstration. */
   announcements: AnnouncementsSource;
   view: View;
@@ -92,6 +95,7 @@ const store = new DataStore(demoPhone ? (typeof indexedDB === 'undefined' ? unde
 // The voicemail of the signed-in phone, read by the same service as the recordings.
 const voicemail: VoicemailSource = demoPhone ? new DemoVoicemailSource(() => recordingsDemoTone()) : new HttpVoicemailSource(apiBase);
 const recordings: RecordingsSource = demoPhone ? new DemoRecordingsSource(undefined, () => store.getSnapshot().contacts) : new HttpRecordingsSource(apiBase);
+const directory: DirectorySource = demoPhone ? new DemoDirectorySource() : new HttpDirectorySource(apiBase);
 // Read straight from the PBX's public page: its origin is allowed by the site's connection policy.
 const announcements: AnnouncementsSource = demoPhone ? new DemoAnnouncementsSource() : new HttpAnnouncementsSource(announcementsUrlFromEnv(import.meta.env));
 
@@ -321,7 +325,7 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
   }, []);
 
   const value = useMemo<AppValue>(() => ({
-    callTags, callScript: sessionOpen && recordingsAccess.state === 'open' ? callScript : null, phone, store, recordings, voicemail, announcements, view, setView, dial, lastDial, setDial, placeCall, login, signingIn, logout, paletteOpen, setPaletteOpen,
+    callTags, callScript: sessionOpen && recordingsAccess.state === 'open' ? callScript : null, phone, store, recordings, voicemail, directory, announcements, view, setView, dial, lastDial, setDial, placeCall, login, signingIn, logout, paletteOpen, setPaletteOpen,
     toasts, notify, dismissToast, sessionOpen, wrapUpRecordId, simulateIncoming, selectedContactId, openContact, favoritesOnly, setFavoritesOnly, recordingsAccess, reopenRecordings,
   }), [callTags, callScript, view, dial, lastDial, placeCall, login, signingIn, logout, paletteOpen, toasts, notify, dismissToast, sessionOpen, wrapUpRecordId, simulateIncoming, selectedContactId, openContact, favoritesOnly, recordingsAccess, reopenRecordings]);
 

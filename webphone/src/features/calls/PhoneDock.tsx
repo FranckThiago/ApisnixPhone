@@ -17,6 +17,7 @@ import { countryLabel, describeNumber, filterDialCharacters, parseDialInput } fr
 import { callbackTags, chooseTag, MAX_VOLUME, outcomeLabel, tagLabel, volumeTone } from '../../domain/types';
 import { useI18n, type MessageKey } from '../../i18n';
 import { findContact, searchContacts } from '../../storage/DataStore';
+import { useDirectoryEntry } from '../../directory/client';
 import { keypadTone } from '../../telephony/audio';
 import type { CallSnapshot, ConnectionState } from '../../telephony/types';
 
@@ -242,7 +243,7 @@ function WrapUp({ call }: { call: CallSnapshot }) {
 }
 
 function CallCard({ call }: { call: CallSnapshot }) {
-  const { phone, notify } = useApp();
+  const { phone, notify, directory } = useApp();
   const { audioBlocked, switchingCall, consulting, conference } = usePhone();
   const { contacts } = useData();
   const [joining, setJoining] = useState(false);
@@ -263,7 +264,9 @@ function CallCard({ call }: { call: CallSnapshot }) {
   const info = describeNumber(call.dialTarget, call.direction);
   const contact = findContact(contacts, call.dialTarget);
   // The remote identity is untrusted: React renders it as text, never as markup.
-  const name = contact?.name ?? call.remoteName;
+  // APISNIX directory: only without a saved contact, and always flagged as a guess.
+  const maybe = useDirectoryEntry(directory, call.dialTarget, !contact);
+  const name = contact?.name ?? maybe?.name ?? call.remoteName;
   const live = call.phase === 'active' || call.phase === 'held';
   // « K » opens and closes the in-call keypad, like the hint on the button says.
   useEffect(() => {
@@ -291,8 +294,9 @@ function CallCard({ call }: { call: CallSnapshot }) {
       </header>
       <div className={'call-identity' + (ringing ? ' ringing' : '')}>
         <Avatar name={name} size={84} ring />
-        <h2>{name ?? info.display}</h2>
+        <h2>{maybe && <span className="chip-maybe" title={t('directory.hint')}>{t('directory.maybe')}</span>}{name ?? info.display}</h2>
         <p className="call-number"><Flag info={info} size={18} />{name ? info.display : countryLabel(info)}</p>
+        {maybe && (maybe.address || maybe.email) && <p className="call-maybe">{[maybe.address, maybe.email].filter(Boolean).join(' · ')}</p>}
         <p className="call-status" role="status" aria-live="polite">{status}</p>
         {audioBlocked && live && <button type="button" className="done" onClick={() => phone.resumeAudio()}>{t('call.enableSound')}</button>}
         {call.dtmf && <p className="dtmf" aria-label={t('call.dtmf')}>{call.dtmf}</p>}

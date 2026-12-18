@@ -1,5 +1,18 @@
 # Journal des changements
 
+## Annuaire « Peut-être » pendant un appel — 18 décembre 2026 (pas encore relié)
+
+Demande de Franck : montrer aussi dans ApisnixPhone le nom que l’annuaire APISNIX du dialer
+connaît pour un numéro (décisions et table : dépôt de gestion, `docs/ANNUAIRE_20261218.md`).
+`directory/client.ts` : `HttpDirectorySource` (POST `/api/directory`, numéro dans le corps,
+jamais dans l’adresse ; tout échec = rien d’affiché), `DemoDirectorySource` (un numéro fictif
+connu, 01 42 53 86 97) et `useDirectoryEntry`. `PhoneDock` : sans contact enregistré, le nom
+de l’annuaire prend la place du nom avec la pastille jaune « Peut-être » (« Possibly »,
+« Posiblemente »), adresse et e-mail sous le numéro. Un contact enregistré passe toujours
+devant. **La route `/api/directory` n’existe pas encore côté supervision** : en ligne réelle
+rien ne s’affiche tant qu’elle n’est pas faite. Vu en démonstration locale seulement.
+Tests : `tests/directory.test.ts`.
+
 ## Appels décrochés sans son : message, puis demande de rechargement — 18 décembre 2026
 
 Demande de Franck, après un poste dont tous les appels décrochés coupaient à 0 s sans son,
