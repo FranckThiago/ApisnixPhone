@@ -308,8 +308,8 @@ input[type=range] { accent-color: var(--brand); }
 .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 /* Keypad of the agent screen (Franck, 18 December 2026: « regarde celui de l'agent, c'est beau »): wide low keys, one bold
    digit, no letters; raised white keys by day, flat navy ones at night, purple star and hash. Lower on a low window. */
-.key { display: grid; place-items: center; align-content: center; height: clamp(44px, calc((100dvh - 330px) / 4), 56px); border-radius: 12px; background: linear-gradient(180deg, #ffffff, #eef1f8); border: 1px solid #d3d9e8; box-shadow: 0 2px 0 #d3d9e8; transition: background .12s, transform .05s, border-color .12s; user-select: none; }
-.key b { font-size: 20px; font-weight: 700; line-height: 1.1; } .key small { display: none; }
+.key { display: grid; place-items: center; align-content: center; height: clamp(44px, calc((100dvh - 330px) / 4), 66px); border-radius: 12px; background: linear-gradient(180deg, #ffffff, #eef1f8); border: 1px solid #d3d9e8; box-shadow: 0 2px 0 #d3d9e8; transition: background .12s, transform .05s, border-color .12s; user-select: none; }
+.key b { font-size: 22px; font-weight: 700; line-height: 1.1; } .key small { display: none; }
 .key-sym { background: linear-gradient(180deg, #f3efff, #e6ddff); color: #5b3fd6; }
 :root[data-theme='dark'] .key { border-radius: 16px; background: var(--surface-2); border-color: transparent; box-shadow: none; } :root[data-theme='dark'] .key-sym { color: #a9b1ff; }
 .key:hover { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
