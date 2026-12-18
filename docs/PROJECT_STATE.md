@@ -29,6 +29,8 @@ Dès qu’un appel vers un numéro est décroché, le statut « À rappeler » d
 précédents de ce numéro dans le journal de l’appareil, qu’il vienne d’un rappel planifié ou d’un
 choix à la main. Autres statuts et notes conservés ; un rappel sans réponse ne retire rien.
 Release **`20261218-a-rappeler`** (source `83f95bc`).
+Les statuts posés avant ce changement sont repris à l’ouverture : « À rappeler » quitte tout
+appel suivi d’un appel décroché vers le même numéro (dans les sources, pas encore publié).
 
 ## Journal : un seul statut par appel, notes d’appel visibles — 14 décembre 2026
 

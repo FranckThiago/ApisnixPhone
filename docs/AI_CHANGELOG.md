@@ -1,5 +1,14 @@
 # Journal des changements
 
+## « À rappeler » : reprise des statuts déjà posés — 18 décembre 2026 (pas encore publié)
+
+Franck voyait encore « À rappeler » sur un appel du 14 décembre alors qu’il avait rappelé et
+joint le numéro à 15 h 14, avant la publication de 16 h 44 : le retrait ne jouait qu’au moment
+d’un appel décroché. À l’ouverture des données, le statut quitte maintenant tout appel suivi d’un
+appel décroché vers le même numéro (`sweepCallbackTags` dans `DataStore.open`). Un statut posé
+après le dernier appel décroché, ou un numéro jamais joint depuis, le garde. Non vu sur les
+données réelles de Franck. Tests : `tests/callbackTag.test.ts` ; 435 tests, typage, lint.
+
 ## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026 (publié à 16:44, release `20261218-a-rappeler`)
 
 Question de Franck : un appel du journal gardait « À rappeler » alors que le numéro avait été

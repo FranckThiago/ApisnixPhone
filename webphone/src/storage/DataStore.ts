@@ -70,8 +70,20 @@ export class DataStore {
     this.data = loaded?.schema === 1 ? { ...loaded, callbacks: loaded.callbacks ?? [], preferences: { ...DEFAULT_PREFERENCES, ...loaded.preferences } }
       : { ...(seed ?? emptyData()), preferences: { ...(seed?.preferences ?? DEFAULT_PREFERENCES), persist: persist || this.server } };
     this.prune();
+    this.sweepCallbackTags();
     this.emit(this.server);
     if (this.server) await this.flush();
+  }
+
+  /**
+   * Calls recorded before « À rappeler » was cleared on pickup: the status leaves every call that was followed by an
+   * answered call to the same number (Franck, 18 December 2026). Runs when the data is opened, before the first save.
+   */
+  private sweepCallbackTags() {
+    const reached = this.data.calls.filter(call => call.outcome === 'answered');
+    const stale = new Set(this.data.calls.filter(call => call.tags.includes(CALLBACK_TAG)
+      && reached.some(later => later.startedAt > call.startedAt && sameNumber(later.dialTarget, call.dialTarget))));
+    if (stale.size) this.data = { ...this.data, calls: this.data.calls.map(call => (stale.has(call) ? { ...call, tags: call.tags.filter(tag => tag !== CALLBACK_TAG) } : call)) };
   }
 
   /** Logout closes the profile's data in memory. */
