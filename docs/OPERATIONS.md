@@ -1,8 +1,22 @@
 # Construction et validation
 
+## Clavier agrandi — 18 décembre 2026
+
+Release active **`20261218-clavier`**, depuis **16:00:09 Douala** sur Hermes, sur demande de Franck (« Oui, publie »,
+après les captures avant/après) : colonne du téléphone et touches du clavier selon la taille de la fenêtre (`5e0d143`).
+Source : la release précédente (`cecf954`, compteur, annuaire) **plus le clavier seul** — « appels décrochés sans son »
+(`7dd6ba2`), non demandé, n’est toujours pas dans ce build. Build live isolé avec `VITE_CALL_WAITING_LINES=*`, mode,
+domaine et WSS identiques au fichier en service ; `index.html` identique hors noms ; seuls `index.html`,
+`main-bCnqBblY.js` (contenu identique au précédent, nom changé) et `main-BZGLRyrc.css` changent, anciens fichiers
+conservés. Archive sans `._*`, SHA-256 `7daae5f631abacfc5739403e04fde28b0b35b466cdab50e89e56e7e0e98ac74a`. 426 tests,
+typage ; fichiers servis vérifiés en HTTPS (empreintes identiques au build). **Vu en démonstration locale seulement,
+pas dans une session réelle ; clavier en mise en page mobile non regardé.** Sauvegarde et retour (`rollback.sh`, vers
+`20261218-annuaire`) : `/root/apisnix-phone-backups/20261218-clavier/`. **Le prochain build depuis `main` embarquera
+aussi `7dd6ba2`.**
+
 ## Annuaire « Peut-être » — 18 décembre 2026
 
-Release active **`20261218-annuaire`**, depuis **15:55:43 Douala** sur Hermes, sur demande de Franck (« Oui, relie-le ») :
+Release **`20261218-annuaire`** (remplacée le 18 décembre à 16:00), depuis **15:55:43 Douala** sur Hermes, sur demande de Franck (« Oui, relie-le ») :
 pendant un appel sans contact enregistré, le téléphone demande à la supervision ce que l’annuaire APISNIX connaît du
 numéro (`POST /api/directory`, publié juste avant côté Supervision) et l’affiche avec « Peut-être ». Source : la release
 précédente (`cecf954` plus le compteur) **plus l’annuaire seul** (`de17b67` et le jeton de session du commit suivant) —

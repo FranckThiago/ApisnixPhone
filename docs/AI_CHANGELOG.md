@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Clavier agrandi, selon la fenêtre — 18 décembre 2026 (pas encore publié)
+## Clavier agrandi, selon la fenêtre — 18 décembre 2026 (publié à 16:00, release `20261218-clavier`)
 
 Demande de Franck : un clavier aussi grand que celui de l’écran agent, qui suit la taille de la
 fenêtre. `styles/app.css` : la colonne du téléphone passe de 372 px fixes à
