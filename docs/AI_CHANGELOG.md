@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Annuaire « Peut-être » relié et publié — 18 décembre 2026
+
+« Oui, relie-le » de Franck. La demande à `/api/directory` porte maintenant le jeton de session
+(`X-CSRF-Token`, lu sur `/api/me`), sans quoi la supervision la refuse. Route et passerelle
+faites dans le dépôt de gestion. Release `20261218-annuaire` publiée à 15:55 (voir
+`docs/OPERATIONS.md`) : build isolé, sans `7dd6ba2` ni le clavier agrandi. Non vu avec un vrai
+appel. Tests : `tests/directory.test.ts`.
+
 ## Annuaire « Peut-être » pendant un appel — 18 décembre 2026 (pas encore relié)
 
 Demande de Franck : montrer aussi dans ApisnixPhone le nom que l’annuaire APISNIX du dialer

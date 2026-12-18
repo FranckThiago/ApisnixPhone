@@ -565,5 +565,6 @@ Pendant un appel dont le numéro n’est pas un contact enregistré, `useDirecto
 (`directory/client.ts`) demande à `POST /api/directory` (numéro dans le corps) ce que
 l’annuaire APISNIX du dialer connaît : nom, adresse, e-mail, toujours affichés avec la
 mention « Peut-être ». Aucune donnée n’est gardée dans le téléphone. La démonstration
-répond pour un seul numéro fictif. La route côté supervision reste à faire ; sans elle,
-la réponse est vide et l’écran ne change pas.
+répond pour un seul numéro fictif. La demande porte le jeton de session (`/api/me`), comme
+les autres écritures ; côté supervision : `supervision/directory.py` du dépôt de gestion.
+Toute panne donne une réponse vide et l’écran ne change pas.

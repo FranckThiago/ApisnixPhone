@@ -1,8 +1,23 @@
 # Construction et validation
 
+## Annuaire « Peut-être » — 18 décembre 2026
+
+Release active **`20261218-annuaire`**, depuis **15:55:43 Douala** sur Hermes, sur demande de Franck (« Oui, relie-le ») :
+pendant un appel sans contact enregistré, le téléphone demande à la supervision ce que l’annuaire APISNIX connaît du
+numéro (`POST /api/directory`, publié juste avant côté Supervision) et l’affiche avec « Peut-être ». Source : la release
+précédente (`cecf954` plus le compteur) **plus l’annuaire seul** (`de17b67` et le jeton de session du commit suivant) —
+ni « appels décrochés sans son » (`7dd6ba2`), ni le clavier agrandi, non publiés. Build live isolé avec
+`VITE_CALL_WAITING_LINES=*`, mode, domaine et WSS comparés au fichier en service : identiques ; `index.html` identique
+hors noms de fichiers ; seuls `index.html`, `main-DJH-OkDL.js` et `main-cNvn-BMv.css` changent, anciens fichiers
+conservés. Archive sans `._*`, SHA-256 `a603b2155e91a3bfbb17ee43023f5c47dba7daf98fb635361bbeb267fae7ade2`. 426 tests,
+typage ; fichiers servis vérifiés en HTTPS (empreinte du script identique au build). **Pas essayé avec un vrai appel ;
+l’annuaire de production se remplit la nuit du 18 au 19.** Sauvegarde et retour (`rollback.sh`, vers
+`20261218-compteur`) : `/root/apisnix-phone-backups/20261218-annuaire/`. **Le prochain build depuis `main` embarquera
+aussi `7dd6ba2` et le clavier agrandi.**
+
 ## Compteur d’attente et de transfert — 18 décembre 2026
 
-Release active **`20261218-compteur`**, depuis **15:06 Douala** sur Hermes, sur demande de Franck (« publies ») : le
+Release **`20261218-compteur`** (remplacée le 18 décembre à 15:55), depuis **15:06 Douala** sur Hermes, sur demande de Franck (« publies ») : le
 téléphone signale à la supervision chaque attente, reprise, transfert, consultation et conférence
 (`POST /api/phone-usage`, publié juste avant côté Supervision). Source : la release précédente `cecf954` **plus le seul
 compteur** de `243d504` (`usageCounter.ts`, son test, `AppContext.tsx`) — la nouveauté « appels décrochés sans son »

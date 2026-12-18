@@ -28,9 +28,14 @@ export class HttpDirectorySource implements DirectorySource {
     const digits = number.replace(/\D/g, '');
     if (digits.length < 6 || digits.length > 18) return null;
     try {
-      const response = await this.fetchImpl(this.base.replace(/\/$/, '') + '/directory', {
+      const base = this.base.replace(/\/$/, '');
+      // Same session token as every other write to the supervision service.
+      const me = await this.fetchImpl(base + '/me', { credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(6000) });
+      const csrf = me.ok ? (await me.json() as { csrf?: string }).csrf : undefined;
+      if (!csrf) return null;
+      const response = await this.fetchImpl(base + '/directory', {
         method: 'POST', credentials: 'include', cache: 'no-store', signal: AbortSignal.timeout(6000),
-        headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ number: digits }),
+        headers: { 'X-CSRF-Token': csrf, 'Content-Type': 'application/json' }, body: JSON.stringify({ number: digits }),
       });
       return response.ok ? parseDirectoryEntry(await response.json()) : null;
     } catch { return null; }
