@@ -1,8 +1,20 @@
 # Construction et validation
 
+## Déconnexion préremplie et barre de volume — 18 décembre 2026
+
+Release active **`20261218-reconnexion`**, depuis **16:33:36 Douala** sur Hermes, sur demande de Franck (« Oui,
+publie », après les captures) : rechargement garanti après la déconnexion (6 s au plus), page neuve préremplie avec
+« Se reconnecter », barre de volume sur toute la largeur libre (`6debc40`). Source : **`main` à `6debc40`**,
+c’est-à-dire `20261218-clavier3` plus ce seul commit. Build live avec `VITE_CALL_WAITING_LINES=*`, mode, domaine et WSS
+identiques ; `index.html` identique hors noms ; seuls `index.html`, `main-D0ntZeGv.js` et `main-OfNzX6wU.css` changent,
+anciens fichiers conservés. Archive sans `._*`, SHA-256
+`525b27bdbe5936d1141df679cd5556af355e973b9b61cec5eae325979fadbc65`. 433 tests ; fichiers servis vérifiés en HTTPS
+(empreintes identiques au build). **Vu en démonstration locale seulement : pas de déconnexion essayée sur une vraie
+ligne.** Retour (`rollback.sh`, vers `20261218-clavier3`) : `/root/apisnix-phone-backups/20261218-reconnexion/`.
+
 ## Clavier : touches plus hautes — 18 décembre 2026
 
-Release active **`20261218-clavier3`**, depuis **16:24:40 Douala** sur Hermes, sur demande de Franck (« fais-le un peu
+Release **`20261218-clavier3`** (remplacée le 18 décembre à 16:33), depuis **16:24:40 Douala** sur Hermes, sur demande de Franck (« fais-le un peu
 plus long (vertical) », puis « Oui, publie » après la capture) : touches de 66 px au lieu de 56, chiffre de 22 px
 (`a1afa06`) ; elles redescendent à 44 px sur une fenêtre basse. Source : **`main` à `52cbba6`**, c’est-à-dire
 `20261218-sans-son` plus ce seul commit ; `main` et la production sont de nouveau alignés. Build live avec

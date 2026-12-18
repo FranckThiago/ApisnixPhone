@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Déconnexion : page neuve préremplie, « Se reconnecter » ; barre de volume — 18 décembre 2026 (pas encore publié)
+## Déconnexion : page neuve préremplie, « Se reconnecter » ; barre de volume — 18 décembre 2026 (publié à 16:33, release `20261218-reconnexion`)
 
 Demandes de Franck. La déconnexion rechargeait déjà la page (20 novembre) et `index.html` est
 servi en `no-cache`, mais le rechargement attendait la fermeture de la ligne et de la session,
