@@ -1,8 +1,22 @@
 # Construction et validation
 
+## Clavier au style de l’écran agent — 18 décembre 2026
+
+Release active **`20261218-clavier2`**, depuis **16:09:54 Douala** sur Hermes, sur demande de Franck (« Oui, publie »,
+après les captures clair et sombre) : le clavier reprend celui de l’écran agent (`e19abef`) et remplace les grandes
+touches de `20261218-clavier`, que Franck a trouvées laides. Source : la release précédente **plus ce seul commit** —
+« appels décrochés sans son » (`7dd6ba2`) n’est toujours pas dans ce build. Build live isolé avec
+`VITE_CALL_WAITING_LINES=*`, mode, domaine et WSS identiques au fichier en service ; `index.html` identique hors noms ;
+seuls `index.html`, `main-D2T0DMCy.js` et `main-ySkYoCni.css` changent, anciens fichiers conservés. Archive sans `._*`,
+SHA-256 `918d02697e3e166a990fa8f1074ac51ae43565465a15c7d532b330352aac51ad`. 426 tests, typage ; fichiers servis vérifiés
+en HTTPS (empreintes identiques au build). **Vu en démonstration locale seulement ; mise en page mobile non regardée.**
+Sauvegarde et retour (`rollback.sh`, vers `20261218-clavier`) : `/root/apisnix-phone-backups/20261218-clavier2/` ; pour
+revenir au clavier d’avant 16:00, pointer `current` sur `20261218-annuaire`. **Le prochain build depuis `main`
+embarquera aussi `7dd6ba2`.**
+
 ## Clavier agrandi — 18 décembre 2026
 
-Release active **`20261218-clavier`**, depuis **16:00:09 Douala** sur Hermes, sur demande de Franck (« Oui, publie »,
+Release **`20261218-clavier`** (remplacée le 18 décembre à 16:09), depuis **16:00:09 Douala** sur Hermes, sur demande de Franck (« Oui, publie »,
 après les captures avant/après) : colonne du téléphone et touches du clavier selon la taille de la fenêtre (`5e0d143`).
 Source : la release précédente (`cecf954`, compteur, annuaire) **plus le clavier seul** — « appels décrochés sans son »
 (`7dd6ba2`), non demandé, n’est toujours pas dans ce build. Build live isolé avec `VITE_CALL_WAITING_LINES=*`, mode,

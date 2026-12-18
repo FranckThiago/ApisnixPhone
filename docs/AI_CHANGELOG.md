@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Clavier au style de l’écran agent — 18 décembre 2026 (pas encore publié)
+## Clavier au style de l’écran agent — 18 décembre 2026 (publié à 16:09, release `20261218-clavier2`)
 
 Retour de Franck sur le clavier agrandi publié à 16:00 : « c’est moche, regarde celui de l’agent,
 c’est beau ». Les grandes touches (jusqu’à 150 × 70, lettres dessous) sont abandonnées. Le clavier
@@ -10,7 +10,7 @@ portée de 2 px), plates et bleu nuit le soir, étoile et dièse violets (`key-s
 téléphone : `clamp(340px, 28vw, 460px)`. Mesuré en démonstration : 1440 × 900 → 104 × 56 ;
 1965 × 1160 → proche des touches de l’agent ; 1024 × 500 → 83 × 44, Appeler visible ; pas de
 défilement horizontal. Clair et sombre regardés. Mobile non regardé. 432 tests, typage, lint.
-**En production : toujours `20261218-clavier` (les grandes touches) tant que ceci n’est pas publié.**
+Publié sur « Oui, publie » de Franck.
 
 ## Clavier agrandi, selon la fenêtre — 18 décembre 2026 (publié à 16:00, release `20261218-clavier`)
 
