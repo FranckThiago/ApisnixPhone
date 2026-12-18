@@ -1,8 +1,18 @@
 # Construction et validation
 
+## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026
+
+Release active **`20261218-a-rappeler`**, depuis **16:44:31 Douala** sur Hermes, sur demande de Franck (« Oui,
+publie », après la capture). Source : **`main` à `83f95bc`**, c’est-à-dire `20261218-reconnexion` plus ce seul commit.
+Build live avec `VITE_CALL_WAITING_LINES=*`, mode, domaine et WSS identiques ; `index.html` identique hors noms ; seuls
+`index.html` et `main-CuxwyXG6.js` changent (CSS inchangé), anciens fichiers conservés. Archive sans `._*`, SHA-256
+`7aca9d73f3ec155c1f756a9d9d28b251162d79a017b5e82d45963d1a9efecf75`. 434 tests ; fichiers servis vérifiés en HTTPS
+(empreintes identiques au build). **Vu en démonstration locale seulement.** Retour (`rollback.sh`, vers
+`20261218-reconnexion`) : `/root/apisnix-phone-backups/20261218-a-rappeler/`.
+
 ## Déconnexion préremplie et barre de volume — 18 décembre 2026
 
-Release active **`20261218-reconnexion`**, depuis **16:33:36 Douala** sur Hermes, sur demande de Franck (« Oui,
+Release **`20261218-reconnexion`** (remplacée le 18 décembre à 16:44), depuis **16:33:36 Douala** sur Hermes, sur demande de Franck (« Oui,
 publie », après les captures) : rechargement garanti après la déconnexion (6 s au plus), page neuve préremplie avec
 « Se reconnecter », barre de volume sur toute la largeur libre (`6debc40`). Source : **`main` à `6debc40`**,
 c’est-à-dire `20261218-clavier3` plus ce seul commit. Build live avec `VITE_CALL_WAITING_LINES=*`, mode, domaine et WSS

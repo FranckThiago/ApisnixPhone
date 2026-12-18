@@ -1,6 +1,6 @@
 # Journal des changements
 
-## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026 (pas encore publié)
+## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026 (publié à 16:44, release `20261218-a-rappeler`)
 
 Question de Franck : un appel du journal gardait « À rappeler » alors que le numéro avait été
 rappelé. Cause : le statut est porté par l’ancien appel ; un appel abouti clôturait bien le

@@ -28,7 +28,7 @@ ni envoyé au serveur. Contrat et limites : [CALL_DIAGNOSTICS.md](CALL_DIAGNOSTI
 Dès qu’un appel vers un numéro est décroché, le statut « À rappeler » disparaît des appels
 précédents de ce numéro dans le journal de l’appareil, qu’il vienne d’un rappel planifié ou d’un
 choix à la main. Autres statuts et notes conservés ; un rappel sans réponse ne retire rien.
-Pas encore publié.
+Release **`20261218-a-rappeler`** (source `83f95bc`).
 
 ## Journal : un seul statut par appel, notes d’appel visibles — 14 décembre 2026
 
