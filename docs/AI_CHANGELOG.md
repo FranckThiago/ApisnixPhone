@@ -1,5 +1,22 @@
 # Journal des changements
 
+## Déconnexion : page neuve préremplie, « Se reconnecter » ; barre de volume — 18 décembre 2026 (pas encore publié)
+
+Demandes de Franck. La déconnexion rechargeait déjà la page (20 novembre) et `index.html` est
+servi en `no-cache`, mais le rechargement attendait la fermeture de la ligne et de la session,
+sans limite : sur un téléphone bloqué, il pouvait ne jamais venir. Il est maintenant garanti
+(3 s pour la ligne, 2,5 s pour la session, 6 s au plus dans tous les cas). Franck veut aussi que
+l’agent n’ait qu’à cliquer : l’accès de la ligne fermée traverse le rechargement
+(`sessionStorage` de l’onglet, écrit juste avant, lu et effacé au chargement, jamais dans
+l’adresse), le formulaire revient rempli avec le bouton « Se reconnecter » et un message ;
+rien n’est envoyé sans ce clic, et la connexion automatique par le coffre du navigateur n’est
+pas tentée dans ce cas. Pas pour le téléphone intégré. **Conséquence assumée : sur un poste
+partagé, la personne suivante peut se reconnecter d’un clic tant que l’onglet reste ouvert**
+(comme la page de sortie de l’écran agent). Carte « Volume d’écoute » : la barre occupe la
+largeur laissée par le titre au lieu de 84 px fixes. Vu en démonstration locale (page neuve,
+champs remplis, stockage vidé, reconnexion d’un clic). Tests : `tests/reconnect.test.ts` ;
+433 tests, typage, lint.
+
 ## Clavier : touches plus hautes — 18 décembre 2026 (publié à 16:24, release `20261218-clavier3`)
 
 Franck, après le clavier au style de l’écran agent : « fais-le un peu plus long (vertical) ».

@@ -325,6 +325,8 @@ export const en: Record<MessageKey, string> = {
   'settings.profileUnavailable': 'The line works, but your server data is unavailable. New entries stay here until you close this session. When not on a call, sign in again to retry or contact your administrator.',
   'login.registering': 'Registering the line…',
   'login.submit': 'Sign in',
+  'login.reconnect': 'Sign in again',
+  'login.signedOut': 'You are signed out. Your details are ready: click “Sign in again”.',
   'login.help': 'The domain is preset by APISNIX. Need help? Contact your administrator.',
   'login.linkGenerator': 'Create a sign-in link',
   // Sign-in link generator (/lien)

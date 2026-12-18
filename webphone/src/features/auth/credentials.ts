@@ -6,6 +6,7 @@ import type { Credentials } from '../../telephony/types';
  * the person agrees in the browser's dialog, the secret stays in the browser's vault,
  * and a reload signs back in without typing. Chrome and Edge support this API; elsewhere
  * (Safari, Firefox) the ordinary autofill of the sign-in form does the job.
+ * One exception, asked by Franck: across the reload that follows a sign-out (see `keepForReconnect`).
  */
 interface PasswordCredentialLike { id: string; password?: string; type: string }
 type PasswordCredentialConstructor = new (data: { id: string; password: string; name?: string }) => PasswordCredentialLike;
@@ -89,6 +90,41 @@ export function onSignInLink(listener: (credentials: Credentials) => void) {
   window.addEventListener(LINK_EVENT, handle);
   return () => window.removeEventListener(LINK_EVENT, handle);
 }
+
+/**
+ * Sign-out reloads the page (new version, clean phone). So that the agent only has to click « Se reconnecter »,
+ * the access of the line just closed crosses the reload: written in this tab's session storage right before the
+ * reload, read and erased as the new page loads, then kept in memory only. Never in the address, never sent
+ * anywhere, gone with the tab (Franck, 18 December 2026: like the agent screen's sign-out page).
+ */
+const RECONNECT_KEY = 'apisnix.reconnect';
+
+export function parseReconnect(raw: string | null): Credentials | null {
+  if (!raw) return null;
+  try {
+    const data = JSON.parse(raw) as { username?: unknown; password?: unknown };
+    return typeof data.username === 'string' && typeof data.password === 'string' && data.username.trim() && data.password
+      && data.username.length <= 100 && data.password.length <= 256 ? { username: data.username.trim(), password: data.password } : null;
+  } catch { return null; }
+}
+
+export function keepForReconnect(credentials: Credentials) {
+  try { sessionStorage.setItem(RECONNECT_KEY, JSON.stringify(credentials)); } catch { /* private mode: the form is simply empty */ }
+}
+
+function takeReconnect() {
+  try {
+    const raw = sessionStorage.getItem(RECONNECT_KEY);
+    sessionStorage.removeItem(RECONNECT_KEY);
+    return parseReconnect(raw);
+  } catch { return null; }
+}
+
+let reconnect = typeof sessionStorage === 'undefined' ? null : takeReconnect();
+
+/** The access of the line closed by the sign-out that loaded this page, until it is used or edited. */
+export const pendingReconnect = () => reconnect;
+export function consumeReconnect() { reconnect = null; }
 
 /** After an explicit sign-out, a reload must show the form instead of signing back in. */
 export async function forgetSilentAccess() {

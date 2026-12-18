@@ -72,6 +72,11 @@ vraie correction reste de décocher ce mode. Release **`20261125-affichage`**
 
 ## Rechargement après déconnexion — 20 novembre 2026
 
+Depuis le 18 décembre 2026 : le rechargement est garanti en 6 secondes au plus, même si la ligne
+ou le service ne répond pas, et la page neuve revient avec l'identifiant et le mot de passe de la
+ligne fermée et le bouton « Se reconnecter » (passage par le `sessionStorage` de l'onglet, effacé
+au chargement). Sur un poste partagé, fermer l'onglet pour vraiment quitter.
+
 « Se déconnecter » ferme la ligne, la session de supervision et l'accès
 silencieux, puis recharge la page : la connexion suivante repart d'une page
 neuve et n'est pas prise pour un second appareil. Le téléphone intégré n'est pas

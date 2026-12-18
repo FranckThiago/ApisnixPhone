@@ -323,6 +323,8 @@ export const fr = {
   'settings.profileUnavailable': 'La ligne fonctionne, mais vos données serveur sont indisponibles. Les ajouts restent ici jusqu’à la fermeture. Hors appel, reconnectez-vous pour réessayer ou contactez votre administrateur.',
   'login.registering': 'Enregistrement de la ligne…',
   'login.submit': 'Se connecter',
+  'login.reconnect': 'Se reconnecter',
+  'login.signedOut': 'Vous êtes déconnecté. Vos identifiants sont prêts : cliquez sur « Se reconnecter ».',
   'login.help': 'Le domaine est préconfiguré par APISNIX. Besoin d’aide ? Contactez votre administrateur.',
   'login.linkGenerator': 'Créer un lien de connexion',
   // Sign-in link generator (/lien)

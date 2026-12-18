@@ -325,6 +325,8 @@ export const es: Record<MessageKey, string> = {
   'settings.profileUnavailable': 'La línea funciona, pero tus datos del servidor no están disponibles. Las nuevas entradas permanecen aquí hasta cerrar la sesión. Fuera de una llamada, vuelve a iniciar sesión o contacta con tu administrador.',
   'login.registering': 'Registrando la línea…',
   'login.submit': 'Iniciar sesión',
+  'login.reconnect': 'Volver a conectar',
+  'login.signedOut': 'Ha cerrado la sesión. Sus datos están listos: haga clic en «Volver a conectar».',
   'login.help': 'APISNIX configura el dominio de antemano. ¿Necesitas ayuda? Contacta con tu administrador.',
   'login.linkGenerator': 'Crear un enlace de conexión',
   // Sign-in link generator (/lien)

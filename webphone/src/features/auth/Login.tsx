@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useApp, usePhone } from '../../app/AppContext';
 import { LANGUAGES, setLanguage, useI18n } from '../../i18n';
 import { primeAudio } from '../../telephony/audio';
-import { consumeSignInLink, offerToSave, onSignInLink, pendingSignInLink, savedCredentials } from './credentials';
+import { consumeReconnect, consumeSignInLink, offerToSave, onSignInLink, pendingReconnect, pendingSignInLink, savedCredentials } from './credentials';
 
 /** Public home page listing the four APISNIX sign-in pages: the way back for someone who opened the wrong one. */
 const HOME_URL = 'https://apisnix-crm.com/';
@@ -27,8 +27,11 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
   const { login, signingIn } = useApp();
   const { connection, error, demo } = usePhone();
   const [link] = useState(() => embedded ? null : pendingSignInLink());
-  const [username, setUsername] = useState(link?.username ?? (embedded ? phoneHint(location.search) : ''));
-  const [password, setPassword] = useState(link?.password ?? '');
+  // After a sign-out: the form comes back filled, one click reconnects. Nothing is sent until that click.
+  const [again] = useState(() => embedded || link ? null : pendingReconnect());
+  const [username, setUsername] = useState(link?.username ?? again?.username ?? (embedded ? phoneHint(location.search) : ''));
+  const [password, setPassword] = useState(link?.password ?? again?.password ?? '');
+  const reconnecting = Boolean(again) && username === again?.username && password === again?.password;
   const [visible, setVisible] = useState(false);
   const [setupFailed, setSetupFailed] = useState(false);
   // Each sign-in link to send: the one that opened the page, then any pasted into this open tab.
@@ -55,15 +58,16 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
   // Otherwise, after a reload, an access the person saved in the browser signs back in by itself (real line only).
   const tried = useRef(false);
   useEffect(() => {
-    if (embedded || link || demo || tried.current || connection !== 'offline') return;
+    if (embedded || link || again || demo || tried.current || connection !== 'offline') return;
     tried.current = true;
     void savedCredentials().then(async saved => { if (saved) await login(saved); }).catch(() => setSetupFailed(true));
-  }, [embedded, link, demo, connection, login]);
+  }, [embedded, link, again, demo, connection, login]);
 
   const submit = async () => {
     if (busy) return;
     primeAudio();
     const credentials = { username, password };
+    consumeReconnect();
     setSetupFailed(false);
     try {
       if (await login(credentials)) {
@@ -97,13 +101,14 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
           <h1>{t('login.title')}</h1>
           <p className="lead">{t(embedded ? 'embed.loginLead' : 'login.lead')}</p>
           {demo && <p className="callout">{t('login.demo')}</p>}
+          {reconnecting && <p className="callout">{t('login.signedOut')}</p>}
           <label>{t('login.username')}<input name="username" value={username} onChange={event => setUsername(event.target.value)} autoComplete="username" maxLength={100} required autoFocus={!embedded} /></label>
           <label>{t('login.password')}
             <span className="password"><input name="password" type={visible ? 'text' : 'password'} value={password} onChange={event => setPassword(event.target.value)} autoComplete="current-password" maxLength={256} required />
               <button type="button" className="icon-button" aria-label={t(visible ? 'login.hidePassword' : 'login.showPassword')} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
           {setupFailed && <p className="form-error" role="alert">{t('recovery.loginFailed')}</p>}
           {error && <p className="form-error" role="alert">{error}</p>}
-          <button type="submit" className="primary big" disabled={busy}>{busy ? t(connection === 'ready' ? 'login.opening' : connection === 'connecting' ? 'login.connecting' : 'login.registering') : <>{t('login.submit')} <ArrowRight size={18} /></>}</button>
+          <button type="submit" className="primary big" disabled={busy}>{busy ? t(connection === 'ready' ? 'login.opening' : connection === 'connecting' ? 'login.connecting' : 'login.registering') : <>{t(reconnecting ? 'login.reconnect' : 'login.submit')} <ArrowRight size={18} /></>}</button>
           <p className="fine">{t('login.help')}</p>
           {/* For the administrator, out of the way: the page that prepares a customer's sign-in link. */}
           {!embedded && <a className="discreet-link" href="/lien"><Link2 size={13} /> {t('login.linkGenerator')}</a>}

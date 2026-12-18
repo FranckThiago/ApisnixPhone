@@ -20,7 +20,7 @@ import { browserSipEnvironment, sipConfigFromEnv } from '../telephony/sipEnviron
 import type { Credentials, PhoneController } from '../telephony/types';
 import { createLineLogin } from '../features/auth/lineLogin';
 import { openLiveWorkspace, type RecordingsAccess } from '../features/auth/workspace';
-import { forgetSilentAccess } from '../features/auth/credentials';
+import { forgetSilentAccess, keepForReconnect } from '../features/auth/credentials';
 import { DemoRecordingsSource, HttpRecordingsSource, recordingsDemoTone } from '../recordings/client';
 import { announcementsUrlFromEnv, DemoAnnouncementsSource, HttpAnnouncementsSource, type AnnouncementsSource } from '../announcements/client';
 import type { RecordingsSource } from '../recordings/types';
@@ -290,9 +290,13 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
       if (!window.confirm(t('settings.unsavedLogout'))) return;
     }
     setSessionOpen(false);
+    // The reload must happen whatever the line does: a blocked socket or a silent server never keeps the old page
+    // (Franck, 18 December 2026: sign-out is also how an agent gets the new version and clears a stuck phone).
+    const within = (work: Promise<unknown>, ms: number) => Promise.race([work.catch(() => undefined), new Promise(resolve => setTimeout(resolve, ms))]);
+    if (!embedded) window.setTimeout(() => window.location.reload(), 6000);
     // An explicit sign-out must not be undone by the browser signing back in on the next reload.
     const forgetting = embedded ? Promise.resolve() : forgetSilentAccess();
-    await phone.disconnect();
+    await within(phone.disconnect(), 3000);
     store.close();
     recorded.current.clear();
     setView(embedded ? 'phone' : 'journal');
@@ -300,6 +304,8 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
     setLastDial('');
     setSelectedContactId(null);
     setFavoritesOnly(false);
+    // The reloaded page offers this same line again, one click away (never for the embedded phone).
+    if (!embedded && lineCredentials.current) keepForReconnect(lineCredentials.current);
     lineCredentials.current = null;
     setRecordingsAccess({ state: 'idle' });
     setCallTags(CALL_TAGS);
@@ -309,7 +315,7 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
     if (embedded) return;
     // Start the next sign-in from a fresh page: no SIP.js state, socket or line session survives, so the
     // PBX and the service never take the next connection for a second device on the same line (Franck, 20 Nov 2026).
-    await Promise.allSettled([forgetting, closing]);
+    await within(Promise.allSettled([forgetting, closing]), 2500);
     window.location.reload();
   }, [embedded]);
 
