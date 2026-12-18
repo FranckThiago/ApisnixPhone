@@ -50,7 +50,7 @@ function Keypad({ onKey, compact = false }: { onKey(key: string): void; compact?
   return (
     <div className={'keypad' + (compact ? ' keypad-compact' : '')} role="group" aria-label={t('keypad.label')}>
       {KEYS.map(([digit, letters]) => (
-        <button key={digit} type="button" className="key" aria-label={digit === '0' ? t('keypad.zeroHold') : digit}
+        <button key={digit} type="button" className={digit === '*' || digit === '#' ? 'key key-sym' : 'key'} aria-label={digit === '0' ? t('keypad.zeroHold') : digit}
           onPointerDown={() => {
             // Heard as soon as the key goes down, like a real phone.
             beep(digit);
