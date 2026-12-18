@@ -1,5 +1,19 @@
 # Journal des changements
 
+## Appels décrochés sans son : message, puis demande de rechargement — 18 décembre 2026
+
+Demande de Franck, après un poste dont tous les appels décrochés coupaient à 0 s sans son,
+réglé seulement en changeant de navigateur. Le relevé du jour montrait la distinction : les
+fins venues de l’opérateur avaient toutes un son établi, les appels sans son finissaient tous
+côté poste. Le téléphone ne mesurait le chemin audio que sur les lignes à accès relais ; un
+suivi minimal (ouvert ou non) existe maintenant sur toutes (`mediaConnected`). Le contrôleur
+affiche `sip.noAudio` pour un appel décroché sans chemin audio et lève `audioStuck` au
+deuxième de suite ; `App.tsx` montre alors un bandeau avec « Recharger la page ». Le bouton
+recharge au lieu de réinscrire : une nouvelle inscription SIP ne répare pas un WebRTC bloqué,
+et « Se reconnecter » n’agit que ligne décrochée. Textes FR/EN/ES. Tests ajoutés dans
+`tests/sipController.test.ts` et `tests/sipEnvironment.test.ts` ; 425 tests, typecheck, lint
+et build réussis. Non publié ; manuels non modifiés. Contrat et limites : CALL_DIAGNOSTICS.
+
 ## Journal : un seul statut par appel et ligne « Notes d’appel » — 14 décembre 2026
 
 Demande de Franck. Les qualifications (Intéressé, À rappeler, Rendez-vous…) se choisissent

@@ -9,6 +9,7 @@ const fake = vi.hoisted(() => ({
     userAgentOptions: { userAgentString: string; sessionDescriptionHandlerFactory(session: unknown, options: unknown): unknown };
   },
   factoryOptions: [] as unknown[],
+  pc: undefined as unknown,
   contacts: [] as string[],
   responds: true,
   connected: true,
@@ -17,7 +18,7 @@ const fake = vi.hoisted(() => ({
 vi.mock('sip.js', () => ({
   UserAgent: { makeURI: (uri: string) => uri },
   Web: {
-    defaultSessionDescriptionHandlerFactory: () => (_session: unknown, options: unknown) => { fake.factoryOptions.push(options); return { close() {} }; },
+    defaultSessionDescriptionHandlerFactory: () => (_session: unknown, options: unknown) => { fake.factoryOptions.push(options); return { close() {}, peerConnection: fake.pc }; },
     SessionManager: class {
       managedSessions = [];
       constructor(_url: string, options: typeof fake.options) { fake.options = options; }
@@ -48,6 +49,33 @@ async function setup(embedded = false) {
   );
   return { manager, delegate };
 }
+
+describe('audio path of a call, on every line', () => {
+  afterEach(() => { fake.pc = undefined; });
+  it('is watched without any relay access, and can still be read while the hang-up is acknowledged', async () => {
+    const { manager, delegate } = await setup();
+    const pc = Object.assign(new EventTarget(), { iceConnectionState: 'new', connectionState: 'new' });
+    fake.pc = pc;
+    const call = { id: 'call-1' } as never, other = { id: 'call-2' } as never;
+    expect(manager.mediaConnected!(call)).toBeUndefined();
+    fake.options.userAgentOptions.sessionDescriptionHandlerFactory(call, {});
+    expect(manager.mediaConnected!(call)).toBe(false);
+    pc.iceConnectionState = 'checking'; pc.dispatchEvent(new Event('iceconnectionstatechange'));
+    expect(manager.mediaConnected!(call)).toBe(false);
+    pc.iceConnectionState = 'connected'; pc.dispatchEvent(new Event('iceconnectionstatechange'));
+    // Once opened, a later loss is another matter (connection quality): the path did exist.
+    pc.iceConnectionState = 'disconnected'; pc.dispatchEvent(new Event('iceconnectionstatechange'));
+    expect(manager.mediaConnected!(call)).toBe(true);
+    let seen: boolean | undefined;
+    delegate.onCallHangup = vi.fn(() => { seen = manager.mediaConnected!(call); });
+    fake.pc = Object.assign(new EventTarget(), { iceConnectionState: 'failed', connectionState: 'failed' });
+    fake.options.userAgentOptions.sessionDescriptionHandlerFactory(other, {});
+    expect(manager.mediaConnected!(other)).toBe(false);
+    fake.options.delegate.onCallHangup(call);
+    expect(seen).toBe(true);
+    expect(manager.mediaConnected!(call)).toBeUndefined();
+  });
+});
 
 describe('SIP registration ownership during recovery', () => {
   it('distinguishes the embedded API phone while preserving the browser guard prefix', async () => {

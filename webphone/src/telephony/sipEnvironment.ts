@@ -12,6 +12,8 @@ export const browserSipEnvironment: SipEnvironment = {
     let retired = false;
     const mediaAccess = new MediaAccessClient(credentials.username);
     const observers = new Map<string, ReturnType<typeof observeMedia>>();
+    // Every line, with or without a relay: did the audio path of this call ever open? No address or SDP is kept.
+    const audioPaths = new Map<string, boolean>();
     let prepared: MediaAccess | undefined;
     let preparation = 0;
     const factory = Web.defaultSessionDescriptionHandlerFactory(() => microphone());
@@ -30,7 +32,8 @@ export const browserSipEnvironment: SipEnvironment = {
       delegate: { ...delegate,
         onRegistered: () => { registeredOnce = true; delegate.onRegistered(); },
         onCallAnswered: session => { observers.get(session.id)?.answered(); delegate.onCallAnswered(session); },
-        onCallHangup: session => { observers.get(session.id)?.stop(); observers.delete(session.id); prepared = undefined; delegate.onCallHangup(session); },
+        // The controller reads the audio path while acknowledging the hang-up: forget it only afterwards.
+        onCallHangup: session => { observers.get(session.id)?.stop(); observers.delete(session.id); prepared = undefined; delegate.onCallHangup(session); audioPaths.delete(session.id); },
       },
       // Do not steal the line from another device after an outage.
       registerGuard: async () => {
@@ -72,6 +75,15 @@ export const browserSipEnvironment: SipEnvironment = {
             iceTransportPolicy: access.iceTransportPolicy,
           } } : options) as InstanceType<typeof Web.SessionDescriptionHandler>;
           const pc = handler.peerConnection;
+          if (pc) {
+            if (!audioPaths.has(session.id)) audioPaths.set(session.id, false);
+            const opened = () => {
+              if (['connected', 'completed'].includes(pc.iceConnectionState) || pc.connectionState === 'connected') audioPaths.set(session.id, true);
+            };
+            pc.addEventListener('iceconnectionstatechange', opened);
+            pc.addEventListener('connectionstatechange', opened);
+            opened();
+          }
           if (pc && access) {
             const observer = observeMedia(pc, access.iceTransportPolicy, metrics => { void mediaAccess.report(access, metrics); });
             observers.set(session.id, observer);
@@ -131,7 +143,7 @@ export const browserSipEnvironment: SipEnvironment = {
     });
     const dropSilently = async () => {
       retired = true;
-      observers.forEach(observer => observer.stop()); observers.clear();
+      observers.forEach(observer => observer.stop()); observers.clear(); audioPaths.clear();
       // Socket first: SIP.js un-registers while stopping, and that must not reach the PBX.
       const closing = transport.disconnect().catch(() => undefined);
       // Stop SessionManager immediately too, so its native online listener cannot
@@ -153,6 +165,7 @@ export const browserSipEnvironment: SipEnvironment = {
       stats.forEach(report => { if (report.type === 'outbound-rtp' && report.kind === 'audio') packets = (packets ?? 0) + (report.packetsSent ?? 0); });
       return packets;
     };
+    const mediaConnected = (session: { id: string }) => audioPaths.get(session.id);
     // Three-way conversation mixed in the browser: each call is sent the microphone plus the other call.
     let conference: { ids: string[]; context: AudioContext; gain: GainNode; restore: Array<() => void> } | undefined;
     const peer = (session: { sessionDescriptionHandler?: unknown }) =>
@@ -209,7 +222,7 @@ export const browserSipEnvironment: SipEnvironment = {
       return confirmedTransfer(session, uri);
     };
     const attendedTransfer = (session: Session, target: Session) => confirmedTransfer(session, target);
-    return Object.assign(manager, { transfer, attendedTransfer, setConference, readConnectionQuality, focusSession, prepareMedia, contactName: manager.userAgent.contact.uri.user!, dropSilently, holdsLine, sentAudioPackets }) as unknown as Manager;
+    return Object.assign(manager, { transfer, attendedTransfer, setConference, readConnectionQuality, focusSession, prepareMedia, contactName: manager.userAgent.contact.uri.user!, dropSilently, holdsLine, sentAudioPackets, mediaConnected }) as unknown as Manager;
   },
 
   createRemoteAudio() {

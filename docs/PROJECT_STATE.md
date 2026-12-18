@@ -1,5 +1,17 @@
 # État du projet
 
+## Appels décrochés sans son : message et demande de rechargement — 18 décembre 2026
+
+**Dans le code, non publié.** Le téléphone sait maintenant, sur **toutes les lignes** (plus
+seulement celles qui ont un accès relais), si le chemin audio d’un appel s’est ouvert entre le
+navigateur et le serveur. Un appel décroché qui se termine sans que ce chemin se soit ouvert
+affiche « Appel coupé : le son n’a pas pu s’établir dans ce navigateur. » ; au deuxième de
+suite, un bandeau demande de recharger la page et de se reconnecter, puis d’essayer un autre
+navigateur, de couper le VPN ou de changer de réseau (bouton « Recharger la page », absent
+pendant un appel). Un appel avec son efface le bandeau et remet le compteur à zéro. Les refus
+opérateur avant décroché ne comptent jamais. Mesure seule : rien n’est raccroché, réinscrit
+ni envoyé au serveur. Contrat et limites : [CALL_DIAGNOSTICS.md](CALL_DIAGNOSTICS.md).
+
 ## Journal : un seul statut par appel, notes d’appel visibles — 14 décembre 2026
 
 En service sur Hermes depuis **15:33:13 Douala**, release **20261214-statut-notes** (source `549bfe0`). Une seule qualification par appel

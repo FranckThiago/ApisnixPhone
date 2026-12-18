@@ -112,3 +112,30 @@ s’affichait « non attribué » et un 480/19 perdait le rapprochement avec le
 journal (reproduit par test). Corrigé dans `callDiagnostics.ts` ; publication
 décrite dans OPERATIONS.md. Limite : une cause réellement envoyée mais identique
 à la déduction n’est pas distinguable.
+
+## Appel décroché sans son (18 décembre 2026, non publié)
+
+Sources : `sipEnvironment.ts` (`mediaConnected`), `SipPhoneController.ts` (`noteAudioPath`),
+bandeau dans `app/App.tsx`.
+
+Le son d’un appel circule uniquement entre le navigateur et le serveur ; l’opérateur est
+derrière le serveur. Un appel **décroché** dont le chemin audio (ICE) ne s’est jamais ouvert
+vient donc du navigateur ou de son réseau, jamais de l’opérateur. Un refus opérateur arrive
+avant le décroché et suit le contrat ci-dessus.
+
+- Suivi sur toutes les lignes, sans dépendre de l’accès relais (`/api/webphone-ice`). Seul un
+  oui/non par appel est gardé en mémoire le temps de l’appel : ni adresse, ni SDP, ni envoi.
+- Un appel décroché terminé sans chemin audio garde l’issue « répondu » et affiche
+  `sip.noAudio`. Exception : raccroché cliqué moins de 3 s après le décroché (le son n’a
+  peut-être pas eu le temps de s’établir) ; il ne compte pas et n’affiche rien.
+- Deux de suite : `audioStuck` et bandeau `line.audioStuck*` avec « Recharger la page ». Un
+  appel dont le chemin s’est ouvert remet le compteur à zéro et retire le bandeau. Compte
+  multi-appels : le bandeau s’affiche dès qu’une de ses lignes l’a levé.
+- Un chemin ouvert puis perdu en cours d’appel n’entre pas ici : c’est la qualité de connexion.
+- Mesure passive : aucun appel raccroché, aucune réinscription, aucun rechargement automatique.
+
+Limites : un correspondant qui raccroche dans la fraction de seconde suivant le décroché,
+avant l’ouverture du chemin, reçoit le message une fois (il faut deux cas de suite pour le
+bandeau). Le compteur vit dans la page : il repart de zéro après rechargement. Le serveur ne
+reçoit pas ce signal ; la supervision ne voit donc pas quel poste est concerné. Non essayé
+sur un navigateur réellement bloqué : vérifié par tests automatisés seulement.

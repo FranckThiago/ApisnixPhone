@@ -177,6 +177,7 @@ export class CallWaitingPhoneController implements PhoneController {
       connection: this.children[0]!.getSnapshot().connection, account: this.children[0]!.getSnapshot().account,
       lineTaken: this.children[0]!.getSnapshot().lineTaken, recoverySince: this.children[0]!.getSnapshot().recoverySince,
       retryAt: this.children[0]!.getSnapshot().retryAt, blockedUntil: this.children[0]!.getSnapshot().blockedUntil,
+      audioStuck: this.children.some(child => child.getSnapshot().audioStuck),
       call: main ?? null, otherCall: others[0], otherCalls: others,
       lines: this.enabled ? this.lines : 1, consulting: this.enabled && this.liveConsult(true) !== undefined, conference: this.conference,
       completedCalls: this.completed, switchingCall: this.switching,

@@ -61,6 +61,8 @@ export interface PhoneSnapshot {
   retryAt?: number;
   /** The browser refused to play the remote sound until the person interacts. */
   audioBlocked?: boolean;
+  /** Several answered calls in a row never got an audio path in this browser: the page has to be reloaded. */
+  audioStuck?: boolean;
   /** The server stopped checking on this browser: the line was most likely opened somewhere else. */
   lineTaken?: boolean;
   /** When the site-wide block ends (ms since epoch); `error` carries the countdown text. */

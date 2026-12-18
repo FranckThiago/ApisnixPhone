@@ -785,6 +785,74 @@ describe('one-way audio', () => {
   });
 });
 
+describe('answered calls whose audio path never opens', () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+  /** One answered outgoing call; ends `after` ms later, from the far side or SIP.js unless `clicked`. */
+  async function answeredCall(h: ReturnType<typeof harness>, connected: boolean | undefined, after = 0, clicked = false) {
+    Object.assign(h.manager, { mediaConnected: vi.fn(() => connected) });
+    h.phone.call('x', '+33100000001');
+    await vi.advanceTimersByTimeAsync(0);
+    h.delegate.onCallAnswered(session('out'));
+    await vi.advanceTimersByTimeAsync(after);
+    if (clicked) h.phone.hangup();
+    h.delegate.onCallHangup(session('out'));
+    const ended = h.phone.getSnapshot().call!;
+    h.phone.dismiss();
+    return ended;
+  }
+
+  it('says why one such call ended, and asks for a reload only after two in a row', async () => {
+    const h = harness(); await ready(h);
+    const first = await answeredCall(h, false);
+    expect(first.outcome).toBe('answered');
+    expect(first.failure).toBe(t('sip.noAudio'));
+    expect(h.phone.getSnapshot().audioStuck).toBeFalsy();
+    await answeredCall(h, false);
+    expect(h.phone.getSnapshot().audioStuck).toBe(true);
+    expect(h.manager.dropSilently).not.toHaveBeenCalled(); // A measurement: the line is left alone.
+  });
+
+  it('starts counting again after a call with sound, and clears the request', async () => {
+    const h = harness(); await ready(h);
+    await answeredCall(h, false);
+    const fine = await answeredCall(h, true);
+    expect(fine.failure).toBeUndefined();
+    await answeredCall(h, false);
+    expect(h.phone.getSnapshot().audioStuck).toBeFalsy();
+    await answeredCall(h, false);
+    expect(h.phone.getSnapshot().audioStuck).toBe(true);
+    await answeredCall(h, true);
+    expect(h.phone.getSnapshot().audioStuck).toBe(false);
+  });
+
+  it('ignores a hang-up clicked right after the answer, and a browser that gives nothing to watch', async () => {
+    const h = harness(); await ready(h);
+    for (let i = 0; i < 3; i++) expect((await answeredCall(h, false, 1000, true)).failure).toBeUndefined();
+    for (let i = 0; i < 3; i++) expect((await answeredCall(h, undefined)).failure).toBeUndefined();
+    expect(h.phone.getSnapshot().audioStuck).toBeFalsy();
+  });
+
+  it('counts a call the person gave up on after waiting in silence', async () => {
+    const h = harness(); await ready(h);
+    await answeredCall(h, false, 4000, true);
+    await answeredCall(h, false, 4000, true);
+    expect(h.phone.getSnapshot().audioStuck).toBe(true);
+  });
+
+  it('never blames the browser for a call the carrier refused', async () => {
+    const h = harness(); await ready(h);
+    Object.assign(h.manager, { mediaConnected: vi.fn(() => false) });
+    for (let i = 0; i < 3; i++) {
+      h.phone.call('x', '+33100000001'); await vi.advanceTimersByTimeAsync(0);
+      h.invite.onReject(503); h.delegate.onCallHangup(session('out')); await vi.advanceTimersByTimeAsync(0);
+      expect(h.phone.getSnapshot().call!.failure).not.toBe(t('sip.noAudio'));
+      h.phone.dismiss();
+    }
+    expect(h.phone.getSnapshot().audioStuck).toBeFalsy();
+  });
+});
+
 describe('sign-in', () => {
   it('resolves connect() before the registration is accepted: callers must wait for the final state', async () => {
     const h = harness();

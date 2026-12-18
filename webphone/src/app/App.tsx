@@ -66,7 +66,7 @@ function useShortcuts() {
 
 function Workspace() {
   const { view, setView, logout, setPaletteOpen, store, phone, notify, recordings, recordingsAccess, announcements: announcementsSource } = useApp();
-  const { account, call, otherCall, demo, connection, lineTaken, recoverySince, retryAt } = usePhone();
+  const { account, call, otherCall, demo, connection, lineTaken, audioStuck, recoverySince, retryAt } = usePhone();
   const { preferences, calls, callbacks } = useData();
   const { t, language } = useI18n();
   useShortcuts();
@@ -187,6 +187,13 @@ function Workspace() {
             <ShieldAlert size={17} aria-hidden="true" />
             <p><b>{t('line.takenTitle')}</b> {t('line.takenText')}</p>
             <button type="button" onClick={() => phone.retakeLine()}>{t('line.retake')}</button>
+          </div>
+        )}
+        {audioStuck && !lineTaken && (
+          <div className="line-alert" role="alert">
+            <AudioLines size={17} aria-hidden="true" />
+            <p><b>{t('line.audioStuckTitle')}</b> {t('line.audioStuckText')}</p>
+            {!inCall && <button type="button" onClick={() => window.location.reload()}>{t('line.reload')}</button>}
           </div>
         )}
         {connection !== 'ready' && !lineTaken && (

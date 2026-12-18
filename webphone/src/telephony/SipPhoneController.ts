@@ -73,6 +73,11 @@ export interface Manager {
   holdsLine(): Promise<boolean | 'missing' | null>;
   /** Audio packets sent so far on this call, or null when the browser cannot tell. */
   sentAudioPackets(session: ManagedSession): Promise<number | null>;
+  /**
+   * Whether this call's audio path to the PBX ever opened (ICE connected): true, false, or undefined
+   * when the browser gave no connection to watch. Read before the call's hang-up is acknowledged.
+   */
+  mediaConnected?(session: ManagedSession): boolean | undefined;
 }
 
 export interface SessionMedia { microphone(): Promise<MediaStream>; audio?: HTMLAudioElement }
@@ -130,6 +135,10 @@ export function blockDuration(seconds: number): string {
 /** How often the PBX is asked who holds the account: quick enough to stop shared credentials, light for the server. */
 const LINE_CHECK = 45_000;
 const HOLD_PATIENCE = 8000;
+/** Answered calls in a row without any audio path before the person is asked to reload the page. */
+const SILENT_CALLS = 2;
+/** A hang-up clicked sooner than this after the answer may simply have beaten the audio set-up. */
+const AUDIO_GRACE = 3000;
 
 /**
  * SIP.js behind the application's contract. A connected WebSocket is not a
@@ -158,6 +167,7 @@ export class SipPhoneController implements PhoneController {
   private dtmfQueue: Promise<void> = Promise.resolve();
   private micFailure?: string;
   private interruption?: string;
+  private silentCalls = 0;
   private lineWatch?: ReturnType<typeof setInterval>;
   private quietTimer?: ReturnType<typeof setTimeout>;
   private holdTimer?: ReturnType<typeof setTimeout>;
@@ -397,6 +407,7 @@ export class SipPhoneController implements PhoneController {
         });
         return;
       }
+      if (call.answeredAt) this.noteAudioPath(call.answeredAt);
       this.finish(call.answeredAt ? 'answered' : this.rejection ?? (call.direction === 'inbound' ? (this.localHangup ? 'declined' : 'missed') : this.localHangup ? 'cancelled' : 'failed'));
     },
     // Only the far end's confirmation changes what the screen says.
@@ -406,6 +417,25 @@ export class SipPhoneController implements PhoneController {
       this.quietRemote(false);
     },
   };
+
+  /**
+   * The audio of a call travels between this browser and the PBX only; the carrier is behind the PBX.
+   * An answered call whose audio path never opened is therefore this browser's or its network's doing,
+   * never the carrier's. One such call is only told; several in a row ask for a reload, because a new
+   * registration does not repair a browser whose WebRTC is stuck. A measurement, never an action on a call.
+   */
+  private noteAudioPath(answeredAt: number) {
+    const session = this.session, connected = session && this.manager?.mediaConnected?.(session);
+    if (connected === undefined) return;
+    if (connected) {
+      this.silentCalls = 0;
+      if (this.snapshot.audioStuck) this.update({ audioStuck: false });
+      return;
+    }
+    if (this.localHangup && Date.now() - answeredAt < AUDIO_GRACE) return;
+    this.interruption ??= t('sip.noAudio');
+    if (++this.silentCalls >= SILENT_CALLS && !this.snapshot.audioStuck) this.update({ audioStuck: true });
+  }
 
   /** SIP.js ends the call without saying why when the microphone fails: keep the reason ourselves. */
   private async openMicrophone() {
@@ -639,7 +669,8 @@ export class SipPhoneController implements PhoneController {
     this.credentials = undefined;
     this.recoveryContact = undefined;
     clearInterval(this.blockTicker); this.blockTicker = undefined;
-    this.update({ connection: 'offline', account: null, call: null, error: undefined, lineTaken: false, blockedUntil: undefined });
+    this.silentCalls = 0;
+    this.update({ connection: 'offline', account: null, call: null, error: undefined, lineTaken: false, blockedUntil: undefined, audioStuck: false });
   }
 
   /** `route` is an internal PBX reference dialled instead of `dialTarget`, which then only names the colleague. */
