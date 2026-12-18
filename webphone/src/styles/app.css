@@ -54,7 +54,8 @@ small { font-size: 12px; color: var(--muted); }
 .flag-fallback { color: var(--faint); flex: none; }
 
 /* ---------- Shell ---------- */
-.shell { display: grid; grid-template: "banner banner banner" auto "side main dock" minmax(0, 1fr) / 216px minmax(0, 1fr) 372px; height: 100vh; height: 100dvh; overflow: hidden; }
+/* Phone column: grows with the window (Franck, 18 December 2026: a keypad as large as the agent screen's), never under 340 px. */
+.shell { --dock-w: clamp(340px, 32vw, 540px); display: grid; grid-template: "banner banner banner" auto "side main dock" minmax(0, 1fr) / 216px minmax(0, 1fr) var(--dock-w); height: 100vh; height: 100dvh; overflow: hidden; }
 .demo-banner { grid-area: banner; text-align: center; font-size: 12px; padding: 6px 12px; background: var(--yellow); color: var(--on-yellow); }
 .demo-banner b { text-transform: uppercase; letter-spacing: 1px; font-size: 10.5px; margin-right: 8px; padding: 2px 7px; border-radius: 5px; background: var(--on-yellow); color: var(--yellow); }
 
@@ -297,7 +298,7 @@ input[type=range] { accent-color: var(--brand); }
 .dial-erase:hover { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
 .dial-erase:active { transform: scale(.92); }
 .dial-erase:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
-.dial-row input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; outline: none; font-size: 23px; font-weight: 650; letter-spacing: .4px; padding: 4px 0; font-variant-numeric: tabular-nums; }
+.dial-row input { flex: 1; min-width: 0; width: 100%; border: 0; background: none; outline: none; font-size: clamp(23px, 3.4dvh, 28px); font-weight: 650; letter-spacing: .4px; padding: 4px 0; font-variant-numeric: tabular-nums; }
 .dial-row input::placeholder { color: var(--faint); font-weight: 500; font-size: 18px; letter-spacing: 0; }
 .dial-hint { display: flex; align-items: center; gap: 8px; min-height: 20px; font-size: 12.5px; color: var(--muted); }
 .dial-exact { margin-left: auto; font-family: var(--mono); font-size: 11.5px; color: var(--faint); }
@@ -305,8 +306,9 @@ input[type=range] { accent-color: var(--brand); }
 .suggestions li > button:first-child { flex: 1; display: flex; align-items: center; gap: 10px; padding: 6px 8px; border-radius: 10px; text-align: left; } .suggestions li > button:first-child:hover { background: var(--brand-soft); }
 .suggestions b, .suggestions small { display: block; }
 .keypad { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.key { display: grid; place-items: center; align-content: center; height: 58px; border-radius: 16px; background: var(--surface-2); border: 1px solid transparent; transition: background .12s, transform .08s, border-color .12s; user-select: none; }
-.key b { font-size: 21px; font-weight: 600; line-height: 1.1; } .key small { font-size: 9.5px; letter-spacing: 1.6px; color: var(--faint); height: 11px; }
+/* Keys follow the window: taller on a tall window, smaller on a low one so the Call button stays in view. */
+.key { display: grid; place-items: center; align-content: center; height: clamp(46px, calc((100dvh - 350px) / 4), 70px); border-radius: 16px; background: var(--surface-2); border: 1px solid transparent; transition: background .12s, transform .08s, border-color .12s; user-select: none; }
+.key b { font-size: clamp(21px, 3.4dvh, 27px); font-weight: 700; line-height: 1.1; } .key small { font-size: 9.5px; letter-spacing: 1.6px; color: var(--faint); height: 11px; }
 .key:hover { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
 .key:active { transform: scale(.95); background: var(--yellow); border-color: var(--yellow-strong); color: var(--on-yellow); } .key:active small { color: var(--on-yellow); }
 .call-button { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 15px; border-radius: 16px; font-size: 15.5px; font-weight: 700; color: #fff;
@@ -355,7 +357,7 @@ input[type=range] { accent-color: var(--brand); }
 .round { display: grid; justify-items: center; gap: 8px; font-size: 12.5px; font-weight: 600; color: var(--call-text); } .round svg { box-sizing: content-box; padding: 19px; border-radius: 50%; color: #fff; transition: transform .12s; } .round:hover svg { transform: scale(1.07); }
 .round.accept svg { background: linear-gradient(180deg, #10b981, #047857); box-shadow: 0 10px 24px -8px #047857; animation: pulse 1.4s ease-in-out infinite; } .round.decline svg { background: linear-gradient(180deg, #f2545e, #d02a36); }
 @keyframes pulse { 50% { transform: scale(1.06); } }
-.dtmf-pad { display: grid; gap: 10px; } .keypad-compact .key { height: 48px; background: var(--call-fill); color: var(--call-text); } .keypad-compact .key:hover { background: var(--call-fill-hover); }
+.dtmf-pad { display: grid; gap: 10px; } .keypad-compact .key { height: clamp(44px, calc((100dvh - 460px) / 4), 58px); background: var(--call-fill); color: var(--call-text); } .keypad-compact .key:hover { background: var(--call-fill-hover); }
 .ghost-call { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-height: 38px; padding: 7px 12px; border-radius: 12px; border: 1px solid var(--call-line); background: var(--call-raised); box-shadow: var(--shadow-sm); font-weight: 700; color: var(--call-text); transition: background .15s, border-color .15s; }
 .ghost-call:hover { background: var(--call-fill-hover); border-color: var(--green); }
 .wrapup { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; } .wrapup .note { min-width: 0; } .outcome { justify-self: center; padding: 6px 14px; border-radius: 999px; font-weight: 700; font-size: 13px; background: var(--call-fill); }
@@ -525,7 +527,7 @@ input[type=range] { accent-color: var(--brand); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1240px) {
-  .shell { grid-template-columns: 76px minmax(0, 1fr) 340px; }
+  .shell { grid-template-columns: 76px minmax(0, 1fr) var(--dock-w); }
   .brand-name, .nav-caption, .nav-item span, .account { display: none; }
   .brand { justify-content: center; padding-inline: 0; } .nav-item { justify-content: center; padding: 13px 0; } .nav-item .badge { position: absolute; top: 5px; right: 8px; margin: 0; }
   .sidebar-foot { flex-direction: column; } .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }

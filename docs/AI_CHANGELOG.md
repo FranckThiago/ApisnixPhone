@@ -1,5 +1,16 @@
 # Journal des changements
 
+## Clavier agrandi, selon la fenêtre — 18 décembre 2026 (pas encore publié)
+
+Demande de Franck : un clavier aussi grand que celui de l’écran agent, qui suit la taille de la
+fenêtre. `styles/app.css` : la colonne du téléphone passe de 372 px fixes à
+`clamp(340px, 32vw, 540px)` (`--dock-w`) ; hauteur des touches
+`clamp(46px, (100dvh − 350px) / 4, 70px)`, chiffres de 21 à 27 px en gras 700, numéro saisi de
+23 à 28 px ; clavier pendant l’appel de 44 à 58 px. Mesuré en démonstration : 1440 × 900 →
+touches 123 × 70 (avant 94 × 58) ; 1920 × 1080 → 150 × 70 ; 1366 × 620 → 115 × 68 ; 1024 × 500 →
+83 × 46, bouton Appeler toujours visible ; pas de défilement horizontal. Clavier en mise en page
+mobile non regardé. 432 tests, typage, lint.
+
 ## Annuaire « Peut-être » relié et publié — 18 décembre 2026
 
 « Oui, relie-le » de Franck. La demande à `/api/directory` porte maintenant le jeton de session
