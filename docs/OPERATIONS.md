@@ -1,8 +1,27 @@
 # Construction et validation
 
+## Appels décrochés sans son — 18 décembre 2026
+
+Release active **`20261218-sans-son`**, depuis **16:18:43 Douala** sur Hermes, sur demande de Franck (« Publie-la »).
+Source fixe **`884dcde`** : `20261218-clavier2` (clavier `e19abef` déjà publié) plus l’alerte **`7dd6ba2`** seulement.
+Les commits postérieurs, notamment `a1afa06`, sont exclus ; un prochain build depuis `main` les embarquerait.
+Un appel décroché terminé sans chemin audio affiche un message ; deux de suite demandent de recharger la page.
+Build live isolé : mode `live`, domaine `apisnix-crm.com`, WSS `wss://apisnix-crm.com:8089/ws`,
+`VITE_CALL_WAITING_LINES=*`, identiques au JS actif. Par rapport à `20261218-clavier2`, seuls **`index.html`** et
+**`assets/main-CCG8XMyR.js`** changent ; CSS identique en contenu et nom, tous les anciens fichiers conservés.
+Archive sans `._*`, SHA-256 **`a6820e72eb8b65601413c6196c83bd56e56e8775673680131001de02ca025e59`**.
+`npm ci`, **48 fichiers / 432 tests réussis**, typage et build réussis ; lint : zéro erreur, avertissement
+préexistant `AudioSettings.tsx:111`. Les **270 fichiers** du build ont été relus en HTTPS, empreintes identiques ;
+les textes du message et du bandeau sont présents dans le JS servi. Aucun redémarrage de service.
+Sauvegarde protégée : **`/root/apisnix-phone-backups/20261218-sans-son/`** (`previous.tar.gz`, archive du build,
+`previous.txt`, heure de bascule et `rollback.sh`). Retour vers **`20261218-clavier2`** :
+`ssh hermes-admin /root/apisnix-phone-backups/20261218-sans-son/rollback.sh` (refuse si une autre release est active).
+**L’alerte n’a jamais été vue sur un navigateur réellement bloqué ; aucun appel réel ni session connectée testé
+pour cette publication.** Les tests automatisés et les empreintes HTTPS ne valident pas ce parcours réel.
+
 ## Clavier au style de l’écran agent — 18 décembre 2026
 
-Release active **`20261218-clavier2`**, depuis **16:09:54 Douala** sur Hermes, sur demande de Franck (« Oui, publie »,
+Release **`20261218-clavier2`** (remplacée le 18 décembre à 16:18:43), depuis **16:09:54 Douala** sur Hermes, sur demande de Franck (« Oui, publie »,
 après les captures clair et sombre) : le clavier reprend celui de l’écran agent (`e19abef`) et remplace les grandes
 touches de `20261218-clavier`, que Franck a trouvées laides. Source : la release précédente **plus ce seul commit** —
 « appels décrochés sans son » (`7dd6ba2`) n’est toujours pas dans ce build. Build live isolé avec

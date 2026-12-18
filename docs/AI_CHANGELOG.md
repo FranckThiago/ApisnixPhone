@@ -1,5 +1,15 @@
 # Journal des changements
 
+## Publication de l’alerte appels sans son — 18 décembre 2026
+
+Sur « Publie-la » de Franck, release `20261218-sans-son` basculée à **16:18:43 Douala** sur Hermes.
+Build fixe `884dcde` : `20261218-clavier2` plus `7dd6ba2`, sans commits postérieurs. Seuls `index.html` et
+`assets/main-CCG8XMyR.js` changent ; CSS identique, anciens fichiers conservés. 432 tests dans 48 fichiers,
+typage/build réussis, lint sans erreur (un avertissement préexistant). Les 270 fichiers du build servis en HTTPS
+sont identiques, textes d’alerte présents. Sauvegarde et rollback vers `20261218-clavier2` documentés dans
+OPERATIONS ; PROJECT_STATE et CALL_DIAGNOSTICS indiquent la publication. Aucun appel réel ni navigateur
+réellement bloqué testé, aucun redémarrage ni modification PBX, supervision, TURN ou manuel.
+
 ## Clavier au style de l’écran agent — 18 décembre 2026 (publié à 16:09, release `20261218-clavier2`)
 
 Retour de Franck sur le clavier agrandi publié à 16:00 : « c’est moche, regarde celui de l’agent,

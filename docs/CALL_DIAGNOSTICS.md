@@ -113,7 +113,10 @@ journal (reproduit par test). Corrigé dans `callDiagnostics.ts` ; publication
 décrite dans OPERATIONS.md. Limite : une cause réellement envoyée mais identique
 à la déduction n’est pas distinguable.
 
-## Appel décroché sans son (18 décembre 2026, non publié)
+## Appel décroché sans son (18 décembre 2026, publié)
+
+En service sur Hermes depuis 16:18:43 Douala, release `20261218-sans-son`, source `884dcde`.
+Publication, preuves et retour : [OPERATIONS.md](OPERATIONS.md).
 
 Sources : `sipEnvironment.ts` (`mediaConnected`), `SipPhoneController.ts` (`noteAudioPath`),
 bandeau dans `app/App.tsx`.

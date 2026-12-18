@@ -13,7 +13,7 @@ Vérifié : typecheck, lint, tests ; pas encore essayé avec un vrai geste d’a
 
 ## Appels décrochés sans son : message et demande de rechargement — 18 décembre 2026
 
-**Dans le code, non publié.** Le téléphone sait maintenant, sur **toutes les lignes** (plus
+**En service sur Hermes depuis le 18 décembre à 16:18:43 Douala, release `20261218-sans-son` (source `884dcde`).** Le téléphone sait maintenant, sur **toutes les lignes** (plus
 seulement celles qui ont un accès relais), si le chemin audio d’un appel s’est ouvert entre le
 navigateur et le serveur. Un appel décroché qui se termine sans que ce chemin se soit ouvert
 affiche « Appel coupé : le son n’a pas pu s’établir dans ce navigateur. » ; au deuxième de
