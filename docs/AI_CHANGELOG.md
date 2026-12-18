@@ -1,6 +1,6 @@
 # Journal des changements
 
-## « À rappeler » : reprise des statuts déjà posés — 18 décembre 2026 (pas encore publié)
+## « À rappeler » : reprise des statuts déjà posés — 18 décembre 2026 (publié à 22:02, release `20261218-rappeler-reprise`)
 
 Franck voyait encore « À rappeler » sur un appel du 14 décembre alors qu’il avait rappelé et
 joint le numéro à 15 h 14, avant la publication de 16 h 44 : le retrait ne jouait qu’au moment

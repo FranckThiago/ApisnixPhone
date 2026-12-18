@@ -1,8 +1,20 @@
 # Construction et validation
 
+## « À rappeler » : reprise des statuts déjà posés — 18 décembre 2026
+
+Release active **`20261218-rappeler-reprise`**, depuis **22:02:37 Douala** sur Hermes, sur demande de Franck (« Oui,
+publie », après sa capture d’un appel du 14 décembre encore marqué). Source : **`main` à `493559d`**, c’est-à-dire
+`20261218-a-rappeler` plus ce seul commit. Build live isolé (`git archive`, `npm ci`) avec `VITE_CALL_WAITING_LINES=*` ;
+mêmes adresses que le script en service ; `index.html` identique hors noms ; seuls `index.html` et `main-DhhdX6Om.js`
+changent (CSS inchangé), anciens fichiers conservés. Archive sans `._*`, SHA-256
+`61a4696c7453fe90f33cda2edb40712f8ee816b8f57b0e7abdf5237877306815`. 435 tests ; 270 fichiers vérifiés par manifeste
+avant la bascule ; index, script et feuille servis vérifiés en HTTPS (empreintes identiques au build). **Vu dans les
+tests seulement, pas sur les données réelles de Franck.** Retour (`rollback.sh`, vers `20261218-a-rappeler`, refuse si
+une autre release est active) : `/root/apisnix-phone-backups/20261218-rappeler-reprise/`.
+
 ## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026
 
-Release active **`20261218-a-rappeler`**, depuis **16:44:31 Douala** sur Hermes, sur demande de Franck (« Oui,
+Release **`20261218-a-rappeler`** (remplacée le 18 décembre à 22:02), depuis **16:44:31 Douala** sur Hermes, sur demande de Franck (« Oui,
 publie », après la capture). Source : **`main` à `83f95bc`**, c’est-à-dire `20261218-reconnexion` plus ce seul commit.
 Build live avec `VITE_CALL_WAITING_LINES=*`, mode, domaine et WSS identiques ; `index.html` identique hors noms ; seuls
 `index.html` et `main-CuxwyXG6.js` changent (CSS inchangé), anciens fichiers conservés. Archive sans `._*`, SHA-256
