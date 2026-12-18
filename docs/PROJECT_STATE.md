@@ -8,7 +8,8 @@ Sur la ligne réelle, le téléphone signale à la supervision chaque mise en at
 conversation change vraiment de côté, transfert une fois accepté par le PBX. Un échec d’envoi est silencieux et ne
 touche jamais l’appel ; la démonstration n’envoie rien. Code : `webphone/src/telephony/usageCounter.ts`, branché dans
 `AppContext.tsx`. Côté serveur et bilan : dépôt de gestion, `docs/SUPERVISION_ACCES_ET_HEBERGEMENT.md`.
-**Pas encore publié sur Hermes.** Vérifié : typecheck, lint, 429 tests.
+**En service sur Hermes depuis le 18 décembre 2026 à 15:06** (release `20261218-compteur`, `docs/OPERATIONS.md`).
+Vérifié : typecheck, lint, tests ; pas encore essayé avec un vrai geste d’agent.
 
 ## Appels décrochés sans son : message et demande de rechargement — 18 décembre 2026
 

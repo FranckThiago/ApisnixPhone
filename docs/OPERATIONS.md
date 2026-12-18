@@ -1,8 +1,20 @@
 # Construction et validation
 
+## Compteur d’attente et de transfert — 18 décembre 2026
+
+Release active **`20261218-compteur`**, depuis **15:06 Douala** sur Hermes, sur demande de Franck (« publies ») : le
+téléphone signale à la supervision chaque attente, reprise, transfert, consultation et conférence
+(`POST /api/phone-usage`, publié juste avant côté Supervision). Source : la release précédente `cecf954` **plus le seul
+compteur** de `243d504` (`usageCounter.ts`, son test, `AppContext.tsx`) — la nouveauté « appels décrochés sans son »
+(`7dd6ba2`), non demandée, n’est pas dans ce build. Build live isolé avec `VITE_CALL_WAITING_LINES=*`, WSS identique ;
+270 fichiers, seuls `index.html` et `main-DqsRbWrZ.js` changent, anciens fichiers conservés. Archive sans `._*`, SHA-256
+`db4c9db23aae0857c31a725106cfccefba3300b0a426b7c61c76b2f09682b664`. 423 tests, typage ; fichiers servis vérifiés en
+HTTPS. **Pas essayé avec un vrai geste d’agent.** Sauvegarde et retour (`rollback.sh`, vers `20261217-halos`) :
+`/root/apisnix-phone-backups/20261218-compteur/`. **Le prochain build depuis `main` embarquera aussi `7dd6ba2`.**
+
 ## Halos de connexion limités — 17 décembre 2026
 
-Release active **`20261217-halos`**, source `cecf954`, depuis **20:21 Douala** sur Hermes, sur
+Release **`20261217-halos`** (remplacée le 18 décembre à 15:06), source `cecf954`, depuis **20:21 Douala** sur Hermes, sur
 demande de Franck (« Oui, publie ») : les halos de la page de connexion font un aller-retour puis
 s'arrêtent (sans carte graphique, ils occupaient un cœur entier) ; le contour d'un rappel urgent
 clignote par paliers, l'onglet Téléphone mobile en appel ne pulse que cinq fois. Build live isolé du
