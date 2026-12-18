@@ -1,3 +1,4 @@
+import { countUsage, httpUsageReporter } from '../telephony/usageCounter';
 import { isEmbeddedSession } from '../http/embeddedSession';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { parseDialInput } from '../domain/numbers';
@@ -83,8 +84,9 @@ const AppContext = createContext<AppValue | null>(null);
 // `live` needs the public connection settings; anything else is the demonstration, which never touches the network.
 const sipConfig = sipConfigFromEnv(import.meta.env, window.parent !== window);
 const demoPhone = sipConfig ? null : new DemoPhoneController();
-const phone: PhoneController = demoPhone ?? new CallWaitingPhoneController(sipConfig!, browserSipEnvironment);
 const apiBase = String(import.meta.env.VITE_RECORDINGS_URL ?? '/api').replace(/\/$/, '');
+// The real line reports holds and transfers to the supervision service (a counter); the demonstration reports nothing.
+const phone: PhoneController = demoPhone ?? countUsage(new CallWaitingPhoneController(sipConfig!, browserSipEnvironment), httpUsageReporter(apiBase));
 const store = new DataStore(demoPhone ? (typeof indexedDB === 'undefined' ? undefined : indexedDbPersistence) : new ServerPersistence(apiBase));
 // Same origin by default (`/api` behind the site's reverse proxy); the demonstration never calls the network.
 // The voicemail of the signed-in phone, read by the same service as the recordings.

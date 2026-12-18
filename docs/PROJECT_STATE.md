@@ -1,5 +1,15 @@
 # État du projet
 
+## Compteur d’attente et de transfert — 18 décembre 2026
+
+Sur la ligne réelle, le téléphone signale à la supervision chaque mise en attente, reprise, transfert direct,
+« Attente puis appeler », transfert accompagné et conférence (`POST /api/phone-usage`, un simple compteur : poste,
+équipe, geste, heure ; rien sur le correspondant). Un geste ne compte que s’il a eu lieu : attente quand la
+conversation change vraiment de côté, transfert une fois accepté par le PBX. Un échec d’envoi est silencieux et ne
+touche jamais l’appel ; la démonstration n’envoie rien. Code : `webphone/src/telephony/usageCounter.ts`, branché dans
+`AppContext.tsx`. Côté serveur et bilan : dépôt de gestion, `docs/SUPERVISION_ACCES_ET_HEBERGEMENT.md`.
+**Pas encore publié sur Hermes.** Vérifié : typecheck, lint, 429 tests.
+
 ## Appels décrochés sans son : message et demande de rechargement — 18 décembre 2026
 
 **Dans le code, non publié.** Le téléphone sait maintenant, sur **toutes les lignes** (plus
