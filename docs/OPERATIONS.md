@@ -1,8 +1,23 @@
 # Construction et validation
 
+## Clavier : touches plus hautes — 18 décembre 2026
+
+Release active **`20261218-clavier3`**, depuis **16:24:40 Douala** sur Hermes, sur demande de Franck (« fais-le un peu
+plus long (vertical) », puis « Oui, publie » après la capture) : touches de 66 px au lieu de 56, chiffre de 22 px
+(`a1afa06`) ; elles redescendent à 44 px sur une fenêtre basse. Source : **`main` à `52cbba6`**, c’est-à-dire
+`20261218-sans-son` plus ce seul commit ; `main` et la production sont de nouveau alignés. Build live avec
+`VITE_CALL_WAITING_LINES=*` ; le script (`main-7_m4NyHB.js`) est identique octet pour octet à celui qui était en
+service (`main-CCG8XMyR.js`), seuls son nom, `index.html` et la feuille `main-Dg3saN2W.css` changent ; anciens fichiers
+conservés. Archive sans `._*`, SHA-256 `da6827d983baa110c9a436b53ae11fd78022db0fe670a435ac5fd1f9e7da249a`. 432 tests ;
+fichiers servis vérifiés en HTTPS (empreintes identiques au build). Vu en démonstration locale (1440 × 900,
+1366 × 620, 1024 × 500 : Appeler toujours visible) ; **pas en session réelle, mobile non regardé.** Une première
+tentative à 16:20, préparée sur `20261218-clavier2`, s’est arrêtée d’elle-même parce que `20261218-sans-son` venait
+d’être publiée par une autre session : rien n’avait été modifié. Retour (`rollback.sh`, vers `20261218-sans-son`) :
+`/root/apisnix-phone-backups/20261218-clavier3/`.
+
 ## Appels décrochés sans son — 18 décembre 2026
 
-Release active **`20261218-sans-son`**, depuis **16:18:43 Douala** sur Hermes, sur demande de Franck (« Publie-la »).
+Release **`20261218-sans-son`** (remplacée le 18 décembre à 16:24), depuis **16:18:43 Douala** sur Hermes, sur demande de Franck (« Publie-la »).
 Source fixe **`884dcde`** : `20261218-clavier2` (clavier `e19abef` déjà publié) plus l’alerte **`7dd6ba2`** seulement.
 Les commits postérieurs, notamment `a1afa06`, sont exclus ; un prochain build depuis `main` les embarquerait.
 Un appel décroché terminé sans chemin audio affiche un message ; deux de suite demandent de recharger la page.

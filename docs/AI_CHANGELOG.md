@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Clavier : touches plus hautes — 18 décembre 2026 (publié à 16:24, release `20261218-clavier3`)
+
+Franck, après le clavier au style de l’écran agent : « fais-le un peu plus long (vertical) ».
+Hauteur des touches 56 → 66 px (`clamp(44px, (100dvh − 330px) / 4, 66px)`), chiffre 20 → 22 px
+(`a1afa06`). Publié sur son accord par-dessus `20261218-sans-son` : build depuis `main`, script
+identique à celui en service. Leçon : vérifier la release active juste avant la bascule — une
+autre session avait publié entre la construction et la publication, et le garde-fou l’a vu.
+
 ## Publication de l’alerte appels sans son — 18 décembre 2026
 
 Sur « Publie-la » de Franck, release `20261218-sans-son` basculée à **16:18:43 Douala** sur Hermes.
