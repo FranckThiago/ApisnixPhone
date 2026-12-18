@@ -169,7 +169,10 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
         startedAt: call.startedAt, answeredAt: call.answeredAt, endedAt: call.endedAt, outcome: call.outcome, failure: call.failure,
       });
       recorded.current.set(call.id, record.id);
-      if (call.outcome === 'answered' && store.completeCallbacksFor(call.dialTarget)) notify(t('callbacks.doneToast'), 'success');
+      if (call.outcome === 'answered') {
+        store.clearCallbackTagsFor(call.dialTarget, record.id);
+        if (store.completeCallbacksFor(call.dialTarget)) notify(t('callbacks.doneToast'), 'success');
+      }
     }
     setWrapUpRecordId(snapshot.call?.phase === 'ended' ? recorded.current.get(snapshot.call.id) ?? null : null);
   }), [notify, recordCalls]);

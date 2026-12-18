@@ -23,6 +23,13 @@ pendant un appel). Un appel avec son efface le bandeau et remet le compteur à z
 opérateur avant décroché ne comptent jamais. Mesure seule : rien n’est raccroché, réinscrit
 ni envoyé au serveur. Contrat et limites : [CALL_DIAGNOSTICS.md](CALL_DIAGNOSTICS.md).
 
+## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026
+
+Dès qu’un appel vers un numéro est décroché, le statut « À rappeler » disparaît des appels
+précédents de ce numéro dans le journal de l’appareil, qu’il vienne d’un rappel planifié ou d’un
+choix à la main. Autres statuts et notes conservés ; un rappel sans réponse ne retire rien.
+Pas encore publié.
+
 ## Journal : un seul statut par appel, notes d’appel visibles — 14 décembre 2026
 
 En service sur Hermes depuis **15:33:13 Douala**, release **20261214-statut-notes** (source `549bfe0`). Une seule qualification par appel

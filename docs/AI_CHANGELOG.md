@@ -1,5 +1,18 @@
 # Journal des changements
 
+## « À rappeler » retiré quand le numéro est rappelé — 18 décembre 2026 (pas encore publié)
+
+Question de Franck : un appel du journal gardait « À rappeler » alors que le numéro avait été
+rappelé. Cause : le statut est porté par l’ancien appel ; un appel abouti clôturait bien le
+rappel planifié, mais rien ne retirait le statut. Désormais, dès qu’un appel vers ce numéro est
+décroché, « À rappeler » disparaît des appels précédents du même numéro (`clearCallbackTagsFor`,
+même comparaison de numéros que les rappels : `0033…` et `+33…` se valent), que le statut vienne
+d’un rappel planifié ou d’un choix à la main. Les autres statuts et les notes restent ; l’appel
+qui vient de finir garde le statut que l’agent lui donne. Un rappel sans réponse ne retire rien.
+Les statuts déjà posés avant ce changement ne sont pas repris : ils partiront au prochain appel
+décroché vers le numéro, ou d’un clic. Vu en démonstration locale. Tests :
+`tests/callbackTag.test.ts` ; 434 tests, typage, lint.
+
 ## Déconnexion : page neuve préremplie, « Se reconnecter » ; barre de volume — 18 décembre 2026 (publié à 16:33, release `20261218-reconnexion`)
 
 Demandes de Franck. La déconnexion rechargeait déjà la page (20 novembre) et `index.html` est

@@ -1,6 +1,6 @@
 import { fold } from '../domain/format';
 import { customerNumber, parseDialInput, sameNumber } from '../domain/numbers';
-import { DEFAULT_PREFERENCES, type Callback, type CallRecord, type Contact, type Preferences } from '../domain/types';
+import { CALLBACK_TAG, DEFAULT_PREFERENCES, type Callback, type CallRecord, type Contact, type Preferences } from '../domain/types';
 import type { Persistence } from './persistence';
 
 export interface AppData {
@@ -179,6 +179,16 @@ export class DataStore {
     const matches = this.data.callbacks.filter(callback => !callback.doneAt && sameNumber(callback.number, dialTarget));
     if (matches.length) this.commit({ callbacks: this.data.callbacks.map(callback => (matches.includes(callback) ? { ...callback, doneAt: now } : callback)) });
     return matches.length;
+  }
+
+  /**
+   * The person was reached: earlier calls to that number no longer say « À rappeler », whether the status came from a
+   * scheduled callback or was chosen by hand (Franck, 18 December 2026). Other statuses and notes are kept.
+   */
+  clearCallbackTagsFor(dialTarget: string, exceptId?: string): number {
+    const stale = this.data.calls.filter(call => call.id !== exceptId && call.tags.includes(CALLBACK_TAG) && sameNumber(call.dialTarget, dialTarget));
+    if (stale.length) this.commit({ calls: this.data.calls.map(call => (stale.includes(call) ? { ...call, tags: call.tags.filter(tag => tag !== CALLBACK_TAG) } : call)) });
+    return stale.length;
   }
 
   saveContact(input: Omit<Contact, 'id' | 'createdAt' | 'updatedAt'> & { id?: string }): Contact {
