@@ -39,7 +39,7 @@ function renderDialer(dial: string, lastDial: string, connection = 'ready') {
     usePhone: () => ({ connection }), useData: () => ({ contacts: [] }), useI18n: () => ({ t: (s: string) => s }),
     useRef: () => ({ current: null }), useMemo: (fn: () => unknown) => fn(), parseDialInput, describeNumber,
     findContact: () => undefined, searchContacts: () => [],
-    ConnectionPill: 'connection', Keypad: 'keypad', DueCallbacks: 'callbacks', Phone: 'phone', Kbd: 'kbd',
+    ConnectionPill: 'connection', Keypad: 'keypad', DueCallbacks: 'callbacks', ListeningVolume: 'volume', Phone: 'phone', Kbd: 'kbd',
     Flag: 'flag', Delete: 'delete', countryLabel: () => '',
   }) as Node;
   const nodes: Node[] = [];

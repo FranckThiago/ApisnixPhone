@@ -6,6 +6,7 @@ Demande de Franck (même geste que sur l’écran agent). Le haut-parleur de la 
 Réglages › Audio) devient un bouton, au trait plus épais : un clic met le volume d’écoute à 0 (bouton rouge,
 haut-parleur barré), un second remet le niveau d’avant, amplification comprise ; 100 % si le curseur avait été amené à
 zéro à la main. Règle pure `toggledVolume` dans `domain/types.ts`, testée. Vu en démonstration locale.
+La carte du volume reste juste sous le clavier (ou sous la carte d’appel), avant Rappels, script et Équipe.
 
 ## Rappels : jaune à 5 minutes, rouge une fois l’heure passée ; déconnexion centrée — 19 décembre 2026 (publié à 21:48, release `20261219-rappels-couleurs`)
 

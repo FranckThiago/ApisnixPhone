@@ -148,12 +148,14 @@ function Dialer() {
           </ul>
         )}
       </section>
+      {/* Volume right under the keypad (Franck, 19 December): callbacks and team cards come after it. */}
+      <ListeningVolume />
       <DueCallbacks />
     </>
   );
 }
 
-/** Shared by idle and in-call views so changing phase never hides the volume. */
+/** Shared by idle and in-call views so changing phase never hides the volume: always the card right under the keypad or the call. */
 function ListeningVolume() {
   const { store } = useApp();
   const { preferences } = useData();
@@ -360,9 +362,8 @@ function OtherCall() {
 export function PhoneDock() {
   const { call } = usePhone();
   const { t } = useI18n();
-  return <aside className="dock" aria-label={t('dock.label')}><OtherCall />{call ? <CallCard key={call.id} call={call} /> : <Dialer />}
+  return <aside className="dock" aria-label={t('dock.label')}><OtherCall />{call ? <><CallCard key={call.id} call={call} /><ListeningVolume /></> : <Dialer />}
     {call && (call.phase === 'active' || call.phase === 'held') && <CallScriptCard key={'script:' + call.id} />}
     <TeamDock key={call ? 'team:' + call.id : 'team'} />
-    <ListeningVolume />
     {call && call.phase !== 'ended' && <p className="dock-note"><StickyNote size={14} /> {t('dock.note')}</p>}</aside>;
 }
