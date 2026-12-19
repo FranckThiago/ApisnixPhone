@@ -1,5 +1,12 @@
 # État du projet
 
+## Rappels en jaune puis rouge, déconnexion centrée — 19 décembre 2026
+
+En service (release **`20261219-rappels-couleurs`**, source `369c4d1`). La pastille du menu et de l’onglet Rappels est
+jaune dans les 5 minutes avant l’heure d’un rappel, rouge une fois l’heure passée, et reste tant que le rappel n’est ni
+fait ni déplacé (un appel manqué non vu garde la priorité) ; même règle que l’écran agent. L’écran « Déconnexion en
+cours… » est une carte seule, centrée.
+
 ## Déconnexion et journal — 19 décembre 2026
 
 À la déconnexion, un écran « Déconnexion en cours… » sans champ remplace le formulaire vide jusqu’au rechargement. À la

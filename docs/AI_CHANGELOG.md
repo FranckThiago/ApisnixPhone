@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Rappels : jaune à 5 minutes, rouge une fois l’heure passée ; déconnexion centrée — 19 décembre 2026 (pas encore publié)
+## Rappels : jaune à 5 minutes, rouge une fois l’heure passée ; déconnexion centrée — 19 décembre 2026 (publié à 21:48, release `20261219-rappels-couleurs`)
 
 Demandes de Franck. Rappels : même règle que l’écran agent (`callbackAlert`, `callbackAlerts`). La pastille du menu et
 de l’onglet « Rappels » est jaune quand un rappel tombe dans les 5 minutes, rouge dès qu’une heure est passée, et reste

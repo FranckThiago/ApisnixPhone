@@ -1,8 +1,20 @@
 # Construction et validation
 
+## Rappels en jaune puis rouge, déconnexion centrée — 19 décembre 2026
+
+Release active **`20261219-rappels-couleurs`**, depuis **21:48:25 Douala** sur Hermes, sur demande de Franck (« Oui,
+publie »). Source : **`main` à `369c4d1`**, c’est-à-dire `20261219-deconnexion-journal` plus ce seul commit de code.
+Build live isolé (`git archive`, `npm ci`) avec `VITE_CALL_WAITING_LINES=*` ; mêmes adresses que le script en service ;
+`index.html` identique hors noms ; changent `index.html`, `main-CISuWGLQ.js` et `main-d1GlJNta.css`, anciens fichiers
+conservés. Archive sans `._*`, SHA-256 `80993c53e69749838971316dbb04f9d9ef6ffac5a560913b955b7fa5f6b74f4f`. 437 tests ;
+270 fichiers vérifiés par manifeste avant la bascule ; index, script et feuille servis vérifiés en HTTPS (empreintes
+identiques au build). **Vu dans les tests seulement : ni la pastille sur un vrai rappel, ni la déconnexion, n’ont été
+regardées sur la version en ligne.** Retour (`rollback.sh`, vers `20261219-deconnexion-journal`, refuse si une autre
+release est active) : `/root/apisnix-phone-backups/20261219-rappels-couleurs/`.
+
 ## Déconnexion sans formulaire vide, journal relu au raccroché — 19 décembre 2026
 
-Release active **`20261219-deconnexion-journal`**, depuis **16:38:21 Douala** sur Hermes, sur demande de Franck (« Oui,
+Release **`20261219-deconnexion-journal`** (remplacée le 19 décembre à 21:48), depuis **16:38:21 Douala** sur Hermes, sur demande de Franck (« Oui,
 publie »). Source : **`main` à `6556743`**, c’est-à-dire `20261219-fiche-annuaire` plus deux commits (`8ff319b`
 écran « Déconnexion en cours… », `6556743` relecture du journal 0,6 s et 3 s après le raccroché). Build live isolé
 (`git archive`, `npm ci`) avec `VITE_CALL_WAITING_LINES=*` ; mêmes adresses que le script en service ; `index.html`
