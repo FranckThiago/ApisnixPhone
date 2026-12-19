@@ -1,5 +1,11 @@
 # État du projet
 
+## Carte « Volume » — 19 décembre 2026
+
+En service (release **`20261219-volume-libelle`**, source `4372e1b`). Le libellé est « Volume » (plus « Volume
+d’écoute »), le casque jaune est retiré ; l’icône du haut-parleur et le mot « Volume » forment un seul bouton qui
+coupe le son puis le rétablit.
+
 ## Volume muet au clic, logo de déconnexion — 19 décembre 2026
 
 En service (release **`20261219-logo-deconnexion`**, source `0e5eca1`). Un clic sur le haut-parleur de la carte du

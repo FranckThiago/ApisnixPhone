@@ -1,5 +1,13 @@
 # Construction et validation
 
+## Carte « Volume » — 19 décembre 2026
+
+Release active **`20261219-volume-libelle`**, depuis **23:42:14 Douala** sur Hermes, sur demande de Franck (« oui tu
+publies tout »). Source : **`main` à `4372e1b`**, soit `20261219-logo-deconnexion` plus ce commit. Même procédure, 441
+tests, 270 fichiers vérifiés par manifeste, script et feuille servis identiques au build. Archive SHA-256
+`28114bbeda4ed82c90be30e75cb0ae43f738bcb8932e11829c80bd317f394945`. Vu en démo locale seulement. Retour (vers
+`20261219-logo-deconnexion`) : `/root/apisnix-phone-backups/20261219-volume-libelle/rollback.sh`.
+
 ## Volume muet au clic, volume sous le clavier, logo de déconnexion — 19 décembre 2026
 
 Release active **`20261219-logo-deconnexion`**, depuis **23:11:50 Douala** sur Hermes, sur demande de Franck
