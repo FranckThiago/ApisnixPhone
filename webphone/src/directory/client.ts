@@ -2,7 +2,14 @@ import { useEffect, useState } from 'react';
 import { sessionFetch } from '../http/embeddedSession';
 
 /** What the APISNIX directory may know about a number: never certain, always shown with « Peut-être ». */
-export interface DirectoryEntry { name: string; address: string; email: string }
+export interface DirectoryEntry { name: string; address: string; email: string; street: string; place: string }
+
+const SMALL_WORDS = new Set(['et', 'de', 'du', 'des', 'la', 'le', 'les', 'sur', 'sous', 'en', 'aux', 'au', 'lès', 'lez']);
+/** « CLAYE SOUILLY » → « Claye Souilly »: files often shout the city. A city already in mixed case is kept. */
+export function readableCity(city: string): string {
+  if (!city || city !== city.toUpperCase() || city === city.toLowerCase()) return city;
+  return city.toLowerCase().replace(/[^\s\-']+/g, (word, at: number) => (at > 0 && SMALL_WORDS.has(word) ? word : word.charAt(0).toUpperCase() + word.slice(1)));
+}
 
 export interface DirectorySource { lookup(number: string): Promise<DirectoryEntry | null> }
 
@@ -16,9 +23,10 @@ export function parseDirectoryEntry(data: unknown): DirectoryEntry | null {
   const raw = entry as Record<string, unknown>;
   const name = [text(raw.first_name, 30), text(raw.last_name, 30)].filter(Boolean).join(' ');
   if (!/\p{L}/u.test(name)) return null;
-  const place = [text(raw.postal_code, 10), text(raw.city, 50)].filter(Boolean).join(' ');
+  const place = [text(raw.postal_code, 10), readableCity(text(raw.city, 50))].filter(Boolean).join(' ');
+  const street = text(raw.address, 100);
   const email = text(raw.email, 70);
-  return { name, address: [text(raw.address, 100), place].filter(Boolean).join(', '), email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : '' };
+  return { name, address: [street, place].filter(Boolean).join(', '), email: /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email) ? email : '', street, place };
 }
 
 /** The number travels in the request body, never in the address. Any failure simply shows nothing. */
@@ -46,7 +54,7 @@ export class HttpDirectorySource implements DirectorySource {
 export class DemoDirectorySource implements DirectorySource {
   lookup(number: string): Promise<DirectoryEntry | null> {
     return Promise.resolve(number.replace(/\D/g, '').endsWith('142538697')
-      ? { name: 'Jean Dupont', address: '12 rue des Lilas, 75011 Paris', email: 'jean.dupont@example.org' } : null);
+      ? { name: 'Jean Dupont', address: '12 rue des Lilas, 75011 Paris', email: 'jean.dupont@example.org', street: '12 rue des Lilas', place: '75011 Paris' } : null);
   }
 }
 

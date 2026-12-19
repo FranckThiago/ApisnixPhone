@@ -393,6 +393,8 @@ export const fr = {
   'call.muted': 'Micro coupé',
   'directory.maybe': 'Peut-être',
   'directory.hint': 'D’après l’annuaire APISNIX : à vérifier avec la personne.',
+  'directory.card': 'Fiche de l’annuaire',
+  'directory.source': 'D’après l’annuaire APISNIX, à vérifier',
   'call.enableSound': 'Activer le son',
   'call.dtmf': 'Touches envoyées',
   'call.decline': 'Refuser',

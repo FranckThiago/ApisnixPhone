@@ -395,6 +395,8 @@ export const es: Record<MessageKey, string> = {
   'call.muted': 'Micrófono silenciado',
   'directory.maybe': 'Posiblemente',
   'directory.hint': 'Según el directorio de APISNIX: confírmelo con la persona.',
+  'directory.card': 'Ficha del directorio',
+  'directory.source': 'Según el directorio APISNIX, por confirmar',
   'call.enableSound': 'Activar el sonido',
   'call.dtmf': 'Teclas enviadas',
   'call.decline': 'Rechazar',

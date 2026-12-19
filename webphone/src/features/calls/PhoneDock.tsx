@@ -1,6 +1,6 @@
 import { TeamDock } from '../../team/TeamDock';
 import { WaitingCallCard } from './WaitingCallCard';
-import { AlarmClock, Delete, Grid3x3, Headphones, Mic, MicOff, Pause, Phone, PhoneForwarded, PhoneIncoming, PhoneOff, Play, RotateCcw, StickyNote, UserPlus, Users, UserX, X } from 'lucide-react';
+import { AlarmClock, BookUser, Delete, Grid3x3, Headphones, Mail, MapPin, Mic, MicOff, Pause, Phone, PhoneForwarded, PhoneIncoming, PhoneOff, Play, RotateCcw, StickyNote, UserPlus, Users, UserX, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, useData, usePhone } from '../../app/AppContext';
 import { useNow } from '../../app/clock';
@@ -294,9 +294,17 @@ function CallCard({ call }: { call: CallSnapshot }) {
       </header>
       <div className={'call-identity' + (ringing ? ' ringing' : '')}>
         <Avatar name={name} size={84} ring />
-        <h2>{maybe && <span className="chip-maybe" title={t('directory.hint')}>{t('directory.maybe')}</span>}{name ?? info.display}</h2>
+        {maybe && <span className="chip-maybe" title={t('directory.hint')}>{t('directory.maybe')}</span>}
+        <h2 className={maybe ? 'with-maybe' : undefined}>{name ?? info.display}</h2>
         <p className="call-number"><Flag info={info} size={18} />{name ? info.display : countryLabel(info)}</p>
-        {maybe && (maybe.address || maybe.email) && <p className="call-maybe">{[maybe.address, maybe.email].filter(Boolean).join(' · ')}</p>}
+        {maybe && (maybe.address || maybe.email) && (
+          // One readable card instead of a run-on line (Franck, 19 December 2026): street, then postcode and city, then e-mail.
+          <div className="call-maybe" aria-label={t('directory.card')}>
+            {maybe.address && <p><MapPin size={15} aria-hidden="true" /><span>{maybe.street && <b>{maybe.street}</b>}{maybe.place && <span>{maybe.place}</span>}</span></p>}
+            {maybe.email && <p><Mail size={15} aria-hidden="true" /><span className="call-maybe-mail">{maybe.email}</span></p>}
+            <small><BookUser size={12} aria-hidden="true" /> {t('directory.source')}</small>
+          </div>
+        )}
         <p className="call-status" role="status" aria-live="polite">{status}</p>
         {audioBlocked && live && <button type="button" className="done" onClick={() => phone.resumeAudio()}>{t('call.enableSound')}</button>}
         {call.dtmf && <p className="dtmf" aria-label={t('call.dtmf')}>{call.dtmf}</p>}

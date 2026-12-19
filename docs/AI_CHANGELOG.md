@@ -1,5 +1,14 @@
 # Journal des changements
 
+## Fiche de l’annuaire en carte — 19 décembre 2026 (pas encore publié)
+
+Demande de Franck après son premier essai réel (« arranges l'ui d'affichages de fiches ») : la ligne unique « code
+postal VILLE · e-mail » devient une carte dans le bloc d’appel — pastille « Peut-être » au-dessus du nom, puis adresse
+sur deux lignes (rue en gras, code postal et ville), e-mail, et la mention « D’après l’annuaire APISNIX, à vérifier ».
+Les villes écrites en capitales dans les fichiers sont rendues lisibles (`readableCity` : « CALUIRE ET CUIRE » →
+« Caluire et Cuire »). `DirectoryEntry` porte `street` et `place`. Vu en démonstration locale, clair et sombre.
+435 tests, typage, lint.
+
 ## « À rappeler » : reprise des statuts déjà posés — 18 décembre 2026 (publié à 22:02, release `20261218-rappeler-reprise`)
 
 Franck voyait encore « À rappeler » sur un appel du 14 décembre alors qu’il avait rappelé et
