@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Journal : l’appel terminé apparaît tout de suite — 19 décembre 2026 (pas encore publié)
+
+Question de Franck : après un appel, la ligne mettait 5 à 10 secondes (parfois plus) à paraître dans le journal.
+Cause : le journal de la ligne vient du serveur, qui écrit l’appel au raccroché, mais le téléphone ne le relisait
+qu’une fois par minute ou au retour sur l’onglet ; rien ne le relançait à la fin d’un appel. `useRefreshAfterCall`
+relit maintenant la première page 0,6 s puis 3 s après le raccroché. Non mesuré sur un vrai appel. 435 tests,
+typage, lint.
+
 ## Déconnexion : « Déconnexion en cours… » au lieu du formulaire vide — 19 décembre 2026 (pas encore publié)
 
 Remarque de Franck : avec une connexion moyenne, la déconnexion montrait d’abord la page de connexion ordinaire,

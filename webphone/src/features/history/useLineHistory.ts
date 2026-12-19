@@ -33,3 +33,17 @@ export function useServerCallOutcome(phone: PhoneController, call: CallSnapshot 
     if (outcome) phone.confirmFailure?.(call.id, outcome);
   }, [phone, call, pending, history, error]);
 }
+
+/**
+ * A call that has just ended belongs in the journal at once: the server writes it at hang-up, but the feed only
+ * polled once a minute, so the line appeared seconds to a minute late (Franck, 19 December 2026). Two bounded
+ * refreshes: right after the hang-up, then once more in case the server was a moment behind.
+ */
+export function useRefreshAfterCall(call: CallSnapshot | null, refresh: () => void, enabled: boolean) {
+  const id = enabled && call?.phase === 'ended' ? call.id : undefined;
+  useEffect(() => {
+    if (!id) return;
+    const timers = [600, 3000].map(delay => setTimeout(refresh, delay));
+    return () => timers.forEach(clearTimeout);
+  }, [id, refresh]);
+}
