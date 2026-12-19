@@ -1,5 +1,12 @@
 # État du projet
 
+## Volume muet au clic, logo de déconnexion — 19 décembre 2026
+
+En service (release **`20261219-logo-deconnexion`**, source `0e5eca1`). Un clic sur le haut-parleur de la carte du
+volume coupe le son, un second le rétablit (icône barrée, bouton rouge). La carte du volume reste juste sous le
+clavier. Pendant « Déconnexion en cours… », le logo APISNIX est au centre d'un anneau moitié bleu, moitié jaune qui
+tourne, à la place du rond de chargement.
+
 ## Rappels en jaune puis rouge, déconnexion centrée — 19 décembre 2026
 
 En service (release **`20261219-rappels-couleurs`**, source `369c4d1`). La pastille du menu et de l’onglet Rappels est

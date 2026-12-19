@@ -1,5 +1,16 @@
 # Construction et validation
 
+## Volume muet au clic, volume sous le clavier, logo de déconnexion — 19 décembre 2026
+
+Release active **`20261219-logo-deconnexion`**, depuis **23:11:50 Douala** sur Hermes, sur demande de Franck
+(« publies TOUT », puis « mets le logo entouré de bleu et jaune et publies »). Source : **`main` à `0e5eca1`**. Elle
+suit `20261219-volume-muet` (23:08:20, source `277b464` : muet au clic sur le haut-parleur, carte du volume sous le
+clavier). Même procédure : build live isolé avec `VITE_CALL_WAITING_LINES=*`, mêmes adresses, 441 tests, 270 fichiers
+vérifiés par manifeste, anciens fichiers conservés, script et feuille servis identiques au build en HTTPS. Archive
+SHA-256 `74a18853397fd29def379f2cecec0a9ac5f62f71d3f04155f90ce258c943a3fb`. **L'anneau a été vu en démo locale, pas
+pendant une vraie déconnexion en ligne.** Retour (vers `20261219-volume-muet`, puis de là vers
+`20261219-rappels-couleurs`) : `/root/apisnix-phone-backups/20261219-logo-deconnexion/rollback.sh`.
+
 ## Rappels en jaune puis rouge, déconnexion centrée — 19 décembre 2026
 
 Release active **`20261219-rappels-couleurs`**, depuis **21:48:25 Douala** sur Hermes, sur demande de Franck (« Oui,
