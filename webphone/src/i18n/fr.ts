@@ -325,6 +325,8 @@ export const fr = {
   'login.submit': 'Se connecter',
   'login.reconnect': 'Se reconnecter',
   'login.signedOut': 'Vous êtes déconnecté. Vos identifiants sont prêts : cliquez sur « Se reconnecter ».',
+  'login.signingOut': 'Déconnexion en cours…',
+  'login.signingOutLead': 'Un instant : la page se recharge, vos identifiants seront prêts.',
   'login.help': 'Le domaine est préconfiguré par APISNIX. Besoin d’aide ? Contactez votre administrateur.',
   'login.linkGenerator': 'Créer un lien de connexion',
   // Sign-in link generator (/lien)

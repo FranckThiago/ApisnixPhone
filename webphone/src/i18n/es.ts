@@ -327,6 +327,8 @@ export const es: Record<MessageKey, string> = {
   'login.submit': 'Iniciar sesión',
   'login.reconnect': 'Volver a conectar',
   'login.signedOut': 'Ha cerrado la sesión. Sus datos están listos: haga clic en «Volver a conectar».',
+  'login.signingOut': 'Cerrando la sesión…',
+  'login.signingOutLead': 'Un momento: la página se recarga, sus datos estarán listos.',
   'login.help': 'APISNIX configura el dominio de antemano. ¿Necesitas ayuda? Contacta con tu administrador.',
   'login.linkGenerator': 'Crear un enlace de conexión',
   // Sign-in link generator (/lien)

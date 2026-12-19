@@ -57,6 +57,8 @@ interface AppValue {
   /** Resolves to true once the line is registered and the session is open. */
   login(credentials: Credentials): Promise<boolean>;
   signingIn: boolean;
+  /** Sign-out asked: the page is about to reload. The sign-in form must not show meanwhile. */
+  signingOut: boolean;
   logout(): Promise<void>;
   paletteOpen: boolean;
   setPaletteOpen(open: boolean): void;
@@ -121,6 +123,7 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
   const [selectedContactId, setSelectedContactId] = useState<string | null>(null);
   const [sessionOpen, setSessionOpen] = useState(false);
   const [signingIn, setSigningIn] = useState(false);
+  const [signingOut, setSigningOut] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [recordingsAccess, setRecordingsAccess] = useState<RecordingsAccess>({ state: 'idle' });
   useEffect(() => {
@@ -292,6 +295,9 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
     catch {
       if (!window.confirm(t('settings.unsavedLogout'))) return;
     }
+    // On a slow link the reload takes seconds: say so, instead of an empty sign-in form that the filled one then
+    // replaces (Franck, 19 December 2026).
+    if (!embedded) setSigningOut(true);
     setSessionOpen(false);
     // The reload must happen whatever the line does: a blocked socket or a silent server never keeps the old page
     // (Franck, 18 December 2026: sign-out is also how an agent gets the new version and clears a stuck phone).
@@ -334,9 +340,9 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
   }, []);
 
   const value = useMemo<AppValue>(() => ({
-    callTags, callScript: sessionOpen && recordingsAccess.state === 'open' ? callScript : null, phone, store, recordings, voicemail, directory, announcements, view, setView, dial, lastDial, setDial, placeCall, login, signingIn, logout, paletteOpen, setPaletteOpen,
+    callTags, callScript: sessionOpen && recordingsAccess.state === 'open' ? callScript : null, phone, store, recordings, voicemail, directory, announcements, view, setView, dial, lastDial, setDial, placeCall, login, signingIn, signingOut, logout, paletteOpen, setPaletteOpen,
     toasts, notify, dismissToast, sessionOpen, wrapUpRecordId, simulateIncoming, selectedContactId, openContact, favoritesOnly, setFavoritesOnly, recordingsAccess, reopenRecordings,
-  }), [callTags, callScript, view, dial, lastDial, placeCall, login, signingIn, logout, paletteOpen, toasts, notify, dismissToast, sessionOpen, wrapUpRecordId, simulateIncoming, selectedContactId, openContact, favoritesOnly, recordingsAccess, reopenRecordings]);
+  }), [callTags, callScript, view, dial, lastDial, placeCall, login, signingIn, signingOut, logout, paletteOpen, toasts, notify, dismissToast, sessionOpen, wrapUpRecordId, simulateIncoming, selectedContactId, openContact, favoritesOnly, recordingsAccess, reopenRecordings]);
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>;
 }

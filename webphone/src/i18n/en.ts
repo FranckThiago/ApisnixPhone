@@ -327,6 +327,8 @@ export const en: Record<MessageKey, string> = {
   'login.submit': 'Sign in',
   'login.reconnect': 'Sign in again',
   'login.signedOut': 'You are signed out. Your details are ready: click “Sign in again”.',
+  'login.signingOut': 'Signing out…',
+  'login.signingOutLead': 'One moment: the page is reloading, your details will be ready.',
   'login.help': 'The domain is preset by APISNIX. Need help? Contact your administrator.',
   'login.linkGenerator': 'Create a sign-in link',
   // Sign-in link generator (/lien)

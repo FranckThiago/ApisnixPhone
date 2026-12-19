@@ -1,5 +1,15 @@
 # Journal des changements
 
+## Déconnexion : « Déconnexion en cours… » au lieu du formulaire vide — 19 décembre 2026 (pas encore publié)
+
+Remarque de Franck : avec une connexion moyenne, la déconnexion montrait d’abord la page de connexion ordinaire,
+vide, puis la page préremplie « Se reconnecter ». Cause : la session se ferme tout de suite, mais le rechargement
+attend la fermeture de la ligne et de la session des enregistrements (jusqu’à 5,5 s sur une liaison lente) ; pendant
+ce temps, le formulaire vide s’affichait. Un état `signingOut` affiche maintenant un écran sans champ,
+« Déconnexion en cours… », jusqu’au rechargement (téléphone autonome seulement, pas le téléphone intégré). Trois
+langues. Vérifié en démonstration locale par relevé du contenu affiché entre le clic et le rechargement (un seul
+écran, aucun champ) ; pas vu à l’œil ni sur une liaison lente réelle. 435 tests, typage, lint.
+
 ## Fiche de l’annuaire en carte — 19 décembre 2026 (publié à 16:22, release `20261219-fiche-annuaire`)
 
 Demande de Franck après son premier essai réel (« arranges l'ui d'affichages de fiches ») : la ligne unique « code

@@ -1,6 +1,6 @@
 import { phoneHint } from '../../embed/protocol';
 import { clearRecoveryMarker } from './recovery';
-import { ArrowRight, Eye, EyeOff, Headphones, Languages, Link2, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Headphones, Languages, Link2, LoaderCircle, ShieldCheck, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useApp, usePhone } from '../../app/AppContext';
 import { LANGUAGES, setLanguage, useI18n } from '../../i18n';
@@ -24,7 +24,7 @@ export function LanguagePicker() {
 }
 
 export function Login({ embedded = false }: { embedded?: boolean }) {
-  const { login, signingIn } = useApp();
+  const { login, signingIn, signingOut } = useApp();
   const { connection, error, demo } = usePhone();
   const [link] = useState(() => embedded ? null : pendingSignInLink());
   // After a sign-out: the form comes back filled, one click reconnects. Nothing is sent until that click.
@@ -77,6 +77,18 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
     } catch { setSetupFailed(true); }
   };
 
+  if (signingOut && !embedded) return (
+    <main className="login">
+      <section className="login-form">
+        <form onSubmit={event => event.preventDefault()} aria-busy="true">
+          <img src="/apisnix-mark.png" alt="" width={56} height={56} className="login-mark" />
+          <p className="eyebrow">ApisnixPhone</p>
+          <h1 role="status"><LoaderCircle size={22} className="spin" aria-hidden="true" /> {t('login.signingOut')}</h1>
+          <p className="lead">{t('login.signingOutLead')}</p>
+        </form>
+      </section>
+    </main>
+  );
   return (
     <main className="login">
       <section className="login-brand">
