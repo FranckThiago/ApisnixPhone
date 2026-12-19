@@ -381,6 +381,8 @@ export const fr = {
   'dialer.allowed': 'Chiffres, +, * et # uniquement.',
   'dialer.suggestions': 'Contacts correspondants',
   'dialer.openContact': 'Ouvrir la fiche de {name}',
+  'volume.mute': 'Couper le son',
+  'volume.unmute': 'Rétablir le son',
   'volume.label': 'Volume d’écoute',
   'due.label': 'Rappels à faire',
   'due.title': 'Rappels',

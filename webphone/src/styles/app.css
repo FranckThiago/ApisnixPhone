@@ -328,7 +328,12 @@ input[type=range] { accent-color: var(--brand); }
 .audio-card { display: flex; align-items: center; gap: 12px; padding: 13px 16px; border-radius: 16px; box-shadow: var(--shadow-sm); } .audio-card > svg { color: var(--yellow-strong); }
 /* The volume bar takes the room the title leaves (Franck, 18 December 2026), instead of 84 px beside an empty gap. */
 .audio-card div { flex: 0 0 auto; min-width: 0; } .audio-card .volume { flex: 1; min-width: 0; margin-left: 8px; } .audio-card .volume input { flex: 1; width: auto; min-width: 84px; }
- .audio-card b, .audio-card small { display: block; } .volume { display: flex; align-items: center; gap: 6px; color: var(--tone, var(--muted)); } .volume input { width: 84px; accent-color: var(--tone, var(--brand)); }
+ .audio-card b, .audio-card small { display: block; }
+/* Speaker = mute button: one click silences the listening volume, the next brings the previous level back. */
+.volume-mark { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: inherit; cursor: pointer; }
+.volume-mark:hover { border-color: currentColor; }
+.volume-mark.muted { border-color: var(--danger, #d92d20); background: var(--danger, #d92d20); color: #fff; }
+.volume { display: flex; align-items: center; gap: 6px; color: var(--tone, var(--muted)); } .volume input { width: 84px; accent-color: var(--tone, var(--brand)); }
 .dock-note { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); padding: 0 6px; }
 
 /* The call card follows the theme (--call-* tokens): the brand glow and its green ring, navy at night (Franck, 16 October 2026: no yellow halo on the call card nor around the sign-in logo). */

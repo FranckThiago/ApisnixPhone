@@ -157,3 +157,8 @@ export function talkSeconds(call: Pick<CallRecord, 'answeredAt' | 'endedAt'>): n
   // Ringing and early media are not a conversation.
   return call.answeredAt ? Math.max(0, Math.round((call.endedAt - call.answeredAt) / 1000)) : 0;
 }
+
+/** What a click on the speaker does: silence the listening volume, or bring back the level it had before. */
+export function toggledVolume(volume: number, before: number): { volume: number; before: number } {
+  return volume > 0 ? { volume: 0, before: volume } : { volume: before > 0 ? before : 100, before };
+}

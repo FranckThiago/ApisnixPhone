@@ -1,5 +1,12 @@
 # Journal des changements
 
+## Volume : un clic sur le haut-parleur coupe le son, un second le rétablit — 19 décembre 2026 (pas encore publié)
+
+Demande de Franck (même geste que sur l’écran agent). Le haut-parleur de la barre de volume (sous le clavier et dans
+Réglages › Audio) devient un bouton, au trait plus épais : un clic met le volume d’écoute à 0 (bouton rouge,
+haut-parleur barré), un second remet le niveau d’avant, amplification comprise ; 100 % si le curseur avait été amené à
+zéro à la main. Règle pure `toggledVolume` dans `domain/types.ts`, testée. Vu en démonstration locale.
+
 ## Rappels : jaune à 5 minutes, rouge une fois l’heure passée ; déconnexion centrée — 19 décembre 2026 (publié à 21:48, release `20261219-rappels-couleurs`)
 
 Demandes de Franck. Rappels : même règle que l’écran agent (`callbackAlert`, `callbackAlerts`). La pastille du menu et

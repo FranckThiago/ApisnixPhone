@@ -383,6 +383,8 @@ export const en: Record<MessageKey, string> = {
   'dialer.allowed': 'Digits, +, * and # only.',
   'dialer.suggestions': 'Matching contacts',
   'dialer.openContact': 'Open {name}’s card',
+  'volume.mute': 'Mute sound',
+  'volume.unmute': 'Unmute sound',
   'volume.label': 'Listening volume',
   'due.label': 'Callbacks due',
   'due.title': 'Callbacks',

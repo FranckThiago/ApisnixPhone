@@ -162,7 +162,7 @@ function ListeningVolume() {
     <section className="dock-card audio-card" aria-label={t('nav.audio')}>
       <Headphones size={20} aria-hidden="true" />
       <div><b>{t('volume.label')}</b><small>{preferences.volume} %</small></div>
-      <label className={'volume tone-' + volumeTone(preferences.volume)}><VolumeMark volume={preferences.volume} />
+      <label className={'volume tone-' + volumeTone(preferences.volume)}><VolumeMark volume={preferences.volume} onChange={volume => store.setPreferences({ volume })} />
         <input type="range" min={0} max={MAX_VOLUME} step={5} value={preferences.volume} aria-label={t('volume.label')}
           onChange={event => store.setPreferences({ volume: Number(event.target.value) })} />
       </label>
