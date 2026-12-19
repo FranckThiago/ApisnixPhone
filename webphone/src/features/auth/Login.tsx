@@ -1,6 +1,6 @@
 import { phoneHint } from '../../embed/protocol';
 import { clearRecoveryMarker } from './recovery';
-import { ArrowRight, Eye, EyeOff, Headphones, Languages, Link2, LoaderCircle, ShieldCheck, Zap } from 'lucide-react';
+import { ArrowRight, Eye, EyeOff, Headphones, Languages, Link2, ShieldCheck, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useApp, usePhone } from '../../app/AppContext';
 import { LANGUAGES, setLanguage, useI18n } from '../../i18n';
@@ -81,9 +81,10 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
     <main className="login login-solo">
       <section className="login-form">
         <form onSubmit={event => event.preventDefault()} aria-busy="true">
-          <img src="/apisnix-mark.png" alt="" width={56} height={56} className="login-mark" />
+          {/* Franck, 19 décembre : ce qui tourne, c'est l'anneau bleu et jaune autour du logo. */}
+          <span className="mark-spinner" aria-hidden="true"><img src="/apisnix-mark.png" alt="" width={56} height={56} /></span>
           <p className="eyebrow">ApisnixPhone</p>
-          <h1 role="status"><LoaderCircle size={22} className="spin" aria-hidden="true" /> {t('login.signingOut')}</h1>
+          <h1 role="status">{t('login.signingOut')}</h1>
           <p className="lead">{t('login.signingOutLead')}</p>
         </form>
       </section>
