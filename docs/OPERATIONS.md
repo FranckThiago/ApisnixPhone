@@ -1,5 +1,13 @@
 # Construction et validation
 
+## Bouton de connexion en barre — 20 décembre 2026
+
+Release active **`20261220-connexion-barre`**, depuis **00:11:38 Douala** sur Hermes, sur demande de Franck (« oui
+publies tout »). Source : **`main` à `58b66c7`**. Même procédure, 441 tests, 270 fichiers vérifiés par manifeste,
+`main-DO5AoS77.js` et `main-DT1XyE_9.css` servis identiques au build. Archive SHA-256
+`43fd508df821e9971b89558a6cdbfba860785710877a96e0f4ef9ec715600537`. Vu en démo locale seulement. Retour (vers
+`20261219-volume-libelle`) : `/root/apisnix-phone-backups/20261220-connexion-barre/rollback.sh`.
+
 ## Carte « Volume » — 19 décembre 2026
 
 Release active **`20261219-volume-libelle`**, depuis **23:42:14 Douala** sur Hermes, sur demande de Franck (« oui tu

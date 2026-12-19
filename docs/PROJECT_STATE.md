@@ -1,5 +1,10 @@
 # État du projet
 
+## Bouton de connexion en barre — 20 décembre 2026
+
+En service (release **`20261220-connexion-barre`**, source `58b66c7`). Pendant la connexion, le bouton se remplit
+comme une barre (teinte de la couleur de son texte, clair comme sombre) ; son texte suit l’étape, comme avant.
+
 ## Carte « Volume » — 19 décembre 2026
 
 En service (release **`20261219-volume-libelle`**, source `4372e1b`). Le libellé est « Volume » (plus « Volume
