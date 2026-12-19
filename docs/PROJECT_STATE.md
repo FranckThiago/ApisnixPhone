@@ -1,5 +1,11 @@
 # État du projet
 
+## Déconnexion et journal — 19 décembre 2026
+
+À la déconnexion, un écran « Déconnexion en cours… » sans champ remplace le formulaire vide jusqu’au rechargement. À la
+fin d’un appel, le journal de la ligne est relu 0,6 s puis 3 s après le raccroché, au lieu d’attendre la relecture de
+la minute. Release **`20261219-deconnexion-journal`** (source `6556743`).
+
 ## Fiche de l’annuaire en carte — 19 décembre 2026
 
 En service (release **`20261219-fiche-annuaire`**, source `1c9c064`). Pour un numéro sans contact enregistré que

@@ -1,8 +1,21 @@
 # Construction et validation
 
+## Déconnexion sans formulaire vide, journal relu au raccroché — 19 décembre 2026
+
+Release active **`20261219-deconnexion-journal`**, depuis **16:38:21 Douala** sur Hermes, sur demande de Franck (« Oui,
+publie »). Source : **`main` à `6556743`**, c’est-à-dire `20261219-fiche-annuaire` plus deux commits (`8ff319b`
+écran « Déconnexion en cours… », `6556743` relecture du journal 0,6 s et 3 s après le raccroché). Build live isolé
+(`git archive`, `npm ci`) avec `VITE_CALL_WAITING_LINES=*` ; mêmes adresses que le script en service ; `index.html`
+identique hors noms ; seuls `index.html` et `main-CRwkFZL1.js` changent (CSS inchangé), anciens fichiers conservés.
+Archive sans `._*`, SHA-256 `5a3c249b630476f4ea08bb5e549308f70730f878ffc19574379aa7bdd3a50b93`. 435 tests ; 270
+fichiers vérifiés par manifeste avant la bascule ; index, script et feuille servis vérifiés en HTTPS (empreintes
+identiques au build). **Déconnexion vérifiée en démonstration locale par relevé du contenu affiché ; délai du journal
+non mesuré sur un vrai appel.** Retour (`rollback.sh`, vers `20261219-fiche-annuaire`, refuse si une autre release
+est active) : `/root/apisnix-phone-backups/20261219-deconnexion-journal/`.
+
 ## Fiche de l’annuaire en carte — 19 décembre 2026
 
-Release active **`20261219-fiche-annuaire`**, depuis **16:22:24 Douala** sur Hermes, sur demande de Franck (« publies
+Release **`20261219-fiche-annuaire`** (remplacée le 19 décembre à 16:38), depuis **16:22:24 Douala** sur Hermes, sur demande de Franck (« publies
 tout », après les captures). Source : **`main` à `1c9c064`**, c’est-à-dire `20261218-rappeler-reprise` plus ce seul
 commit de code. Build live isolé (worktree détaché) avec `VITE_CALL_WAITING_LINES=*` ; mêmes adresses et même WSS que
 le script en service ; `index.html` identique hors noms ; changent `index.html`, `main-cABmEsnk.js` et
