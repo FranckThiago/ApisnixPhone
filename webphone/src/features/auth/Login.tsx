@@ -121,9 +121,8 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
               <button type="button" className="icon-button" aria-label={t(visible ? 'login.hidePassword' : 'login.showPassword')} onClick={() => setVisible(!visible)}>{visible ? <EyeOff size={17} /> : <Eye size={17} />}</button></span></label>
           {setupFailed && <p className="form-error" role="alert">{t('recovery.loginFailed')}</p>}
           {error && <p className="form-error" role="alert">{error}</p>}
-          {/* Franck, 20 décembre : pendant la connexion le bouton se remplit comme une barre ; son texte ne change pas. */}
-          <button type="submit" className={busy ? 'primary big is-filling' : 'primary big'} disabled={busy} aria-busy={busy}><span>{t(reconnecting ? 'login.reconnect' : 'login.submit')} <ArrowRight size={18} /></span></button>
-          {busy && <span className="sr-only" role="status">{t(connection === 'connecting' ? 'login.connecting' : 'login.registering')}</span>}
+          {/* Franck, 20 décembre : pendant la connexion le bouton se remplit comme une barre ; son texte suit l'étape, comme avant. */}
+          <button type="submit" className={busy ? 'primary big is-filling' : 'primary big'} disabled={busy} aria-busy={busy}><span>{busy ? t(connection === 'ready' ? 'login.opening' : connection === 'connecting' ? 'login.connecting' : 'login.registering') : <>{t(reconnecting ? 'login.reconnect' : 'login.submit')} <ArrowRight size={18} /></>}</span></button>
           <p className="fine">{t('login.help')}</p>
           {/* For the administrator, out of the way: the page that prepares a customer's sign-in link. */}
           {!embedded && <a className="discreet-link" href="/lien"><Link2 size={13} /> {t('login.linkGenerator')}</a>}

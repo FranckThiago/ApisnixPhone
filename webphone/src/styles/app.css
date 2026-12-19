@@ -34,7 +34,7 @@ small { font-size: 12px; color: var(--muted); }
 .ghost:hover:not(:disabled) { border-color: var(--green); color: var(--green-strong); }
 .primary:active:not(:disabled), .ghost:active:not(:disabled) { transform: translateY(1px); box-shadow: none; }
 .primary.big { width: 100%; min-height: 46px; font-size: 15px; margin-top: 8px; }
-/* Connexion en cours : le bouton devient une barre qui se remplit, texte inchangé (Franck, 20 décembre 2026). */
+/* Connexion en cours : le bouton devient une barre qui se remplit, son texte suit l'étape (Franck, 20 décembre 2026). */
 .primary.big > span { position: relative; display: inline-flex; align-items: center; gap: 6px; }
 /* Le bouton garde ses couleurs (clair ou sombre) : le remplissage est une teinte de la couleur de son texte. */
 .primary.big.is-filling, .primary.big.is-filling:disabled { position: relative; overflow: hidden; opacity: 1; cursor: progress; }
@@ -872,4 +872,3 @@ input.recording-player-position { width: 100%; min-width: 0; margin: 0; accent-c
 /* Ending a consultation: two tiles, icon above the label, like the call controls. */
 .consult-ends .ghost-call { flex-direction: column; gap: 5px; min-height: 58px; padding: 8px 6px; font-size: 12.5px; text-align: center; }
 .consult-join { width: 100%; padding: 0 12px; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
