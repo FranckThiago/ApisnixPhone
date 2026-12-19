@@ -1,8 +1,20 @@
 # Construction et validation
 
+## Fiche de l’annuaire en carte — 19 décembre 2026
+
+Release active **`20261219-fiche-annuaire`**, depuis **16:22:24 Douala** sur Hermes, sur demande de Franck (« publies
+tout », après les captures). Source : **`main` à `1c9c064`**, c’est-à-dire `20261218-rappeler-reprise` plus ce seul
+commit de code. Build live isolé (worktree détaché) avec `VITE_CALL_WAITING_LINES=*` ; mêmes adresses et même WSS que
+le script en service ; `index.html` identique hors noms ; changent `index.html`, `main-cABmEsnk.js` et
+`main-C6NikkgQ.css`, anciens fichiers conservés. Archive sans `._*`, SHA-256
+`dd06b451f82a73c65b1e20a86629dd25821a429d7d71663f13cf5f678cb73b02`. 435 tests ; index, script et feuille servis
+vérifiés en HTTPS (empreintes identiques au build). **Vu en démonstration locale seulement, pas sur un vrai appel.**
+Retour (`rollback.sh`, vers `20261218-rappeler-reprise`, refuse si une autre release est active) :
+`/root/apisnix-phone-backups/20261219-fiche-annuaire/`.
+
 ## « À rappeler » : reprise des statuts déjà posés — 18 décembre 2026
 
-Release active **`20261218-rappeler-reprise`**, depuis **22:02:37 Douala** sur Hermes, sur demande de Franck (« Oui,
+Release **`20261218-rappeler-reprise`** (remplacée le 19 décembre à 16:22), depuis **22:02:37 Douala** sur Hermes, sur demande de Franck (« Oui,
 publie », après sa capture d’un appel du 14 décembre encore marqué). Source : **`main` à `493559d`**, c’est-à-dire
 `20261218-a-rappeler` plus ce seul commit. Build live isolé (`git archive`, `npm ci`) avec `VITE_CALL_WAITING_LINES=*` ;
 mêmes adresses que le script en service ; `index.html` identique hors noms ; seuls `index.html` et `main-DhhdX6Om.js`

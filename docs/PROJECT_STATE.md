@@ -1,5 +1,12 @@
 # État du projet
 
+## Fiche de l’annuaire en carte — 19 décembre 2026
+
+En service (release **`20261219-fiche-annuaire`**, source `1c9c064`). Pour un numéro sans contact enregistré que
+l’annuaire APISNIX connaît, le bloc d’appel montre la pastille « Peut-être » au-dessus du nom, puis une carte : rue,
+code postal et ville (les villes en capitales sont remises en forme), e-mail, mention « D’après l’annuaire APISNIX, à
+vérifier ». Vu en démonstration locale ; pas encore sur un vrai appel.
+
 ## Compteur d’attente et de transfert — 18 décembre 2026
 
 Sur la ligne réelle, le téléphone signale à la supervision chaque mise en attente, reprise, transfert direct,

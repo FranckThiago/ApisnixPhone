@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Fiche de l’annuaire en carte — 19 décembre 2026 (pas encore publié)
+## Fiche de l’annuaire en carte — 19 décembre 2026 (publié à 16:22, release `20261219-fiche-annuaire`)
 
 Demande de Franck après son premier essai réel (« arranges l'ui d'affichages de fiches ») : la ligne unique « code
 postal VILLE · e-mail » devient une carte dans le bloc d’appel — pastille « Peut-être » au-dessus du nom, puis adresse
