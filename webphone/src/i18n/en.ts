@@ -385,7 +385,7 @@ export const en: Record<MessageKey, string> = {
   'dialer.openContact': 'Open {name}’s card',
   'volume.mute': 'Mute sound',
   'volume.unmute': 'Unmute sound',
-  'volume.label': 'Listening volume',
+  'volume.label': 'Volume',
   'due.label': 'Callbacks due',
   'due.title': 'Callbacks',
   'due.seeAll': 'See all',

@@ -1,6 +1,6 @@
 import { TeamDock } from '../../team/TeamDock';
 import { WaitingCallCard } from './WaitingCallCard';
-import { AlarmClock, BookUser, Delete, Grid3x3, Headphones, Mail, MapPin, Mic, MicOff, Pause, Phone, PhoneForwarded, PhoneIncoming, PhoneOff, Play, RotateCcw, StickyNote, UserPlus, Users, UserX, X } from 'lucide-react';
+import { AlarmClock, BookUser, Delete, Grid3x3, Mail, MapPin, Mic, MicOff, Pause, Phone, PhoneForwarded, PhoneIncoming, PhoneOff, Play, RotateCcw, StickyNote, UserPlus, Users, UserX, X } from 'lucide-react';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useApp, useData, usePhone } from '../../app/AppContext';
 import { useNow } from '../../app/clock';
@@ -162,9 +162,11 @@ function ListeningVolume() {
   const { t } = useI18n();
   return (
     <section className="dock-card audio-card" aria-label={t('nav.audio')}>
-      <Headphones size={20} aria-hidden="true" />
-      <div><b>{t('volume.label')}</b><small>{preferences.volume} %</small></div>
-      <label className={'volume tone-' + volumeTone(preferences.volume)}><VolumeMark volume={preferences.volume} onChange={volume => store.setPreferences({ volume })} />
+      {/* Franck, 19 décembre : plus de casque jaune ; l'icône et le mot « Volume » coupent le son, comme sur l'écran agent. */}
+      <span className={'volume tone-' + volumeTone(preferences.volume)}><VolumeMark volume={preferences.volume} onChange={volume => store.setPreferences({ volume })}>
+        <span className="volume-mark-text"><b>{t('volume.label')}</b><small>{preferences.volume} %</small></span>
+      </VolumeMark></span>
+      <label className={'volume tone-' + volumeTone(preferences.volume)}>
         <input type="range" min={0} max={MAX_VOLUME} step={5} value={preferences.volume} aria-label={t('volume.label')}
           onChange={event => store.setPreferences({ volume: Number(event.target.value) })} />
       </label>

@@ -383,7 +383,7 @@ export const fr = {
   'dialer.openContact': 'Ouvrir la fiche de {name}',
   'volume.mute': 'Couper le son',
   'volume.unmute': 'Rétablir le son',
-  'volume.label': 'Volume d’écoute',
+  'volume.label': 'Volume',
   'due.label': 'Rappels à faire',
   'due.title': 'Rappels',
   'due.seeAll': 'Tout voir',

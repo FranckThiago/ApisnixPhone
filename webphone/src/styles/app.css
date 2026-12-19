@@ -332,6 +332,13 @@ input[type=range] { accent-color: var(--brand); }
 /* Speaker = mute button: one click silences the listening volume, the next brings the previous level back. */
 .volume-mark { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: inherit; cursor: pointer; }
 .volume-mark:hover { border-color: currentColor; }
+/* Dock: the icon keeps its square, the caption beside it is part of the same button. */
+.volume-mark.with-text { display: flex; align-items: center; gap: 10px; width: auto; height: auto; padding: 0; border: 0; background: none; text-align: left; font: inherit; }
+.volume-mark.with-text .volume-mark-icon { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); }
+.volume-mark.with-text:hover .volume-mark-icon { border-color: currentColor; }
+.volume-mark.with-text.muted { background: none; color: inherit; } .volume-mark.with-text.muted .volume-mark-icon { border-color: var(--danger, #d92d20); background: var(--danger, #d92d20); color: #fff; }
+.volume-mark-text { color: var(--text); } .volume-mark.muted .volume-mark-text b { text-decoration: line-through; }
+.audio-card > .volume:first-child { flex: 0 0 auto; margin-left: 0; }
 .volume-mark.muted { border-color: var(--danger, #d92d20); background: var(--danger, #d92d20); color: #fff; }
 .volume { display: flex; align-items: center; gap: 6px; color: var(--tone, var(--muted)); } .volume input { width: 84px; accent-color: var(--tone, var(--brand)); }
 .dock-note { display: flex; gap: 8px; align-items: center; font-size: 12px; color: var(--muted); padding: 0 6px; }
