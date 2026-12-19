@@ -284,6 +284,8 @@ export const es: Record<MessageKey, string> = {
   'journal.tabCalls': 'Llamadas',
   'journal.tabCallbacks': 'Devoluciones',
   'callbacks.newDue': '{count} nuevas devoluciones pendientes',
+  'callbacks.lateBadge': '{count} rellamada(s) con la hora pasada',
+  'callbacks.soonBadge': '{count} rellamada(s) en menos de 5 minutos',
   'callbacks.dueToast': 'Es hora de devolver la llamada a {name}.',
   'callbacks.notificationTitle': 'Devolución ApisnixPhone',
   'callbacks.notificationBody': 'Devolver la llamada a {name}',

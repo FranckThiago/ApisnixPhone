@@ -284,6 +284,8 @@ export const en: Record<MessageKey, string> = {
   'journal.tabCalls': 'Calls',
   'journal.tabCallbacks': 'Callbacks',
   'callbacks.newDue': '{count} new callbacks due',
+  'callbacks.lateBadge': '{count} callback(s) past their time',
+  'callbacks.soonBadge': '{count} callback(s) due within 5 minutes',
   'callbacks.dueToast': 'Time to call {name} back.',
   'callbacks.notificationTitle': 'ApisnixPhone callback',
   'callbacks.notificationBody': 'Call {name} back',

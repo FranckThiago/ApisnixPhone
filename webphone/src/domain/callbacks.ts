@@ -57,10 +57,22 @@ export function parseCallbackMoment(date: string, time: string): number {
   return Number.isFinite(stamp) && toLocalInput(stamp) === `${date}T${time}` ? stamp : NaN;
 }
 
-/** A callback this close, or already late, calls for attention: its call button turns red and blinks. */
+/** A callback this close, or already late, calls for attention. */
 export const CALLBACK_URGENT_MS = 5 * 60_000;
 export const isUrgentCallback = (callback: { dueAt: number; doneAt?: number | null }, now: number) =>
   !callback.doneAt && callback.dueAt - now <= CALLBACK_URGENT_MS;
+/**
+ * Same rule as the agent screen (Franck, 19 December 2026): yellow in the five minutes before the time, red once the
+ * time has passed. '' = nothing to signal.
+ */
+export type CallbackAlert = '' | 'soon' | 'late';
+export const callbackAlert = (callback: { dueAt: number; doneAt?: number | null }, now: number): CallbackAlert =>
+  callback.doneAt ? '' : callback.dueAt <= now ? 'late' : callback.dueAt - now <= CALLBACK_URGENT_MS ? 'soon' : '';
+export function callbackAlerts(callbacks: ReadonlyArray<{ dueAt: number; doneAt?: number | null }>, now: number) {
+  const late = callbacks.filter(callback => callbackAlert(callback, now) === 'late').length;
+  const soon = callbacks.filter(callback => callbackAlert(callback, now) === 'soon').length;
+  return { late, soon, count: late || soon, tone: (late ? 'late' : soon ? 'soon' : '') as CallbackAlert };
+}
 
 /** Callbacks still to do, by local day (`YYYY-MM-DD`) and in time order. */
 export function callbacksByDay(callbacks: readonly Callback[]): Map<string, Callback[]> {

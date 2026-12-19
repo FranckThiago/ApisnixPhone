@@ -282,6 +282,8 @@ export const fr = {
   'journal.tabCalls': 'Appels',
   'journal.tabCallbacks': 'Rappels',
   'callbacks.newDue': '{count} nouveaux rappels à faire',
+  'callbacks.lateBadge': '{count} rappel(s) dont l’heure est passée',
+  'callbacks.soonBadge': '{count} rappel(s) dans moins de 5 minutes',
   'callbacks.dueToast': 'C’est l’heure de rappeler {name}.',
   'callbacks.notificationTitle': 'Rappel ApisnixPhone',
   'callbacks.notificationBody': 'Rappeler {name}',

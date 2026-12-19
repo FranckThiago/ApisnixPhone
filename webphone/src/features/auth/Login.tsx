@@ -78,7 +78,7 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
   };
 
   if (signingOut && !embedded) return (
-    <main className="login">
+    <main className="login login-solo">
       <section className="login-form">
         <form onSubmit={event => event.preventDefault()} aria-busy="true">
           <img src="/apisnix-mark.png" alt="" width={56} height={56} className="login-mark" />

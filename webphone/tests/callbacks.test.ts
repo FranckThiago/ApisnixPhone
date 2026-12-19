@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calendarDays, calendarGrid, callbacksByDay, groupCallbacks, isUrgentCallback, parseCallbackMoment, quickOptions, toLocalInput } from '../src/domain/callbacks';
+import { calendarDays, calendarGrid, callbacksByDay, groupCallbacks, callbackAlert, callbackAlerts, isUrgentCallback, parseCallbackMoment, quickOptions, toLocalInput } from '../src/domain/callbacks';
 import { DataStore } from '../src/storage/DataStore';
 
 describe('callbacks', () => {
@@ -86,5 +86,20 @@ describe('calendarGrid', () => {
     expect(calendarGrid('2027-02')[0]).toBe('2027-02-01');
     expect(new Set(calendarGrid('2026-03')).size).toBe(42);
     expect(calendarGrid('x')).toEqual([]);
+  });
+});
+
+describe('callback alerts, same rule as the agent screen', () => {
+  const now = 1_800_000_000_000;
+  it('is yellow in the five minutes before the time and red once it has passed', () => {
+    expect(callbackAlert({ dueAt: now + 6 * 60_000 }, now)).toBe('');
+    expect(callbackAlert({ dueAt: now + 5 * 60_000 }, now)).toBe('soon');
+    expect(callbackAlert({ dueAt: now }, now)).toBe('late');
+    expect(callbackAlert({ dueAt: now - 60_000, doneAt: now }, now)).toBe('');
+  });
+  it('counts the late ones first: red hides yellow', () => {
+    expect(callbackAlerts([{ dueAt: now + 60_000 }, { dueAt: now + 120_000 }], now)).toMatchObject({ tone: 'soon', count: 2 });
+    expect(callbackAlerts([{ dueAt: now + 60_000 }, { dueAt: now - 1 }], now)).toMatchObject({ tone: 'late', count: 1 });
+    expect(callbackAlerts([{ dueAt: now + 3_600_000 }], now)).toMatchObject({ tone: '', count: 0 });
   });
 });

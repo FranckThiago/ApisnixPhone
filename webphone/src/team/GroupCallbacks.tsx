@@ -1,7 +1,7 @@
 import { AlarmClock, Check, ChevronLeft, ChevronRight, Clock3, LogOut, Phone, RefreshCw, Search, Undo2, Users } from 'lucide-react';
 import { useNow } from '../app/clock';
 import { Avatar } from '../components/Avatar';
-import { formatDue, isUrgentCallback } from '../domain/callbacks';
+import { formatDue, callbackAlert } from '../domain/callbacks';
 import { useEffect, useState } from 'react';
 import { useApp, usePhone } from '../app/AppContext';
 import { useI18n } from '../i18n';
@@ -93,7 +93,7 @@ export function GroupCallbacks() {
       {result && result.callbacks.length > 0 && <ul className="gc-list">{result.callbacks.map(callback => {
         const mine = callback.claimed_by === workspace.endpoint_id;
         const overdue = !callback.doneAt && callback.dueAt < now;
-        const callClass = 'mini-call' + (isUrgentCallback(callback, now) ? ' urgent' : '');
+        const callClass = 'mini-call' + (callbackAlert(callback, now) ? ' urgent urgent-' + callbackAlert(callback, now) : '');
         const status = callback.claimed_by ? (mine ? t('team.claimedByYou') : t('team.claimedBy', { name: callback.claimed_name || '' })) : t('team.available');
         return (
           <li className={'gc-row' + (overdue ? ' overdue' : '') + (callback.doneAt ? ' done' : '')} key={callback.id}>

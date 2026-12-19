@@ -1,5 +1,16 @@
 # Journal des changements
 
+## Rappels : jaune à 5 minutes, rouge une fois l’heure passée ; déconnexion centrée — 19 décembre 2026 (pas encore publié)
+
+Demandes de Franck. Rappels : même règle que l’écran agent (`callbackAlert`, `callbackAlerts`). La pastille du menu et
+de l’onglet « Rappels » est jaune quand un rappel tombe dans les 5 minutes, rouge dès qu’une heure est passée, et reste
+tant que le rappel n’est ni fait ni déplacé (avant : pastille jaune pour les seuls rappels échus depuis la dernière
+visite de l’onglet). Le bord du bouton d’appel est jaune fixe dans les 5 minutes, rouge clignotant après l’heure
+(avant : rouge clignotant dès 5 minutes, décision du 27 novembre remplacée). Le groupe « En retard » passe au rouge.
+Un appel manqué non vu garde la priorité sur la pastille du menu. Seuil toujours à 5 minutes
+(`CALLBACK_URGENT_MS`) ; Franck hésite avec 15. Déconnexion : l’écran « Déconnexion en cours… » est une carte seule,
+centrée (`login-solo`). Vu en démonstration locale (pastille rouge, carte centrée par mesure) ; 437 tests, typage, lint.
+
 ## Journal : l’appel terminé apparaît tout de suite — 19 décembre 2026 (publié à 16:38, release `20261219-deconnexion-journal`)
 
 Question de Franck : après un appel, la ligne mettait 5 à 10 secondes (parfois plus) à paraître dans le journal.

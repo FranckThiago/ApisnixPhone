@@ -15,6 +15,7 @@ import { useAnnouncements } from '../features/announcements/useAnnouncements';
 import { Login } from '../features/auth/Login';
 import { ConnectionPill, PhoneDock } from '../features/calls/PhoneDock';
 import { Callbacks } from '../features/callbacks/Callbacks';
+import { callbackAlerts } from '../domain/callbacks';
 import { TopbarCalendar } from '../features/callbacks/TopbarCalendar';
 import { Contacts } from '../features/contacts/Contacts';
 import { Journal } from '../features/history/Journal';
@@ -119,12 +120,10 @@ function Workspace() {
     setView(next);
   };
 
-  // Same for callbacks: the badge announces those that came due since « Rappels » was last opened.
-  // The card under the keypad keeps showing them until they are really done.
-  const unseenDue = dueCallbacks.filter(callback => callback.dueAt > preferences.callbacksSeenAt).length;
-  useEffect(() => {
-    if (view === 'callbacks' && unseenDue > 0) store.setPreferences({ callbacksSeenAt: Date.now() });
-  }, [view, unseenDue, store]);
+  // Callbacks, like the agent screen: a yellow badge in the five minutes before the time, a red one once it has
+  // passed, until the callback is done or moved (Franck, 19 December 2026).
+  const alerts = callbackAlerts(callbacks, now);
+  const alertLabel = alerts.tone ? t(alerts.tone === 'late' ? 'callbacks.lateBadge' : 'callbacks.soonBadge', { count: alerts.count }) : '';
 
   // The tab title tells what is happening when the page is in the background.
   const incomingCall = otherCall?.phase === 'ringing-in' ? otherCall : call;
@@ -160,8 +159,8 @@ function Workspace() {
             <li key={key} className={'nav-' + key}><button type="button" className={'nav-item' + (view === key || key === 'journal' && view === 'callbacks' ? ' active' : '') + (key === 'phone' && inCall ? ' in-call' : '')}
               aria-current={view === key || key === 'journal' && view === 'callbacks' ? 'page' : undefined} onClick={() => navigate(key)}>
               <Icon size={key === 'phone' ? 24 : 19} /><span>{t(label)}</span>
-              {key === 'journal' && unseenMissed + unseenDue > 0 && <i className={'badge' + (!unseenMissed ? ' badge-yellow' : '')}
-                aria-label={unseenMissed ? t('nav.missedBadge', { count: unseenMissed }) : t('callbacks.newDue', { count: unseenDue })}>{unseenMissed || unseenDue}</i>}</button></li>
+              {key === 'journal' && (unseenMissed > 0 || alerts.tone) && <i className={'badge' + (!unseenMissed && alerts.tone === 'soon' ? ' badge-yellow' : '')}
+                aria-label={unseenMissed ? t('nav.missedBadge', { count: unseenMissed }) : alertLabel} title={unseenMissed ? undefined : alertLabel}>{unseenMissed || alerts.count}</i>}</button></li>
           ); })}
         </ul>
         <div className="sidebar-foot">
@@ -226,7 +225,7 @@ function Workspace() {
           {/* « Téléphone » is a view of its own only on a narrow screen; on a wide one the dock is always there. */}
           {journalOn && (view === 'journal' || view === 'callbacks') && <nav className="journal-sections tabs" aria-label={t('journal.sections')}>
             <button type="button" className={view === 'journal' ? 'active' : ''} aria-current={view === 'journal' ? 'page' : undefined} onClick={() => navigate('journal')}><History size={16} /> {t('journal.tabCalls')}</button>
-            <button type="button" className={view === 'callbacks' ? 'active' : ''} aria-current={view === 'callbacks' ? 'page' : undefined} onClick={() => setView('callbacks')}><AlarmClock size={16} /> {t('journal.tabCallbacks')}{unseenDue > 0 && <i className="badge badge-yellow" aria-label={t('callbacks.newDue', { count: unseenDue })}>{unseenDue}</i>}</button>
+            <button type="button" className={view === 'callbacks' ? 'active' : ''} aria-current={view === 'callbacks' ? 'page' : undefined} onClick={() => setView('callbacks')}><AlarmClock size={16} /> {t('journal.tabCallbacks')}{alerts.tone && <i className={'badge' + (alerts.tone === 'soon' ? ' badge-yellow' : '')} aria-label={alertLabel} title={alertLabel}>{alerts.count}</i>}</button>
           </nav>}
           <ErrorBoundary key={view}>
             {journalOn && (view === 'journal' || view === 'phone') && <Journal lineHistory={lineHistory} onSeen={markMissedSeen} />}

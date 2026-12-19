@@ -217,6 +217,13 @@ h1 { font-size: 29px; line-height: 1.15; letter-spacing: -.8px; font-weight: 750
    only a red edge around it blinks (Franck, 27 Nov 2026). */
 .mini-call.urgent, .row-call.urgent { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #ef4444; animation: urgent-edge 1s steps(2, jump-none) infinite; }
 @keyframes urgent-edge { 50% { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px #ef444400; } }
+/* Five minutes before the time the edge is yellow and still; red and blinking only once the time has passed
+   (same rule as the agent screen, Franck, 19 Dec 2026). */
+.mini-call.urgent-soon, .row-call.urgent-soon { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--yellow-strong); animation: none; }
+/* Sign-out: one centred card, like the agent screen's sign-out page. */
+.login.login-solo { grid-template-columns: minmax(0, 1fr); }
+.login.login-solo .login-form form { text-align: center; justify-items: center; }
+.login.login-solo h1 { display: inline-flex; align-items: center; gap: 10px; }
 @media (prefers-reduced-motion: reduce) { .mini-call.urgent, .row-call.urgent { animation: none; } }
 .contact-note { padding: 12px 14px; border-radius: 12px; background: var(--yellow-soft); border-left: 3px solid var(--yellow-strong); }
 .contact-detail h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .8px; color: var(--muted); margin-top: 4px; }
@@ -380,7 +387,8 @@ input[type=range] { accent-color: var(--brand); }
 :where(:root[data-layout="desktop"]) .dock-head .pill { display: none; } :where(:root[data-layout="desktop"]) .call-card { min-height: min(560px, calc(100vh - 80px)); align-content: space-between; }
 
 /* ---------- Callbacks ---------- */
-.callback-group.urgent { border-color: color-mix(in srgb, var(--yellow-strong) 60%, var(--border)); box-shadow: var(--shadow-sm), inset 4px 0 0 var(--yellow); }
+/* « En retard » : red, as the badge (the time has passed). */
+.callback-group.urgent { border-color: color-mix(in srgb, var(--danger) 55%, var(--border)); box-shadow: var(--shadow-sm), inset 4px 0 0 var(--danger); }
 .callback-row { display: grid; grid-template-columns: 40px minmax(140px, 1.3fr) minmax(130px, auto) minmax(0, 1.4fr) auto; align-items: center; gap: 14px; padding: 10px 16px; min-height: var(--row); border-top: 1px solid var(--border); }
 .callback-row:first-child { border-top: 0; } .callback-row .who small { display: flex; align-items: center; gap: 6px; }
 .due { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
