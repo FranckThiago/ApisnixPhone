@@ -1,5 +1,10 @@
 # État du projet
 
+## Barre de connexion pleine — 20 décembre 2026
+
+En service (release **`20261220-connexion-pleine`**, source `32df8c6`). Dès que la ligne est prête, la barre du
+bouton de connexion est pleine d’un coup ; aucune attente n’est ajoutée avant l’ouverture.
+
 ## Bouton de connexion en barre — 20 décembre 2026
 
 En service (release **`20261220-connexion-barre`**, source `58b66c7`). Pendant la connexion, le bouton se remplit

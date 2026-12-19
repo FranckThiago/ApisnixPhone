@@ -1,5 +1,13 @@
 # Construction et validation
 
+## Barre de connexion pleine — 20 décembre 2026
+
+Release active **`20261220-connexion-pleine`**, depuis **00:59:27 Douala** sur Hermes, sur demande de Franck (« Oui,
+publie »). Source : **`main` à `32df8c6`**. Même procédure, 441 tests, 270 fichiers vérifiés par manifeste,
+`main-x2x92Spk.js` et `main-BxxIpwl6.css` servis identiques au build. Archive SHA-256
+`ab256074264969d7b839385bd9e745669a677d810969f8cc7e354816f87da0db`. Pas vu en connexion réelle. Retour (vers
+`20261220-connexion-barre`) : `/root/apisnix-phone-backups/20261220-connexion-pleine/rollback.sh`.
+
 ## Bouton de connexion en barre — 20 décembre 2026
 
 Release active **`20261220-connexion-barre`**, depuis **00:11:38 Douala** sur Hermes, sur demande de Franck (« oui
