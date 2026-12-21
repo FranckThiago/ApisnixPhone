@@ -1,0 +1,11 @@
+/* Christmas hat over the mark (app/noel.ts sets data-apx-noel in season). Absolutely placed: the mark keeps its size and
+   place, and the hat never takes a click. --noel = side of the white tile. */
+:root[data-apx-noel] :is(.brand-mark, .login-home) { position: relative; }
+:root[data-apx-noel] :is(.brand-mark, .login-home)::after {
+  content: ""; position: absolute; z-index: 1; pointer-events: none;
+  left: calc(var(--noel) * -.27); top: calc(var(--noel) * -.4); width: calc(var(--noel) * .86); height: calc(var(--noel) * .645);
+  background: url('/chapeau-noel.svg') center / contain no-repeat; transform: rotate(-17deg); filter: drop-shadow(0 1px 1.5px rgb(10 14 50 / 35%)); }
+:root[data-apx-noel] .brand-mark { --noel: 42px; }
+:root[data-apx-noel] .dock-mark { --noel: 38px; }
+:root[data-apx-noel] .login-brand .login-home { --noel: 120px; }
+:root[data-apx-noel] .login-home.login-mark { --noel: 64px; }

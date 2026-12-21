@@ -8,8 +8,10 @@ import { EmbeddedPhone } from './embed/EmbeddedPhone';
 import { IntegrationDemo } from './embed/IntegrationDemo';
 import { pilotEnabled } from './vicidial/pilotGate';
 import { startLayout, storedLayout } from './app/layout';
+import { startNoel } from './app/noel';
 import './styles/tokens.css';
 import './styles/app.css';
+import './styles/noel.css';
 import './embed/embed.css';
 
 // `/lien` is the administrator's link generator: a page of its own, without the phone.
@@ -28,4 +30,6 @@ const page = pilot ? <Suspense><ConferencePilot /></Suspense> : path === '/embed
 // The embed sits in a CRM panel: it always follows its own width, never the phone page's choice.
 const embedded = path === '/embed' || window.parent !== window;
 startLayout(pilot || embedded ? 'auto' : storedLayout());
+// Not inside a customer's own CRM panel.
+if (!pilot && !embedded) startNoel();
 createRoot(document.getElementById('root')!).render(<StrictMode><ErrorBoundary page>{page}</ErrorBoundary></StrictMode>);

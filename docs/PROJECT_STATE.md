@@ -1,5 +1,12 @@
 # État du projet
 
+## Chapeau de Noël sur le logo — 21 décembre 2026
+
+Dans Git, **pas encore publié**. Du 1er décembre au 6 janvier inclus (date de l’ordinateur), un chapeau est posé
+par-dessus le logo, sur la connexion et le menu ; il disparaît seul (`src/app/noel.ts`, `src/styles/noel.css`,
+`public/chapeau-noel.svg`). Le logo n’est pas modifié. Pas de chapeau dans le téléphone intégré au CRM d’un client.
+Même règle que `shared-ui/noel.js` du dépôt de gestion : changer les dates aux deux endroits.
+
 ## Barre de connexion pleine — 20 décembre 2026
 
 En service (release **`20261220-connexion-pleine`**, source `32df8c6`). Dès que la ligne est prête, la barre du
