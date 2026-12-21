@@ -2,7 +2,7 @@
 
 ## Déconnexion à distance par un superviseur — 21 décembre 2026
 
-Dans Git, **pas encore publié**. Depuis la fiche d'un poste, la Supervision peut demander la déconnexion : après l'appel ou tout de
+En service (release **`20261221-telephone`**, source `e56a655`). Depuis la fiche d'un poste, la Supervision peut demander la déconnexion : après l'appel ou tout de
 suite. Le téléphone lit l'ordre de sa propre ligne toutes les 10 secondes (`/api/sign-out-order`, `src/connection/signOutOrder.ts`),
 prévient la personne si un appel est en cours, l'exécute, le confirme, puis la page de connexion dit qui a déconnecté. À publier
 **après** la Supervision qui porte `supervision/sign_out.py` ; sans elle, la lecture échoue en silence. Pas essayé sur une vraie ligne.

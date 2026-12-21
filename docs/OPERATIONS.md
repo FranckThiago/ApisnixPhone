@@ -1,8 +1,17 @@
 # Construction et validation
 
+## Déconnexion à distance — 21 décembre 2026
+
+Release active **`20261221-telephone`**, depuis **16:42:35 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source :
+**`main` à `e56a655`**. Build live isolé avec `VITE_CALL_WAITING_LINES=*`, mêmes adresses que le script remplacé, 452 tests, 271
+fichiers vérifiés par manifeste, anciens fichiers conservés ; index et `main-BGj3igg0.js` servis identiques au build (feuille
+inchangée). Archive SHA-256 `e9ee588425a7fd8edf26bce34187774a8d919024f98489c11b26ee840bd72f60`. Page de connexion vue en ligne ;
+**pas essayé sur une vraie ligne**. Une page ouverte avant ne lit pas l'ordre : la recharger. Retour (vers `20261221-noel`, refuse si
+une autre release est active) : `/root/apisnix-phone-backups/20261221-telephone/rollback.sh`.
+
 ## Chapeau de Noël et « Bonne année » — 21 décembre 2026
 
-Release active **`20261221-noel`**, depuis **11:05:44 Douala** sur Hermes, sur demande de Franck (« publies tout le
+Release **`20261221-noel`** (remplacée le 21 décembre à 16:42), depuis **11:05:44 Douala** sur Hermes, sur demande de Franck (« publies tout le
 reste »). Source : **`main` à `94d8a26`**. Build live isolé (`git archive`, `npm ci`) avec `VITE_CALL_WAITING_LINES=*`,
 mêmes adresses que le script remplacé, 443 tests, 271 fichiers vérifiés par manifeste (nouveau : `chapeau-noel.svg`),
 anciens fichiers conservés ; index, `main-C4OAxd8f.js` et `main-C95WlrPs.css` servis identiques au build. Archive SHA-256
