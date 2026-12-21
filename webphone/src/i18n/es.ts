@@ -251,6 +251,7 @@ export const es: Record<MessageKey, string> = {
   'demo.bannerText': 'Datos ficticios · ninguna llamada real, ningún micrófono en uso',
   'topbar.search': 'Un contacto, un número, una acción…',
   'calendar.eyebrow': 'Calendario',
+  'calendar.newYear': 'Feliz año {year}',
   'calendar.open': 'Calendario de llamadas — {date}',
   'calendar.title': 'Calendario de llamadas',
   'calendar.count': 'Llamadas pendientes: {count}',

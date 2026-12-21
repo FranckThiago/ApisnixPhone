@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { noelSeason } from '../src/app/noel';
+import { newYearToWish, noelSeason } from '../src/app/noel';
 
 describe('Christmas hat', () => {
   it('shows from 1 December to 6 January, then goes away by itself', () => {
@@ -8,5 +8,12 @@ describe('Christmas hat', () => {
     expect(noelSeason(new Date(2027, 0, 6, 23, 59))).toBe(true);
     expect(noelSeason(new Date(2027, 0, 7))).toBe(false);
     expect(noelSeason(new Date(2027, 6, 14))).toBe(false);
+  });
+
+  it('wishes the right year from 30 December to 6 January', () => {
+    expect(newYearToWish(new Date(2026, 11, 29))).toBeNull();
+    expect(newYearToWish(new Date(2026, 11, 30))).toBe(2027);
+    expect(newYearToWish(new Date(2027, 0, 1))).toBe(2027);
+    expect(newYearToWish(new Date(2027, 0, 7))).toBeNull();
   });
 });

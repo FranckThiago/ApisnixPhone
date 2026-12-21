@@ -9,6 +9,12 @@ export function noelSeason(date: Date): boolean {
   return day >= 1201 || day <= 106;
 }
 
+/** « Bonne année » takes the date's place from 30 December to 6 January: the year to wish, or null. */
+export function newYearToWish(date: Date): number | null {
+  const day = (date.getMonth() + 1) * 100 + date.getDate();
+  return day >= 1230 ? date.getFullYear() + 1 : day <= 106 ? date.getFullYear() : null;
+}
+
 export function startNoel() {
   const update = () => { document.documentElement.toggleAttribute('data-apx-noel', noelSeason(new Date())); };
   update();

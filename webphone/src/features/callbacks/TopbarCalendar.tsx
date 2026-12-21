@@ -1,3 +1,4 @@
+import { newYearToWish } from '../../app/noel';
 import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
 import { useApp, useData } from '../../app/AppContext';
@@ -46,14 +47,16 @@ export function TopbarCalendar() {
   }, [open, editing]);
 
   const fullDate = dateFormat({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+  // Franck, 21 December 2026: from 30 December the greeting replaces the date, which stays in the tooltip.
+  const year = newYearToWish(new Date(now)), wish = year === null ? null : `🎉 ${t('calendar.newYear', { year })}`;
   return (
     <div className="topbar-date" ref={root}>
       {/* The label leaves the ticking time out, so a screen reader is not interrupted every second. */}
       <button type="button" ref={trigger} className="topbar-clock" aria-expanded={open} aria-controls={open ? panelId : undefined}
         aria-label={t('calendar.open', { date: fullDate })} title={t('calendar.open', { date: fullDate })} onClick={() => { setEditing(null); setOpen(!open); }}>
         <CalendarDays size={17} aria-hidden="true" />
-        <span className="clock-long">{fullDate} · {dateFormat({ hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now)}</span>
-        <span className="clock-short">{dateFormat({ weekday: 'short', day: 'numeric', month: 'short' }).format(now)} · {formatTime(now)}</span>
+        <span className="clock-long">{wish ?? fullDate} · {dateFormat({ hour: '2-digit', minute: '2-digit', second: '2-digit' }).format(now)}</span>
+        <span className="clock-short">{wish ?? dateFormat({ weekday: 'short', day: 'numeric', month: 'short' }).format(now)} · {formatTime(now)}</span>
       </button>
       {open && <CalendarPanel id={panelId} now={now} editing={editing} setEditing={setEditing} onClose={() => { setEditing(null); setOpen(false); }} />}
     </div>

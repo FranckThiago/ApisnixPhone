@@ -5,6 +5,7 @@
 Dans Git, **pas encore publié**. Du 1er décembre au 6 janvier inclus (date de l’ordinateur), un chapeau est posé
 par-dessus le logo, sur la connexion et le menu ; il disparaît seul (`src/app/noel.ts`, `src/styles/noel.css`,
 `public/chapeau-noel.svg`). Le logo n’est pas modifié. Pas de chapeau dans le téléphone intégré au CRM d’un client.
+Du 30 décembre au 6 janvier, « Bonne année 2027 » remplace la date de la barre du haut ; la date reste au survol.
 Même règle que `shared-ui/noel.js` du dépôt de gestion : changer les dates aux deux endroits.
 
 ## Barre de connexion pleine — 20 décembre 2026
