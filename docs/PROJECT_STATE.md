@@ -1,5 +1,12 @@
 # État du projet
 
+## Déconnexion à distance par un superviseur — 21 décembre 2026
+
+Dans Git, **pas encore publié**. Depuis la fiche d'un poste, la Supervision peut demander la déconnexion : après l'appel ou tout de
+suite. Le téléphone lit l'ordre de sa propre ligne toutes les 10 secondes (`/api/sign-out-order`, `src/connection/signOutOrder.ts`),
+prévient la personne si un appel est en cours, l'exécute, le confirme, puis la page de connexion dit qui a déconnecté. À publier
+**après** la Supervision qui porte `supervision/sign_out.py` ; sans elle, la lecture échoue en silence. Pas essayé sur une vraie ligne.
+
 ## Chapeau de Noël sur le logo — 21 décembre 2026
 
 En service (release **`20261221-noel`**, source `94d8a26`). Du 1er décembre au 6 janvier inclus (date de l’ordinateur), un chapeau est posé

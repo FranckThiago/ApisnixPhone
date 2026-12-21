@@ -327,6 +327,8 @@ export const fr = {
   'login.registering': 'Enregistrement de la ligne…',
   'login.submit': 'Se connecter',
   'login.reconnect': 'Se reconnecter',
+  'signOut.afterCall': 'Votre superviseur demande la déconnexion : elle se fera à la fin de votre appel.',
+  'login.signedOutRemote': 'Votre superviseur vous a déconnecté. Pour reprendre, cliquez sur « Se reconnecter ».',
   'login.signedOut': 'Vous êtes déconnecté. Vos identifiants sont prêts : cliquez sur « Se reconnecter ».',
   'login.signingOut': 'Déconnexion en cours…',
   'login.signingOutLead': 'Un instant : la page se recharge, vos identifiants seront prêts.',

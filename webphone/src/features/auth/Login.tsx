@@ -1,3 +1,4 @@
+import { takeRemoteSignOut } from '../../connection/signOutOrder';
 import { phoneHint } from '../../embed/protocol';
 import { clearRecoveryMarker } from './recovery';
 import { ArrowRight, Eye, EyeOff, Headphones, Languages, Link2, ShieldCheck, Zap } from 'lucide-react';
@@ -6,6 +7,9 @@ import { useApp, usePhone } from '../../app/AppContext';
 import { LANGUAGES, setLanguage, useI18n } from '../../i18n';
 import { primeAudio } from '../../telephony/audio';
 import { consumeReconnect, consumeSignInLink, offerToSave, onSignInLink, pendingReconnect, pendingSignInLink, savedCredentials } from './credentials';
+
+// Read once per page, before any rendering: StrictMode builds the first screen twice.
+const remoteSignOut = takeRemoteSignOut();
 
 /** Public home page listing the four APISNIX sign-in pages: the way back for someone who opened the wrong one. */
 const HOME_URL = 'https://apisnix-crm.com/';
@@ -32,6 +36,7 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
   const [username, setUsername] = useState(link?.username ?? again?.username ?? (embedded ? phoneHint(location.search) : ''));
   const [password, setPassword] = useState(link?.password ?? again?.password ?? '');
   const reconnecting = Boolean(again) && username === again?.username && password === again?.password;
+  const [remote] = useState(() => !embedded && remoteSignOut);
   const [visible, setVisible] = useState(false);
   const [setupFailed, setSetupFailed] = useState(false);
   // Each sign-in link to send: the one that opened the page, then any pasted into this open tab.
@@ -114,7 +119,7 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
           <h1>{t('login.title')}</h1>
           <p className="lead">{t(embedded ? 'embed.loginLead' : 'login.lead')}</p>
           {demo && <p className="callout">{t('login.demo')}</p>}
-          {reconnecting && <p className="callout">{t('login.signedOut')}</p>}
+          {(reconnecting || remote) && <p className="callout">{t(remote ? 'login.signedOutRemote' : 'login.signedOut')}</p>}
           <label>{t('login.username')}<input name="username" value={username} onChange={event => setUsername(event.target.value)} autoComplete="username" maxLength={100} required autoFocus={!embedded} /></label>
           <label>{t('login.password')}
             <span className="password"><input name="password" type={visible ? 'text' : 'password'} value={password} onChange={event => setPassword(event.target.value)} autoComplete="current-password" maxLength={256} required />

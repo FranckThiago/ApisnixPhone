@@ -143,6 +143,16 @@ export class HttpRecordingsSource implements RecordingsSource {
     return this.identity(await this.request<ServiceMe>('/me'));
   }
 
+  async signOutOrder() {
+    const { order } = await this.request<{ order?: { id?: unknown; mode?: unknown } | null }>('/sign-out-order');
+    return order && Number.isSafeInteger(order.id) && (order.mode === 'after' || order.mode === 'now')
+      ? { id: order.id as number, mode: order.mode as 'after' | 'now' } : null;
+  }
+
+  async signOutDone(id: number) {
+    await this.request('/sign-out-order', { method: 'POST', body: JSON.stringify({ done: id }) });
+  }
+
   async signOut() {
     try { await this.request('/logout', { method: 'POST', body: '{}' }); } catch { /* the cookie will expire on its own */ }
     this.csrf = '';

@@ -329,6 +329,8 @@ export const es: Record<MessageKey, string> = {
   'login.registering': 'Registrando la línea…',
   'login.submit': 'Iniciar sesión',
   'login.reconnect': 'Volver a conectar',
+  'signOut.afterCall': 'Su supervisor pide la desconexión: se hará al terminar su llamada.',
+  'login.signedOutRemote': 'Su supervisor ha cerrado su sesión. Para continuar, haga clic en «Volver a conectar».',
   'login.signedOut': 'Ha cerrado la sesión. Sus datos están listos: haga clic en «Volver a conectar».',
   'login.signingOut': 'Cerrando la sesión…',
   'login.signingOutLead': 'Un momento: la página se recarga, sus datos estarán listos.',

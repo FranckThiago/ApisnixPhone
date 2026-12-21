@@ -94,6 +94,9 @@ export interface RecordingsSource {
   /** Opens the recordings of the line itself: the PBX confirms the line's credentials, nothing else is typed. */
   openWithLine(username: string, password: string): Promise<RecordingsIdentity>;
   signOut(): Promise<void>;
+  /** Order left by a supervisor for this line, if any (connection/signOutOrder.ts). */
+  signOutOrder?(): Promise<{ id: number; mode: 'after' | 'now' } | null>;
+  signOutDone?(id: number): Promise<void>;
   list(period: Period, page?: number, search?: RecordingSearch, order?: AudioOrder): Promise<RecordingsListing>;
   history(page?: number, search?: LineSearch): Promise<LineHistory>;
   /** Same file, streamed for listening or sent as an attachment for download. */

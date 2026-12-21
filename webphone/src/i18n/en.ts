@@ -329,6 +329,8 @@ export const en: Record<MessageKey, string> = {
   'login.registering': 'Registering the line…',
   'login.submit': 'Sign in',
   'login.reconnect': 'Sign in again',
+  'signOut.afterCall': 'Your supervisor asked you to sign out: it will happen at the end of your call.',
+  'login.signedOutRemote': 'Your supervisor signed you out. To resume, click “Sign in again”.',
   'login.signedOut': 'You are signed out. Your details are ready: click “Sign in again”.',
   'login.signingOut': 'Signing out…',
   'login.signingOutLead': 'One moment: the page is reloading, your details will be ready.',

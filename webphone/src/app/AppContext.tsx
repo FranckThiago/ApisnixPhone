@@ -1,3 +1,4 @@
+import { markRemoteSignOut, watchSignOut } from '../connection/signOutOrder';
 import { countUsage, httpUsageReporter } from '../telephony/usageCounter';
 import { isEmbeddedSession } from '../http/embeddedSession';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
@@ -59,7 +60,7 @@ interface AppValue {
   signingIn: boolean;
   /** Sign-out asked: the page is about to reload. The sign-in form must not show meanwhile. */
   signingOut: boolean;
-  logout(): Promise<void>;
+  logout(remote?: boolean): Promise<void>;
   paletteOpen: boolean;
   setPaletteOpen(open: boolean): void;
   toasts: Toast[];
@@ -290,11 +291,13 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
     if (call?.phase === 'ringing-in' && ringing.current !== call.id) { ringing.current = call.id; setView('phone'); }
   }), []);
 
-  const logout = useCallback(async () => {
+  const logout = useCallback(async (remote = false) => {
     try { await store.flush(); }
     catch {
-      if (!window.confirm(t('settings.unsavedLogout'))) return;
+      // Asked by a supervisor: nobody may be there to answer a question.
+      if (!remote && !window.confirm(t('settings.unsavedLogout'))) return;
     }
+    if (remote && !embedded) markRemoteSignOut();
     // On a slow link the reload takes seconds: say so, instead of an empty sign-in form that the filled one then
     // replaces (Franck, 19 December 2026).
     if (!embedded) setSigningOut(true);
@@ -327,6 +330,15 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
     await within(Promise.allSettled([forgetting, closing]), 2500);
     window.location.reload();
   }, [embedded]);
+
+  // A supervisor may sign this line out from the supervision, after its call or at once (Franck, 21 December 2026).
+  useEffect(() => {
+    if (demoPhone || !sessionOpen || recordingsAccess.state !== 'open') return;
+    return watchSignOut({
+      load: async () => await recordings.signOutOrder?.() ?? null, done: async id => { await recordings.signOutDone?.(id); }, phone,
+      announce: () => notify(t('signOut.afterCall')), signOut: () => { void logout(true); },
+    });
+  }, [sessionOpen, recordingsAccess.state, notify, logout]);
 
   const simulateIncoming = useCallback(() => {
     const caller = DEMO_CALLERS[incomingIndex.current++ % DEMO_CALLERS.length]!;
