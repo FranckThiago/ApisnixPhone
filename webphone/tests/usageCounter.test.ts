@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { countUsage, httpUsageReporter, type UsageAction } from '../src/telephony/usageCounter';
+import { countUsage, httpUsageReporter, watchVolume, type UsageAction } from '../src/telephony/usageCounter';
 import type { PhoneController } from '../src/telephony/types';
 
 function fakePhone(phase: string, holdPending = false) {
@@ -62,5 +62,20 @@ describe('usage counter', () => {
     await vi.waitFor(() => expect(refused).toHaveBeenCalledTimes(1));
     const broken = vi.fn(async () => { throw new Error('offline'); });
     expect(() => httpUsageReporter('/api', broken as unknown as typeof fetch)('reprise')).not.toThrow();
+  });
+});
+
+describe('listening volume', () => {
+  it('reports the settled level only, and only when it changed', () => {
+    vi.useFakeTimers();
+    try {
+      const seen: unknown[] = [];
+      const tell = watchVolume((action, value) => seen.push([action, value]), 2000);
+      tell(100); vi.advanceTimersByTime(2000);
+      tell(110); vi.advanceTimersByTime(500); tell(150); vi.advanceTimersByTime(2000);
+      tell(150); tell(160); tell(150); vi.advanceTimersByTime(5000);
+      tell(900); vi.advanceTimersByTime(2000);
+      expect(seen).toEqual([['volume', 100], ['volume', 150], ['volume', 200]]);
+    } finally { vi.useRealTimers(); }
   });
 });

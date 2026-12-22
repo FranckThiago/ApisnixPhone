@@ -1,5 +1,5 @@
 import { markRemoteSignOut, watchSignOut } from '../connection/signOutOrder';
-import { countUsage, httpUsageReporter } from '../telephony/usageCounter';
+import { countUsage, httpUsageReporter, watchVolume } from '../telephony/usageCounter';
 import { isEmbeddedSession } from '../http/embeddedSession';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { parseDialInput } from '../domain/numbers';
@@ -92,7 +92,9 @@ const sipConfig = sipConfigFromEnv(import.meta.env, window.parent !== window);
 const demoPhone = sipConfig ? null : new DemoPhoneController();
 const apiBase = String(import.meta.env.VITE_RECORDINGS_URL ?? '/api').replace(/\/$/, '');
 // The real line reports holds and transfers to the supervision service (a counter); the demonstration reports nothing.
-const phone: PhoneController = demoPhone ?? countUsage(new CallWaitingPhoneController(sipConfig!, browserSipEnvironment), httpUsageReporter(apiBase));
+const reportUsage = httpUsageReporter(apiBase);
+const phone: PhoneController = demoPhone ?? countUsage(new CallWaitingPhoneController(sipConfig!, browserSipEnvironment), reportUsage);
+const volumeUsed = demoPhone ? () => {} : watchVolume(reportUsage);
 const store = new DataStore(demoPhone ? (typeof indexedDB === 'undefined' ? undefined : indexedDbPersistence) : new ServerPersistence(apiBase));
 // Same origin by default (`/api` behind the site's reverse proxy); the demonstration never calls the network.
 // The voicemail of the signed-in phone, read by the same service as the recordings.
@@ -194,6 +196,7 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
     let previous = store.getSnapshot().preferences;
     const apply = (initial: boolean) => {
       const next = store.getSnapshot().preferences;
+      volumeUsed(next.volume);
       phone.applyAudio({ volume: next.volume, micGain: next.micGain, ringtone: next.ringtone, ringtoneSound: next.ringtoneSound, echoCancellation: next.echoCancellation, noiseSuppression: next.noiseSuppression });
       if (initial || next.inputDevice !== previous.inputDevice) void phone.setInputDevice(next.inputDevice);
       if (initial || next.outputDevice !== previous.outputDevice) void phone.setOutputDevice(next.outputDevice);
