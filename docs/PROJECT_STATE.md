@@ -2,17 +2,17 @@
 
 ## Déconnexion à distance par un superviseur — 21 décembre 2026
 
-En service (release **`20261221-telephone`**, source `e56a655`). Depuis la fiche d'un poste, la Supervision peut demander la déconnexion : après l'appel ou tout de
+En service (depuis `20261221-telephone`, release actuelle **`20261222-dates`**, source `e56a655`). Depuis la fiche d'un poste, la Supervision peut demander la déconnexion : après l'appel ou tout de
 suite. Le téléphone lit l'ordre de sa propre ligne toutes les 10 secondes (`/api/sign-out-order`, `src/connection/signOutOrder.ts`),
 prévient la personne si un appel est en cours, l'exécute, le confirme, puis la page de connexion dit qui a déconnecté. À publier
 **après** la Supervision qui porte `supervision/sign_out.py` ; sans elle, la lecture échoue en silence. Pas essayé sur une vraie ligne.
 
 ## Chapeau de Noël sur le logo — 21 décembre 2026
 
-En service (release **`20261221-noel`**, source `94d8a26`). Du 1er décembre au 6 janvier inclus (date de l’ordinateur), un chapeau est posé
+En service (dates de la release **`20261222-dates`**, source `0558dc2`). Du 1er décembre au 10 janvier inclus (date de l’ordinateur), un chapeau est posé
 par-dessus le logo, sur la connexion et le menu ; il disparaît seul (`src/app/noel.ts`, `src/styles/noel.css`,
 `public/chapeau-noel.svg`). Le logo n’est pas modifié. Pas de chapeau dans le téléphone intégré au CRM d’un client.
-Du 30 décembre au 6 janvier, « Bonne année 2027 » remplace la date de la barre du haut ; la date reste au survol.
+Du 30 décembre au 30 janvier, « Bonne année 2027 » remplace la date de la barre du haut ; la date reste au survol.
 Même règle que `shared-ui/noel.js` du dépôt de gestion : changer les dates aux deux endroits.
 
 ## Barre de connexion pleine — 20 décembre 2026

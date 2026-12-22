@@ -1,8 +1,15 @@
 # Construction et validation
 
+## Dates du chapeau de Noël et de « Bonne année » — 22 décembre 2026
+
+Release active **`20261222-dates`**, depuis **09:49:25 Douala** sur Hermes, sur demande de Franck (« Et publies »). Source :
+**`main` à `0558dc2`**. Même procédure, 452 tests, 271 fichiers vérifiés par manifeste, `main-keveclBc.js` servi identique au
+build (feuille inchangée). Archive SHA-256 `c6c5a8f63d49749a9d8d9060ddaa5001711ab4e6cadf2e1d31761b37e2dff05d`. Retour (vers
+`20261221-telephone`, refuse si une autre release est active) : `/root/apisnix-phone-backups/20261222-dates/rollback.sh`.
+
 ## Déconnexion à distance — 21 décembre 2026
 
-Release active **`20261221-telephone`**, depuis **16:42:35 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source :
+Release **`20261221-telephone`** (remplacée le 22 décembre à 09:49), depuis **16:42:35 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source :
 **`main` à `e56a655`**. Build live isolé avec `VITE_CALL_WAITING_LINES=*`, mêmes adresses que le script remplacé, 452 tests, 271
 fichiers vérifiés par manifeste, anciens fichiers conservés ; index et `main-BGj3igg0.js` servis identiques au build (feuille
 inchangée). Archive SHA-256 `e9ee588425a7fd8edf26bce34187774a8d919024f98489c11b26ee840bd72f60`. Page de connexion vue en ligne ;
