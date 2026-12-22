@@ -1,8 +1,16 @@
 # Construction et validation
 
+## Volume d'écoute signalé — 22 décembre 2026
+
+Release active **`20261222-volume`**, depuis **15:20:13 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source :
+**`main` à `55dcfcb`**. Même procédure, 453 tests, 271 fichiers vérifiés par manifeste, `main-HOGyTx9g.js` servi identique au
+build (feuille inchangée). Archive SHA-256 `cccaa4cee084cdd90d67dfde19e188d44fa405f78cd574422c2e71d970c3d53c`. Demande la
+Supervision `20261222-volume`. Retour (vers `20261222-dates`, refuse si une autre release est active) :
+`/root/apisnix-phone-backups/20261222-volume/rollback.sh`.
+
 ## Dates du chapeau de Noël et de « Bonne année » — 22 décembre 2026
 
-Release active **`20261222-dates`**, depuis **09:49:25 Douala** sur Hermes, sur demande de Franck (« Et publies »). Source :
+Release **`20261222-dates`** (remplacée le 22 décembre à 15:20), depuis **09:49:25 Douala** sur Hermes, sur demande de Franck (« Et publies »). Source :
 **`main` à `0558dc2`**. Même procédure, 452 tests, 271 fichiers vérifiés par manifeste, `main-keveclBc.js` servi identique au
 build (feuille inchangée). Archive SHA-256 `c6c5a8f63d49749a9d8d9060ddaa5001711ab4e6cadf2e1d31761b37e2dff05d`. Retour (vers
 `20261221-telephone`, refuse si une autre release est active) : `/root/apisnix-phone-backups/20261222-dates/rollback.sh`.
