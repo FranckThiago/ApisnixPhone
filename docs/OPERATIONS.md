@@ -1,8 +1,15 @@
 # Construction et validation
 
+## « Bonne année 2027 » dès le 28 décembre — 28 décembre 2026
+
+Release active **`20261228-voeux`**, depuis **14:26 Douala** sur Hermes, sur demande de Franck (« oui publies »). Source : **`main` à
+`8b88413`**. Même procédure, 453 tests, 271 fichiers vérifiés par manifeste, `main-Dr0l5n79.js` et `main-CW-kraWH.css` servis identiques
+au build. Archive SHA-256 `46ca2c5cac769f613f665a4e8e3d06e68581ec793ec5dbb63ed66ee03ac2eb28`. Retour (vers `20261222-volume`, refuse si
+une autre release est active) : `/root/apisnix-phone-backups/20261228-voeux/rollback.sh`.
+
 ## Volume d'écoute signalé — 22 décembre 2026
 
-Release active **`20261222-volume`**, depuis **15:20:13 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source :
+Release **`20261222-volume`** (remplacée le 28 décembre à 14:26), depuis **15:20:13 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source :
 **`main` à `55dcfcb`**. Même procédure, 453 tests, 271 fichiers vérifiés par manifeste, `main-HOGyTx9g.js` servi identique au
 build (feuille inchangée). Archive SHA-256 `cccaa4cee084cdd90d67dfde19e188d44fa405f78cd574422c2e71d970c3d53c`. Demande la
 Supervision `20261222-volume`. Retour (vers `20261222-dates`, refuse si une autre release est active) :
