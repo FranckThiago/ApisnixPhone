@@ -49,6 +49,8 @@ sin escribir nada. Contiene tu contraseña: no lo compartas.
 | No se puede conectar con el servidor | Comprueba tu red y vuelve a intentarlo. |
 | Esta línea ya está abierta en otra pestaña | Cierra la otra pestaña de ApisnixPhone. Si acabas de cerrar sesión en esta pestaña, recarga la página. |
 
+Tras cerrar la sesión, tus datos quedan listos: haz clic en **Volver a conectar**.
+
 Suena un carillón y aparece la etiqueta verde **Línea lista**: ya puedes
 llamar. En la primera llamada, el navegador pide acceso al **micrófono**: elige
 **Permitir**. ¿Lo rechazaste por error? Ajustes → Audio → **Permitir el
@@ -64,9 +66,9 @@ recordó el rechazo.
   **Devoluciones**. Tu cuenta y el botón rojo **Cerrar sesión** están abajo; el
   mismo botón está arriba a la derecha.
 - **En el centro**, la página elegida.
-- **A la derecha**, el teléfono. Permanece ahí sea cual sea la página: puedes
+- **A la derecha**, el teléfono, su **volumen** y tus próximas devoluciones. Permanecen ahí sea cual sea la página: puedes
   consultar tus devoluciones o tus grabaciones sin dejar la llamada.
-- **Arriba**, la barra de búsqueda y el estado de la línea.
+- **Arriba**, la búsqueda, la **fecha y la hora** y el estado de la línea. Un clic en la fecha abre el calendario de tus devoluciones y **Nueva llamada**.
 - **Cuando hay mensajes**, los **Anuncios APISNIX**: consejos, facturas, novedades. La
   cruz oculta un anuncio leído; un anuncio modificado vuelve a aparecer.
 
@@ -83,8 +85,9 @@ se elimina el `+`. La línea gris muestra el número que se marcará.
 El país sigue visible. Los prefijos de tu línea siguen siendo necesarios.
 Para introducir un `+`, mantén pulsada la tecla **0**.
 
-Cada tecla emite un tono corto, como en un teléfono clásico. Para quitarlo:
-Ajustes → Audio, **Sonidos del teclado**.
+**Volumen**, bajo el teclado, ajusta el sonido que oyes, incluso durante la llamada. Un clic en el altavoz lo silencia, otro lo restablece. El tono de las teclas se quita en Ajustes → Audio, **Sonidos del teclado**.
+
+**«Posiblemente»**: si el número no está en tus contactos, puede aparecer un nombre con esta etiqueta. Viene del directorio de APISNIX: pide siempre que te lo confirmen.
 
 Un tono clásico «tuu tuu» acompaña el timbre y un breve carillón confirma que
 han contestado. El cronómetro empieza entonces, nunca durante la espera; antes,
@@ -96,8 +99,7 @@ el botón rojo indica **Cancelar**.
 
 - **Silenciar** (tecla `M`) apaga tu micrófono: tu interlocutor deja de
   oírte. Una etiqueta amarilla «Micrófono silenciado» te lo recuerda.
-- **Espera** (`H`) pone a tu interlocutor en espera; **Reanudar** recupera la
-  llamada.
+- **Espera** (`H`) pone a tu interlocutor en espera; un contador indica cuánto lleva esperando. **Reanudar** recupera la llamada.
 - **Teclado** (`K`, o las cifras) envía teclas a un menú de voz («pulse 1…»).
 - **Colgar** termina la llamada.
 
@@ -159,7 +161,7 @@ Las llamadas se agrupan por día. Filtra por **Todas / Salientes / Entrantes /
 Perdidas** o busca un nombre, un número o un país. El botón de llamada vuelve a
 llamar; un clic en la fila abre su detalle.
 
-- **Todas las llamadas de la extensión**: los últimos 30 días, incluidas las
+- **Todas las llamadas de la extensión**: los últimos 3 meses, incluidas las
   hechas desde otro dispositivo. Se actualiza cada minuto.
 - **Registro del teléfono**: las llamadas vistas por ApisnixPhone y guardadas en tu línea, con tus
   etiquetas y notas.
@@ -169,8 +171,11 @@ llamar; un clic en la fila abre su detalle.
 ![Devoluciones](guide/es/12-rappels.png "droite")
 
 Abre **Registro** y luego **Devoluciones**. Se ordenan en **Pendiente
-ahora**, **Más tarde hoy** y **Próximas**. A la hora prevista, la aplicación te
-avisa y aparece una etiqueta amarilla.
+ahora**, **Más tarde hoy** y **Próximas**. **Nueva llamada** crea una sin esperar una llamada.
+
+Cinco minutos antes de la hora, el indicador se pone **amarillo**; pasada la hora, **rojo**, con «Con retraso». Se ve desde todas las páginas, junto al teclado.
+
+**Recordatorios del equipo**: si tu supervisor los usa, el botón verde te reserva la devolución y lanza la llamada.
 
 Para cada devolución: **Llamar**, aplazar una hora, marcar como hecha o
 eliminar. **Una devolución se cierra sola en cuanto has hablado con la
@@ -183,8 +188,8 @@ persona.**
 **Audio** reúne las grabaciones de tu extensión, disponibles unos minutos
 tras finalizar la llamada («En proceso» mientras tanto).
 
-Elige Hoy, Ayer, Últimos 7 o Últimos 30 días y pulsa **Escuchar** o **Descargar**.
-Solo ves tus grabaciones. El acceso se abre con tu línea; si falla, **Reintentar**
+Elige Hoy, Ayer, Últimos 7 días, Últimos 30 días o **Últimos 3 meses** y pulsa **Escuchar** o **Descargar**.
+Solo ves tus grabaciones. La pestaña **Buzón de voz** contiene los mensajes dejados en tu buzón, si tu puesto tiene uno. El acceso se abre con tu línea; si falla, **Reintentar**
 o contacta con APISNIX.
 
 ## 10. Encontrar las grabaciones más largas
@@ -206,10 +211,10 @@ La lista queda ordenada de la más larga a la más corta, con la fecha de cada l
 - **Línea conectada**: usuario, servidor y estado de la línea. Una captura
   de esta pantalla ayuda al soporte.
 - **Audio**: permiso y elección del micrófono y del casco, sensibilidad,
-  **Probar el micrófono**, reducción de ruido y sonidos.
+  **Probar el micrófono**, reducción de ruido y sonidos. **Grabar 10 s y escucharme** te hace oír lo que oye tu interlocutor; no se guarda nada.
 - **Volumen de escucha**: 100 % por defecto, hasta **200 %**. Usa un casco
   por encima del 100 %.
-- **Apariencia**: idioma, tema Claro, Oscuro o Sistema, densidad.
+- **Apariencia**: idioma, tema Claro, Oscuro o Sistema, diseño Automático, Móvil u Ordenador.
 - **Llamadas**: notificaciones del sistema.
 
 ![Elección del tono](guide/es/19-sonneries.png "gauche 60mm")
@@ -225,12 +230,12 @@ La lista queda ordenada de la más larga a la más corta, con la fecha de cada l
   quedan en esta sesión. Fuera de una llamada, reconéctate o consulta al administrador.
 - **Conservación**: sin renovación o tras cancelar la suscripción, APISNIX no garantiza
   la continuidad de los datos. Reasignar el puesto puede eliminarlos definitivamente.
-  Llamadas y audios disponibles durante 30 días.
+  Llamadas y audios disponibles durante 3 meses.
 - **Cuenta**: tu usuario, la versión, **Cerrar sesión**.
 
 ## 12. En un teléfono o en una ventana pequeña
 
-![Registro en el móvil](guide/es/16-mobile-journal.png "gauche 56mm") ![Teléfono en el móvil](guide/es/17-mobile-telephone.png)
+![Registro en el móvil](guide/es/16-mobile-journal.png "gauche 34mm") ![Teléfono en el móvil](guide/es/17-mobile-telephone.png)
 
 El menú pasa a la parte inferior de la pantalla, con el botón verde
 **Teléfono** y el acceso a **Audio** siempre visibles.
@@ -244,6 +249,7 @@ botón **Colgar**.
 | --- | --- |
 | «Esta línea está abierta en otro dispositivo» | **Una cuenta = un solo dispositivo a la vez**: este queda en pausa. **Recuperar la línea aquí** la recupera. Si no has sido tú, avisa a tu administrador. |
 | «Conexión perdida», «Llamada interrumpida» o dos notas descendentes | Se cortó la red. Espera unos segundos, comprueba tu red y vuelve a llamar: una llamada **nunca** se repite automáticamente. |
+| «Su supervisor ha cerrado su sesión» | Tu supervisor cerró tu línea, enseguida o después de tu llamada. Cuando puedas seguir, haz clic en **Volver a conectar**. |
 | Pantalla bloqueada | Fuera de una llamada, abre [el inicio de sesión manual](https://phone.apisnix-crm.com/?connexion=manuelle). Tus datos se conservan. |
 | «El micrófono está bloqueado» | Ajustes → Audio → **Permiso del micrófono**, o el icono a la izquierda de la dirección → Micrófono → Permitir. |
 | «No se encontró ningún micrófono» | Vuelve a conectar los auriculares y revisa Ajustes → Audio. |

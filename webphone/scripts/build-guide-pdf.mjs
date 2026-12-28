@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const GUIDE_EDITION = 'V3';
+const GUIDE_EDITION = 'V4';
 const DOCS = resolve(import.meta.dirname, '../../docs');
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9338;

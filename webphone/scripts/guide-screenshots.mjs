@@ -23,7 +23,7 @@ const OUT = process.env.GUIDE_OUT ? resolve(process.env.GUIDE_OUT) : resolve(imp
 const SCALE = Number(process.env.GUIDE_SCALE ?? 1.5);
 // GUIDE_ONLY=22-transfert,24-consultation-commandes rewrites only the named pictures and leaves the others as they are.
 const ONLY = process.env.GUIDE_ONLY ? new Set(process.env.GUIDE_ONLY.split(',').map(name => name.trim())) : null;
-const PORT = 9337;
+const PORT = Number(process.env.GUIDE_CDP_PORT ?? 9337);   // one port per language when they run together
 const sleep = ms => new Promise(done => setTimeout(done, ms));
 
 const profile = await mkdtemp(join(tmpdir(), 'apisnix-guide-'));
@@ -99,6 +99,9 @@ try {
   await connect();
   await send('Page.enable');
   await send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: 'light' }, { name: 'prefers-reduced-motion', value: 'reduce' }] });
+  // The guide lasts all year: no Christmas hat, no « Bonne année ». The page's clock is moved 40 days back.
+  if (process.env.GUIDE_DAYS_BACK) await send('Page.addScriptToEvaluateOnNewDocument', { source: `{ const Real = Date, back = ${Number(process.env.GUIDE_DAYS_BACK)} * 864e5;
+    window.Date = class extends Real { constructor(...a) { if (a.length) super(...a); else super(Real.now() - back); } static now() { return Real.now() - back; } }; }` });
   await viewport(1440, 900);
   await send('Page.navigate', { url: URL_APP });
   await sleep(1500);

@@ -237,6 +237,11 @@ vérifiés par le script, page live sans erreur console. Aucun appel réel test�
 manuels inchangés. Sauvegarde `/root/apisnix-phone-backups/20261112-redial/`.
 Retour : repointer `current` sur **20261112-guide-v3**, sans redémarrage.
 
+## Guide utilisateur V4 — 28 décembre 2026
+
+Dernière édition du guide (FR/EN/ES) : `docs/ApisnixPhone-*.pdf`, sources `docs/GUIDE_UTILISATEUR*.md`.
+Pas encore publiée sur Hermes.
+
 ## Durées en vert et suggestions sous le clavier — 12 novembre 2026
 
 Durées de conversation (journal) et d'enregistrement (Audio) en vert ;

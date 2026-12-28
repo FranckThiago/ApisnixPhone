@@ -56,6 +56,8 @@ toute seule, sans rien saisir. Il contient votre mot de passe : ne le partagez p
 | Connexion au serveur impossible | Vérifiez votre réseau, puis réessayez. |
 | Cette ligne est déjà ouverte dans un autre onglet | Fermez l'autre onglet ApisnixPhone. Si vous venez de vous déconnecter dans cet onglet, actualisez la page. |
 
+Après une déconnexion, vos identifiants restent prêts : cliquez sur **Se reconnecter**.
+
 Un carillon retentit et la pastille verte **Ligne prête** apparaît : vous pouvez
 appeler. Au premier appel, le navigateur demande l'accès au **microphone** :
 choisissez **Autoriser**. Refusé par erreur ? Réglages → Audio → **Autoriser le
@@ -71,9 +73,8 @@ le refus.
   compte et le bouton rouge **Se déconnecter** sont en bas ; le même bouton se
   trouve en haut à droite.
 - **Au centre**, la page choisie.
-- **À droite**, le téléphone. Il reste là quelle que soit la page : vous pouvez
-  consulter vos rappels ou vos enregistrements sans quitter votre appel.
-- **En haut**, la barre de recherche et l'état de la ligne.
+- **À droite**, le téléphone, son **volume** et vos prochains rappels. Ils restent là quelle que soit la page : vous pouvez consulter vos rappels ou vos enregistrements sans quitter votre appel.
+- **En haut**, la recherche, la **date et l'heure** et l'état de la ligne. Un clic sur la date ouvre le calendrier de vos rappels et **Nouveau rappel**.
 - **Selon les messages en cours**, les **Annonces APISNIX** : astuces, factures, nouveautés.
   La croix masque une annonce lue ; une annonce modifiée réapparaît.
 
@@ -90,8 +91,9 @@ seul le `+` est retiré. La ligne grise montre le numéro réellement composé.
 Le pays reste affiché. Vos préfixes de ligne restent nécessaires. Pour saisir
 un `+`, maintenez **0**.
 
-Chaque touche du pavé émet une courte tonalité, comme sur un téléphone
-classique. Pour la couper : Réglages → Audio, **Sons du clavier**.
+**Volume**, sous le clavier, règle le son que vous entendez, même pendant l'appel. Un clic sur le haut-parleur coupe le son, un autre le rétablit. La tonalité des touches se coupe dans Réglages → Audio, **Sons du clavier**.
+
+**« Peut-être »** : si le numéro n'est pas dans vos contacts, un nom peut s'afficher avec cette étiquette. Il vient de l'annuaire APISNIX : faites-le toujours confirmer.
 
 Une tonalité « toup toup » accompagne la sonnerie, puis un bref « gling »
 confirme le décroché. Le chronomètre démarre alors, jamais pendant l'attente ;
@@ -103,8 +105,7 @@ avant, le bouton rouge indique **Annuler**.
 
 - **Muet** (touche `M`) coupe votre micro : le correspondant ne vous entend
   plus. Une étiquette jaune « Micro coupé » le rappelle.
-- **Attente** (`H`) met le correspondant en attente ; **Reprendre** le
-  récupère.
+- **Attente** (`H`) met le correspondant en attente ; un compteur indique depuis combien de temps il patiente. **Reprendre** le récupère.
 - **Clavier** (`K`, ou les chiffres) envoie des touches à un serveur vocal
   (« tapez 1… »).
 - **Raccrocher** termine l'appel.
@@ -167,7 +168,7 @@ Les appels sont regroupés par jour. Filtrez par **Tous / Sortants / Entrants /
 Manqués** ou cherchez un nom, un numéro ou un pays. Le bouton de rappel relance
 l'appel ; un clic sur la ligne ouvre son détail.
 
-- **Tous les appels du poste** : les 30 derniers jours, y compris les appels
+- **Tous les appels du poste** : les 3 derniers mois, y compris les appels
   passés depuis un autre appareil. Actualisé chaque minute.
 - **Journal du téléphone** : les appels vus par ApisnixPhone, avec vos tags et notes, sauvegardés sur votre ligne.
 
@@ -176,8 +177,11 @@ l'appel ; un clic sur la ligne ouvre son détail.
 ![Rappels](guide/12-rappels.png "droite")
 
 Ouvrez **Journal**, puis **Rappels**. Vos rappels sont classés **À faire
-maintenant**, **Plus tard aujourd'hui** et **À venir**. À l'heure prévue,
-l'application vous prévient et une pastille jaune apparaît.
+maintenant**, **Plus tard aujourd'hui** et **À venir**. **Nouveau rappel** en crée un sans attendre un appel.
+
+Cinq minutes avant l'heure, le repère devient **jaune** ; l'heure passée, il devient **rouge**, avec « En retard ». Il est visible depuis toutes les pages, à côté du clavier.
+
+**Rappels de groupe** : si votre superviseur les utilise, **Prendre et appeler** réserve le rappel pour vous et lance l'appel.
 
 Pour chaque rappel : **Appeler**, reporter d'une heure, marquer comme fait ou
 supprimer. **Un rappel se clôt tout seul dès que vous avez joint la personne.**
@@ -190,11 +194,12 @@ La page **Audio** rassemble les enregistrements des appels de votre poste. Ils
 apparaissent **quelques minutes après la fin de l'appel** (« En traitement » en
 attendant).
 
-Choisissez Aujourd’hui, Hier, 7 ou **30 derniers jours**, puis **Écouter** dans la page ou **Télécharger** le
+Choisissez Aujourd’hui, Hier, 7 jours, 30 jours ou **3 derniers mois**, puis **Écouter** dans la page ou **Télécharger** le
 fichier. Vous ne voyez que les enregistrements de votre poste.
 
-Rien à saisir : l'accès s'ouvre avec votre ligne. En cas d'échec,
-**Réessayer** ; sinon, contactez APISNIX.
+L'onglet **Messagerie vocale**, à côté d'**Enregistrements**, contient les messages laissés sur votre boîte vocale, si votre poste en a une.
+
+Rien à saisir : l'accès s'ouvre avec votre ligne. En cas d'échec, **Réessayer** ; sinon, contactez APISNIX.
 
 ## 10. Retrouver les audios les plus longs
 
@@ -215,10 +220,10 @@ La liste est alors classée du plus long au plus court, avec la date de chaque a
 - **Poste connecté** : identifiant, serveur et état de la ligne. Une capture
   de cet écran aide le support.
 - **Audio** : autorisation et choix du micro et du casque, sensibilité,
-  **Tester le micro**, réduction de bruit et sons.
+  **Tester le micro**, réduction de bruit et sons. **Enregistrer 10 s et m'écouter** vous fait entendre ce que votre correspondant entend ; rien n'est conservé.
 - **Volume d'écoute** : 100 % par défaut, jusqu'à **200 %**. Préférez un
   casque au-delà de 100 %.
-- **Apparence** : langue, thème Clair, Sombre ou Système, densité.
+- **Apparence** : langue, thème Clair, Sombre ou Système, affichage Automatique, Mobile ou Ordinateur.
 - **Appels** : notifications du système.
 
 ![Choix de la sonnerie](guide/19-sonneries.png "gauche 48mm")
@@ -232,12 +237,12 @@ La liste est alors classée du plus long au plus court, avec la date de chaque a
   Hors appel, reconnectez-vous ou contactez votre administrateur.
 - **Conservation** : sans renouvellement ou après résiliation, la continuité des
   données n’est pas garantie. Une réattribution peut les supprimer définitivement.
-  Appels et audios consultables sur 30 jours.
+  Appels et audios consultables sur 3 mois.
 - **Compte** : votre identifiant, la version, **Se déconnecter**.
 
 ## 12. Sur téléphone ou petite fenêtre
 
-![Journal sur mobile](guide/16-mobile-journal.png "gauche 56mm") ![Téléphone sur mobile](guide/17-mobile-telephone.png)
+![Journal sur mobile](guide/16-mobile-journal.png "gauche 42mm") ![Téléphone sur mobile](guide/17-mobile-telephone.png)
 
 Le menu passe en bas de l'écran, avec le bouton vert **Téléphone** et l'accès
 **Audio** toujours visibles.
@@ -251,6 +256,7 @@ bouton **Raccrocher**.
 | --- | --- |
 | « Cette ligne est ouverte sur un autre appareil » | **Un compte = un seul appareil à la fois** : ce poste se met en pause. **Reprendre la ligne ici** la récupère. Si ce n'est pas vous, prévenez votre administrateur. |
 | « Connexion perdue », « Appel interrompu » ou deux notes descendantes | Le réseau a coupé. Patientez quelques secondes, vérifiez votre réseau et rappelez : un appel n'est **jamais** rappelé automatiquement. |
+| « Votre superviseur vous a déconnecté » | Votre superviseur a fermé votre ligne, tout de suite ou après votre appel. Quand vous pouvez reprendre, cliquez sur **Se reconnecter**. |
 | Affichage bloqué | Hors appel, ouvrez [la connexion manuelle](https://phone.apisnix-crm.com/?connexion=manuelle). Vos données sont conservées. |
 | « Le microphone est bloqué » | Réglages → Audio → **Autorisation du micro**, ou icône à gauche de l'adresse → Microphone → Autoriser. |
 | « Aucun microphone trouvé » | Rebranchez le casque, puis vérifiez Réglages → Audio. |

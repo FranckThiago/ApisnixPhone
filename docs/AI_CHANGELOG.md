@@ -1,5 +1,12 @@
 # Journal des changements
 
+## Guide V4, en trois langues — 28 décembre 2026 (pas publié sur le site)
+
+Guide utilisateur **V4** (constante `GUIDE_EDITION`) avec captures refaites en FR/EN/ES : date et calendrier en haut,
+volume sous le clavier, « Peut-être », compteur d’attente, Nouveau rappel et couleurs des rappels, rappels de groupe,
+3 derniers mois, messagerie vocale, enregistrement de 10 s pour s’écouter, déconnexion par le superviseur.
+`guide-screenshots.mjs` accepte `GUIDE_DAYS_BACK` et `GUIDE_CDP_PORT`. Aucune modification de l’application.
+
 ## Volume : un clic sur le haut-parleur coupe le son, un second le rétablit — 19 décembre 2026 (pas encore publié)
 
 Demande de Franck (même geste que sur l’écran agent). Le haut-parleur de la barre de volume (sous le clavier et dans

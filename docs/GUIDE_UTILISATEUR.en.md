@@ -45,6 +45,8 @@ to type. It contains your password: do not share it.
 | Cannot connect to the server | Check your network, then try again. |
 | This line is already open in another tab | Close the other ApisnixPhone tab. If you have just signed out in this tab, reload the page. |
 
+After signing out, your details stay ready: click **Sign in again**.
+
 A chime sounds and the green **Line ready** badge appears: you can call. On
 the first call, the browser asks for access to the **microphone**: choose
 **Allow**. Refused by mistake? Settings → Audio → **Allow the microphone** asks
@@ -58,9 +60,9 @@ again, or explains how to unblock it if the browser remembered the refusal.
   are in the Call log, under the **Callbacks** tab. Your account and the red
   **Sign out** button are at the bottom; the same button is at the top right.
 - **In the middle**, the chosen page.
-- **On the right**, the phone. It stays there whatever the page: you can check
+- **On the right**, the phone, its **volume** and your next callbacks. They stay there whatever the page: you can check
   your callbacks or recordings without leaving your call.
-- **At the top**, the search bar and the line status.
+- **At the top**, the search bar, the **date and time** and the line status. Click the date to open the calendar of your callbacks and **New callback**.
 - **When messages are available**, the **APISNIX announcements**: tips, invoices, news. The cross
   hides an announcement you have read; an updated announcement comes back.
 
@@ -77,8 +79,9 @@ only `+` is removed. The grey line shows the number actually dialled.
 The country stays visible. Your line’s routing prefixes are still required.
 To enter a `+`, hold **0**.
 
-Each key of the keypad plays a short tone, like a classic phone. To turn it
-off: Settings → Audio, **Keypad sounds**.
+**Volume**, under the keypad, sets the sound you hear, even during a call. Click the speaker to mute the sound, click again to restore it. Key tones are turned off in Settings → Audio, **Keypad sounds**.
+
+**“Possibly”**: if the number is not in your contacts, a name may show with this label. It comes from the APISNIX directory: always have it confirmed.
 
 A classic “beep beep” tone plays while it rings, then a short chime confirms
 the answer. The timer starts then, never while waiting; before that, the red
@@ -90,8 +93,7 @@ button reads **Cancel**.
 
 - **Mute** (`M` key) turns off your microphone: the other person no longer
   hears you. A yellow “Mic muted” label reminds you.
-- **Hold** (`H`) puts the other person on hold; **Resume** takes the call
-  back.
+- **Hold** (`H`) puts the other person on hold; a counter shows how long they have been waiting. **Resume** takes the call back.
 - **Keypad** (`K`, or the digits) sends keys to a voice menu (“press 1…”).
 - **Hang up** ends the call.
 
@@ -151,7 +153,7 @@ Calls are grouped by day. Filter by **All / Outgoing / Incoming / Missed** or
 search for a name, a number or a country. The call-back button calls again; a
 click on the row opens its details.
 
-- **All calls of the extension**: the last 30 days, including calls made from
+- **All calls of the extension**: the last 3 months, including calls made from
   another device. Refreshed every minute.
 - **Phone history**: calls seen by ApisnixPhone, with your tags and notes, saved for your line.
 
@@ -160,8 +162,11 @@ click on the row opens its details.
 ![Callbacks](guide/en/12-rappels.png "droite")
 
 Open **Call log**, then **Callbacks**. Your callbacks are sorted into **Due
-now**, **Later today** and **Upcoming**. At the set time, the app reminds you
-and a yellow badge appears.
+now**, **Later today** and **Upcoming**. **New callback** creates one without waiting for a call.
+
+Five minutes before the time, the marker turns **yellow**; once the time has passed, it turns **red**, with “Overdue”. You can see it from every page, next to the keypad.
+
+**Team callbacks**: if your supervisor uses them, the green button reserves the callback for you and starts the call.
 
 For each callback: **Call**, postpone by one hour, mark as done or delete.
 **A callback closes by itself as soon as you have reached the person.**
@@ -173,8 +178,10 @@ For each callback: **Call**, postpone by one hour, mark as done or delete.
 The **Audio** page gathers the recordings of your extension's calls. They
 appear **a few minutes after the call ends** (“Processing” until then).
 
-Choose Today, Yesterday, Last 7 or **Last 30 days**, then **Listen** in the page or **Download** the file. You
+Choose Today, Yesterday, Last 7 days, Last 30 days or **Last 3 months**, then **Listen** in the page or **Download** the file. You
 only see the recordings of your own extension.
+
+The **Voicemail** tab, next to **Recordings**, holds the messages left on your voicemail, if your phone has one.
 
 Nothing to type: access opens with your line. If it fails, **Try again**;
 otherwise, contact APISNIX.
@@ -198,10 +205,10 @@ The list is then ranked from longest to shortest, with each call's date and its 
 - **Connected line**: your username, server and line status. A screenshot
   helps support identify your line.
 - **Audio**: microphone permission, microphone and headset selection,
-  sensitivity, **Test microphone**, noise reduction and sounds.
+  sensitivity, **Test the microphone**, noise reduction and sounds. **Record 10 s and hear myself** plays back what the other person hears; nothing is kept.
 - **Listening volume**: 100 % by default, up to **200 %**. Prefer a headset
   above 100 %.
-- **Appearance**: language, Light, Dark or System theme, density.
+- **Appearance**: language, Light, Dark or System theme, Automatic, Mobile or Computer layout.
 - **Calls**: system notifications.
 
 ![Ringtone choice](guide/en/19-sonneries.png "gauche 60mm")
@@ -217,12 +224,12 @@ The list is then ranked from longest to shortest, with each call's date and its 
   session. Outside a call, sign in again or contact your administrator.
 - **Retention**: if the subscription is not renewed or is cancelled, APISNIX does
   not guarantee data continuity. Reassigning the phone may permanently delete it.
-  Calls and recordings remain accessible for 30 days.
+  Calls and recordings remain accessible for 3 months.
 - **Account**: your username, the version, **Sign out**.
 
 ## 12. On a phone or a small window
 
-![Call log on mobile](guide/en/16-mobile-journal.png "gauche 56mm") ![Phone on mobile](guide/en/17-mobile-telephone.png)
+![Call log on mobile](guide/en/16-mobile-journal.png "gauche 42mm") ![Phone on mobile](guide/en/17-mobile-telephone.png)
 
 The menu moves to the bottom of the screen, with the green **Phone** button
 and **Audio** always visible.
@@ -236,6 +243,7 @@ button.
 | --- | --- |
 | “This line is open on another device” | **One account = one device at a time**: this phone is paused. **Take the line back here** gets it back. If it is not you, tell your administrator. |
 | “Connection lost”, “Call interrupted” or two falling notes | The network dropped. Wait a few seconds, check your network and call again: a call is **never** redialled automatically. |
+| “Your supervisor signed you out” | Your supervisor closed your line, at once or after your call. When you can resume, click **Sign in again**. |
 | Display stuck | Outside a call, open [manual sign-in](https://phone.apisnix-crm.com/?connexion=manuelle). Your saved data is kept. |
 | “The microphone is blocked” | Settings → Audio → **Microphone permission**, or the icon to the left of the address → Microphone → Allow. |
 | “No microphone found” | Plug the headset back in, then check Settings → Audio. |
