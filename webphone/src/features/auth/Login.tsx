@@ -3,6 +3,7 @@ import { phoneHint } from '../../embed/protocol';
 import { clearRecoveryMarker } from './recovery';
 import { ArrowRight, Eye, EyeOff, Headphones, Languages, Link2, ShieldCheck, Zap } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
+import { newYearToWish } from '../../app/noel';
 import { useApp, usePhone } from '../../app/AppContext';
 import { LANGUAGES, setLanguage, useI18n } from '../../i18n';
 import { primeAudio } from '../../telephony/audio';
@@ -25,6 +26,14 @@ export function LanguagePicker() {
       ))}
     </div>
   );
+}
+
+/** « Bonne année 2027 » in large beside the mark, on the same dates as the top bar (Franck, 28 December 2026). */
+function NewYearWish() {
+  const { t } = useI18n();
+  const year = newYearToWish(new Date());
+  if (year === null) return null;
+  return <p className="login-wish"><span>{t('calendar.newYear', { year: '' }).trim()}</span> <strong>{year}</strong><i aria-hidden="true">🎉</i></p>;
 }
 
 export function Login({ embedded = false }: { embedded?: boolean }) {
@@ -99,9 +108,12 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
     <main className="login">
       <section className="login-brand">
         <div className="login-glow" aria-hidden="true" />
-        {embedded
-          ? <img src="/apisnix-mark.png" alt="" width={120} height={120} />
-          : <a className="login-home" href={HOME_URL} title={t('login.home')}><img src="/apisnix-mark.png" alt={t('login.home')} width={120} height={120} /></a>}
+        <div className="login-feast">
+          {embedded
+            ? <img src="/apisnix-mark.png" alt="" width={120} height={120} />
+            : <a className="login-home" href={HOME_URL} title={t('login.home')}><img src="/apisnix-mark.png" alt={t('login.home')} width={120} height={120} /></a>}
+          {!embedded && <NewYearWish />}
+        </div>
         <h2>{t('login.brandLine1')}<br /><span className="swoosh">{t('login.brandLine2')}</span></h2>
         <ul>
           <li><Zap size={18} /> {t('login.point1')}</li>
@@ -112,9 +124,12 @@ export function Login({ embedded = false }: { embedded?: boolean }) {
       <section className="login-form">
         <form ref={form} onSubmit={event => { event.preventDefault(); void submit(); }}>
           <LanguagePicker />
-          {embedded
-            ? <img src="/apisnix-mark.png" alt="APISNIX" width={56} height={56} className="login-mark" />
-            : <a className="login-home login-mark" href={HOME_URL} title={t('login.home')}><img src="/apisnix-mark.png" alt={t('login.home')} width={56} height={56} /></a>}
+          <div className="login-feast">
+            {embedded
+              ? <img src="/apisnix-mark.png" alt="APISNIX" width={56} height={56} className="login-mark" />
+              : <a className="login-home login-mark" href={HOME_URL} title={t('login.home')}><img src="/apisnix-mark.png" alt={t('login.home')} width={56} height={56} /></a>}
+            {!embedded && <NewYearWish />}
+          </div>
           <p className="eyebrow">ApisnixPhone</p>
           <h1>{t('login.title')}</h1>
           <p className="lead">{t(embedded ? 'embed.loginLead' : 'login.lead')}</p>

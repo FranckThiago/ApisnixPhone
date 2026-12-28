@@ -10,9 +10,9 @@ describe('Christmas hat', () => {
     expect(noelSeason(new Date(2027, 6, 14))).toBe(false);
   });
 
-  it('wishes the right year from 30 December to 30 January', () => {
-    expect(newYearToWish(new Date(2026, 11, 29))).toBeNull();
-    expect(newYearToWish(new Date(2026, 11, 30))).toBe(2027);
+  it('wishes the right year from 28 December to 30 January', () => {
+    expect(newYearToWish(new Date(2026, 11, 27, 23, 59))).toBeNull();
+    expect(newYearToWish(new Date(2026, 11, 28))).toBe(2027);
     expect(newYearToWish(new Date(2027, 0, 1))).toBe(2027);
     expect(newYearToWish(new Date(2027, 0, 30, 23, 59))).toBe(2027);
     expect(newYearToWish(new Date(2027, 0, 31))).toBeNull();

@@ -9,10 +9,10 @@ export function noelSeason(date: Date): boolean {
   return day >= 1201 || day <= 110;
 }
 
-/** « Bonne année » takes the date's place from 30 December to 30 January: the year to wish, or null. */
+/** « Bonne année » takes the date's place from 28 December to 30 January: the year to wish, or null. */
 export function newYearToWish(date: Date): number | null {
   const day = (date.getMonth() + 1) * 100 + date.getDate();
-  return day >= 1230 ? date.getFullYear() + 1 : day <= 130 ? date.getFullYear() : null;
+  return day >= 1228 ? date.getFullYear() + 1 : day <= 130 ? date.getFullYear() : null;
 }
 
 export function startNoel() {

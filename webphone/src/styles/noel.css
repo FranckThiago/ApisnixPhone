@@ -9,3 +9,16 @@
 :root[data-apx-noel] .dock-mark { --noel: 38px; }
 :root[data-apx-noel] .login-brand .login-home { --noel: 120px; }
 :root[data-apx-noel] .login-home.login-mark { --noel: 64px; }
+
+/* « Bonne année 2027 » beside the mark of the sign-in page (Login.tsx, 28 December to 30 January). The brand panel carries it on a
+   wide screen; the form carries it only where its own small mark shows (narrow screens). Never in a customer's own CRM. */
+.login-feast { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+.login-wish { margin: 0; line-height: 1; text-align: left; }
+.login-wish span { display: block; font-size: clamp(30px, 3.3vw, 44px); font-weight: 800; letter-spacing: -.02em; white-space: nowrap; }
+.login-wish strong { display: inline-block; margin-top: 4px; font-size: clamp(58px, 6.4vw, 88px); font-weight: 900; letter-spacing: -.03em; font-variant-numeric: tabular-nums; }
+.login-wish :is(span, strong) { padding-right: .06em; color: transparent; background: linear-gradient(95deg, #047857, #0ea5e9 55%, #a21caf); -webkit-background-clip: text; background-clip: text; }
+:root[data-theme='dark'] .login-wish :is(span, strong) { background-image: linear-gradient(95deg, #6ee7b7, #7dd3fc 55%, #ffd21f); }
+.login-wish i { margin-left: 10px; font-size: 40px; font-style: normal; vertical-align: 10px; }
+.login-form .login-feast { display: none; flex-wrap: nowrap; gap: 16px; }
+:is(:root[data-layout='mobile'], .embed-body) .login-form .login-feast { display: flex; }
+.login-form .login-wish span { font-size: 24px; } .login-form .login-wish strong { font-size: 42px; margin-top: 2px; } .login-form .login-wish i { font-size: 28px; vertical-align: 5px; }

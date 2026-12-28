@@ -47,7 +47,7 @@ export function TopbarCalendar() {
   }, [open, editing]);
 
   const fullDate = dateFormat({ weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }).format(now);
-  // Franck, 21 December 2026: from 30 December the greeting replaces the date, which stays in the tooltip.
+  // Franck, 21 December 2026: from 28 December the greeting replaces the date, which stays in the tooltip.
   const year = newYearToWish(new Date(now)), wish = year === null ? null : `🎉 ${t('calendar.newYear', { year })}`;
   return (
     <div className="topbar-date" ref={root}>
