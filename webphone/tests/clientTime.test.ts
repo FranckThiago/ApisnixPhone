@@ -35,4 +35,8 @@ describe('time at the customer’s', () => {
     expect([7, 8, 19, 20].map(paris)).toEqual([true, false, false, true]);
     expect(clientTime('Mars/Base', winter)).toBeNull();
   });
+  it('trusts the server over the browser and over what is settled here', () => {
+    expect(clientTime('America/Vancouver', winter, -480)?.text).toBe('06:42');
+    expect(clientTime('Europe/Paris', winter, 0)?.text).toBe('14:42');
+  });
 });

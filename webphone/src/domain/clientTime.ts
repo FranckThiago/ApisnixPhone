@@ -36,12 +36,23 @@ export function clientTimeZone(dialTarget: string, direction?: 'inbound' | 'outb
   return '';
 }
 
-/** Clock at the customer's, and whether it is a bad moment to call: before 8:00 or from 20:00. */
-export function clientTime(zone: string, now: number): { text: string; unsocial: boolean } | null {
+/**
+ * Used only when the server did not answer: British Columbia, Alberta (with the Northwest Territories) and Manitoba (with
+ * north-western Ontario) stopped changing clocks in 2026, and a browser with older rules would be an hour off in winter.
+ */
+const SETTLED: Record<string, number> = { 'America/Vancouver': -420, 'America/Fort_Nelson': -420, 'America/Edmonton': -360, 'America/Winnipeg': -300 };
+
+/**
+ * Clock at the customer's, and whether it is a bad moment to call: before 8:00 or from 20:00.
+ * `minutes`: how far the zone is ahead of UTC, as the server said; the browser's own rules otherwise.
+ */
+export function clientTime(zone: string, now: number, minutes: number | undefined = SETTLED[zone]): { text: string; unsocial: boolean } | null {
   if (!zone) return null;
   try {
-    const hour = Number(new Intl.DateTimeFormat('en', { timeZone: zone, hour: 'numeric', hourCycle: 'h23' }).format(now));
-    return { text: new Intl.DateTimeFormat(locale(), { timeZone: zone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(now), unsocial: hour < 8 || hour >= 20 };
+    const at = minutes === undefined ? now : now + minutes * 60_000;
+    const timeZone = minutes === undefined ? zone : 'UTC';
+    const hour = Number(new Intl.DateTimeFormat('en', { timeZone, hour: 'numeric', hourCycle: 'h23' }).format(at));
+    return { text: new Intl.DateTimeFormat(locale(), { timeZone, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).format(at), unsocial: hour < 8 || hour >= 20 };
   } catch {
     return null; // zone unknown to this browser
   }

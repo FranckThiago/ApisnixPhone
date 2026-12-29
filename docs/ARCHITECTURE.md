@@ -288,10 +288,11 @@ reste utilisée, y compris pour les fichiers sans appel associé. Le champ atten
 le lecteur. Les indicatifs partagés peuvent correspondre à plusieurs pays.
 
 **Heure chez le client.** `src/domain/timezones.data.ts` est générée par `scripts/build-timezones.mjs` (libphonenumber de Google,
-Apache 2.0, complétée par la liste de l’administrateur nord-américain) : ne pas l’éditer, relancer le script. Colombie-Britannique,
-Alberta et Manitoba ne changent plus d’heure depuis 2026 : leur décalage y est fixe, pour un navigateur pas à jour. Une nouvelle
-règle dans un autre pays suit la mise à jour du navigateur. L’heure est celle de l’en-tête `Date` de la page (`HEAD /`), relue au
-plus toutes les 30 minutes : aucune tâche programmée, aucun service en plus.
+Apache 2.0, complétée par la liste de l’administrateur nord-américain) : ne pas l’éditer, relancer le script. Elle dit seulement
+quelle région répond à un préfixe. L’heure et le décalage de chaque région viennent de la Supervision (`GET /api/client-time`,
+`supervision/client_time.py` du dépôt de gestion), relus au plus toutes les 30 minutes : ses règles sont celles du paquet `tzdata`
+d’Ubuntu, installé seul par le canal de sécurité, sans tâche programmée. Secours, dans l’ordre : en-tête `Date` de la page et
+règles du navigateur (Colombie-Britannique, Alberta et Manitoba fixes, sans changement d’heure depuis 2026), puis l’ordinateur.
 
 `src/domain/callbacks.ts` porte les rappels planifiés.
 `src/storage/DataStore.ts` maintient le profil en mémoire et regroupe les écritures

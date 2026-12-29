@@ -4,7 +4,7 @@
 
 En service (release **`20261229-heure-client`**). `ClientTime` affiche l’heure du client à côté du drapeau, à la saisie et en appel
 (entrant ou sortant), en trois langues ; orange avant 8 h et à partir de 20 h, simple indication. Fuseau : `clientTimeZone`
-(`src/domain/clientTime.ts`) ; heure : celle du serveur (`src/app/serverClock.ts`), l’ordinateur seulement si le serveur ne répond pas.
+(`src/domain/clientTime.ts`) ; heure et décalage : ceux de notre serveur (`src/app/serverClock.ts`), le navigateur seulement si le serveur ne répond pas.
 Rien n’est affiché pour un numéro incomplet, interne, le 867 (quatre fuseaux) ou un préfixe à cheval non tranché. Limites : un
 mobile garde l’heure de sa région d’origine ; un indicatif à cheval sur deux fuseaux prend le plus courant. Pas vu sur un appel réel.
 

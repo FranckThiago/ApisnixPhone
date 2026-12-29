@@ -1,7 +1,7 @@
 import { Clock } from 'lucide-react';
 import { useEffect } from 'react';
 import { useNow } from '../app/clock';
-import { serverNow, syncServerClock } from '../app/serverClock';
+import { serverNow, serverZone, syncServerClock } from '../app/serverClock';
 import { clientTime, clientTimeZone } from '../domain/clientTime';
 import { useI18n } from '../i18n';
 
@@ -11,7 +11,7 @@ export function ClientTime({ number, direction }: { number: string; direction?: 
   const now = useNow();
   const zone = clientTimeZone(number, direction);
   useEffect(() => { if (zone) void syncServerClock(); }, [zone]);
-  const time = clientTime(zone, serverNow(now));
+  const time = clientTime(zone, serverNow(now), serverZone(zone));
   if (!time) return null;
   return <span className={'client-time' + (time.unsocial ? ' is-unsocial' : '')} title={t(time.unsocial ? 'number.clientTimeLate' : 'number.clientTimeHint')}>
     <Clock size={13} aria-hidden="true" />{t('number.clientTime', { time: time.text })}</span>;

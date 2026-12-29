@@ -7,14 +7,16 @@
  */
 import { readFileSync, writeFileSync } from 'node:fs';
 
-// British Columbia, Alberta and Manitoba (with north-western Ontario) stopped changing clocks in 2026 (tzdb 2026a, c, e).
-// A browser with older data would be an hour off in winter: their fixed offset is written instead of their zone.
-const FIXED = { 'America/Vancouver': 'Etc/GMT+7', 'America/Fort_Nelson': 'Etc/GMT+7', 'America/Edmonton': 'Etc/GMT+6', 'America/Winnipeg': 'Etc/GMT+5' };
+// Old names the source still uses; the server only knows the current ones.
+const RENAMED = {
+  'Africa/Asmera': 'Africa/Asmara', 'America/Buenos_Aires': 'America/Argentina/Buenos_Aires', 'America/Godthab': 'America/Nuuk', 'Asia/Calcutta': 'Asia/Kolkata',
+  'Asia/Katmandu': 'Asia/Kathmandu', 'Asia/Rangoon': 'Asia/Yangon', 'Atlantic/Faeroe': 'Atlantic/Faroe', 'Pacific/Ponape': 'Pacific/Pohnpei', 'Pacific/Truk': 'Pacific/Chuuk',
+};
 // Prefixes shared by several clocks: the one most people live on. Every other shared prefix shows no time at all.
 const MAIN = {
   1208: 'America/Boise', 212: 'Africa/Casablanca', 213: 'Africa/Algiers',
   1605: 'America/Chicago', 1701: 'America/Chicago', 1709: 'America/St_Johns', 1775: 'America/Los_Angeles', 1879: 'America/St_Johns',
-  1907: 'America/Anchorage', 1986: 'America/Boise', 262: 'Indian/Reunion', 299: 'America/Godthab', 34: 'Europe/Madrid', 351: 'Europe/Lisbon',
+  1907: 'America/Anchorage', 1986: 'America/Boise', 262: 'Indian/Reunion', 299: 'America/Nuuk', 34: 'Europe/Madrid', 351: 'Europe/Lisbon',
   44: 'Europe/London', 52: 'America/Mexico_City', 593: 'America/Guayaquil', 64: 'Pacific/Auckland', 689: 'Pacific/Tahiti',
 };
 // Yukon, Northwest Territories and Nunavut share 867 over four clocks.
@@ -48,7 +50,7 @@ for (const [prefix, zone] of Object.entries(MAIN)) if (!rows.some(row => row[0] 
 rows.sort((a, b) => a[0].length - b[0].length || a[0].localeCompare(b[0]));
 for (const [prefix, names] of rows) {
   if (prefix.startsWith('1867') && prefix !== '1867') continue;
-  const zones = names.map(name => FIXED[name] ?? name);
+  const zones = names.map(name => RENAMED[name] ?? name);
   const [above, inherited] = parent(prefix);
   if (MAIN[prefix]) mains.add(prefix);
   const zone = NONE.has(prefix) ? '' : MAIN[prefix] ?? (new Set(zones.map(clock)).size === 1 ? zones[0] : MAIN[above] ? inherited : '');
