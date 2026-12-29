@@ -1,8 +1,16 @@
 # Construction et validation
 
+## Usage des fonctions — 29 décembre 2026
+
+Release active **`20261229-usage`**, depuis **17:25 Douala** sur Hermes, sur demande de Franck (« okay publies »). Source : **`main` à
+`d3e0678`**. Même procédure, 464 tests, 271 fichiers vérifiés par manifeste, `main-CA7uwZ-i.js` servi identique au build (feuille
+inchangée). Archive SHA-256 `51ac394510e593f865b4b73b2de46e161c90d640ad507dece4d3e2ccb1d6aa2a`. Demande la Supervision
+`20261229-usage`. Retour (vers `20261229-heure-client`, refuse si une autre release est active) :
+`/root/apisnix-phone-backups/20261229-usage/rollback.sh`.
+
 ## Heure chez le client — 29 décembre 2026
 
-Release active **`20261229-heure-client`**, depuis **12:10 Douala** sur Hermes, sur demande de Franck (« Oui, publie tout »). Source :
+Release **`20261229-heure-client`** (remplacée le 29 décembre à 17:25), depuis **12:10 Douala** sur Hermes, sur demande de Franck (« Oui, publie tout »). Source :
 **`main` à `9b9169e`**. Même procédure, 462 tests, 271 fichiers vérifiés par manifeste, `main-BwBS-hXP.js` et `main-Du0qcbpR.css`
 servis identiques au build. Archive SHA-256 `3014893fb3376c03ee114c6ca5c3848cdb8418e88345abf63ab530a2cb410db2`. Demande la Supervision
 `20261229-heure-client` (`/api/client-time`), sinon secours du navigateur. Page de connexion vue en ligne, pas de vrai appel. Retour (vers

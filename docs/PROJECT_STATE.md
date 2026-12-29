@@ -1,8 +1,8 @@
 # État du projet
 
-## Usage des fonctions — 29 décembre 2026 (prêt, **pas encore publié**)
+## Usage des fonctions — 29 décembre 2026
 
-Sur la ligne réelle, le téléphone signale la première utilisation du jour de chaque fonction (`POST /api/phone-usage`, comme le
+En service (release **`20261229-usage`**, source `d3e0678`, avec la Supervision du même nom). Sur la ligne réelle, le téléphone signale la première utilisation du jour de chaque fonction (`POST /api/phone-usage`, comme le
 compteur d’attente) : carnet, contact enregistré, rappel, agenda, note d’appel, script, enregistrement ou message écouté, heure du
 client, nom « Peut-être », micro coupé, clavier en appel, recherche rapide, dernier numéro, test du micro. Seul le nom de la fonction
 part : ni numéro, ni nom, ni texte. La démonstration n’envoie rien. Pour une nouvelle fonction : ajouter son nom à `UsageFeature`
@@ -11,7 +11,7 @@ et à la lecture de Maud. **Publier la Supervision avant le téléphone**, sinon
 
 ## Heure chez le client — 29 décembre 2026
 
-En service (release **`20261229-heure-client`**, source `9b9169e`, avec la Supervision du même nom). `ClientTime` affiche l’heure du client à côté du drapeau, à la saisie et en appel
+En service depuis `20261229-heure-client` (source `9b9169e`, avec la Supervision du même nom). `ClientTime` affiche l’heure du client à côté du drapeau, à la saisie et en appel
 (entrant ou sortant), en trois langues ; orange avant 8 h et à partir de 20 h, simple indication. Fuseau : `clientTimeZone`
 (`src/domain/clientTime.ts`) ; heure et décalage : ceux de notre serveur (`src/app/serverClock.ts`), le navigateur seulement si le serveur ne répond pas.
 Rien n’est affiché pour un numéro incomplet, interne, le 867 (quatre fuseaux) ou un préfixe à cheval non tranché. Limites : un

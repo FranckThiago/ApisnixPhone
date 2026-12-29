@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Usage des fonctions du téléphone — 29 décembre 2026 (prêt, pas publié)
+## Usage des fonctions du téléphone — 29 décembre 2026 (publié à 17:25, release `20261229-usage`)
 
 Demande de Franck (« Oui, prépare-le ») : savoir si les agents se servent des fonctions, pour le bilan mensuel de Maud. Quinze
 fonctions signalées une fois par jour et par poste, par leur seul nom. 464 tests, typage, build ; gestes essayés en démonstration,
