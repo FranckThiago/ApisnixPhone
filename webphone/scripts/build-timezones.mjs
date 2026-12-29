@@ -14,6 +14,8 @@ const RENAMED = {
 };
 // Prefixes shared by several clocks: the one most people live on. Every other shared prefix shows no time at all.
 const MAIN = {
+  // Saskatchewan keeps its own clock (the source says Winnipeg); Chattanooga and eastern Tennessee are Eastern.
+  1474: 'America/Regina', 1423: 'America/New_York',
   1208: 'America/Boise', 212: 'Africa/Casablanca', 213: 'Africa/Algiers',
   1605: 'America/Chicago', 1701: 'America/Chicago', 1709: 'America/St_Johns', 1775: 'America/Los_Angeles', 1879: 'America/St_Johns',
   1907: 'America/Anchorage', 1986: 'America/Boise', 262: 'Indian/Reunion', 299: 'America/Nuuk', 34: 'Europe/Madrid', 351: 'Europe/Lisbon',
