@@ -2,7 +2,7 @@
 
 ## Heure chez le client — 29 décembre 2026
 
-Prêt, **pas encore publié** (release prévue **`20261229-heure-client`**, avec la Supervision du même nom). `ClientTime` affiche l’heure du client à côté du drapeau, à la saisie et en appel
+En service (release **`20261229-heure-client`**, source `9b9169e`, avec la Supervision du même nom). `ClientTime` affiche l’heure du client à côté du drapeau, à la saisie et en appel
 (entrant ou sortant), en trois langues ; orange avant 8 h et à partir de 20 h, simple indication. Fuseau : `clientTimeZone`
 (`src/domain/clientTime.ts`) ; heure et décalage : ceux de notre serveur (`src/app/serverClock.ts`), le navigateur seulement si le serveur ne répond pas.
 Rien n’est affiché pour un numéro incomplet, interne, le 867 (quatre fuseaux) ou un préfixe à cheval non tranché. Limites : un
