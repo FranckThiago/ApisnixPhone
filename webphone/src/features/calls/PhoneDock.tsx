@@ -8,6 +8,7 @@ import { Avatar } from '../../components/Avatar';
 import { AudioOutputMenu } from '../settings/AudioOutput';
 import { CallbackScheduler } from '../callbacks/CallbackScheduler';
 import { formatDue, groupCallbacks, callbackAlert } from '../../domain/callbacks';
+import { ClientTime } from '../../components/ClientTime';
 import { Flag } from '../../components/Flag';
 import { Kbd } from '../../components/Kbd';
 import { VolumeMark } from '../../components/VolumeMark';
@@ -107,7 +108,9 @@ function Dialer() {
           <span className="brand-mark dock-mark only-narrow" aria-hidden="true"><img src="/apisnix-mark.png" alt="" width={30} height={30} /></span>
           <h2>{t('dialer.title')}</h2><ConnectionPill /></header>
         <div className={'dial-field' + (dial && !input.valid ? ' invalid' : '')}>
-          <label htmlFor="dial-input">{t('dialer.field')}</label>
+          <div className="dial-label"><label htmlFor="dial-input">{t('dialer.field')}</label>
+            {/* On the label line: the customer's time takes its place below without pushing the keypad down. */}
+            {input.valid && <span className="dial-exact" title={t('dialer.exact')}>{input.dialTarget}</span>}</div>
           <div className="dial-row">
             <input id="dial-input" ref={field} value={dial} inputMode="tel" autoComplete="off" spellCheck={false}
               placeholder={t('dialer.placeholder')} aria-describedby="dial-hint"
@@ -125,7 +128,7 @@ function Dialer() {
               }}><Delete size={19} strokeWidth={2.2} /></button>}
           </div>
           <p id="dial-hint" className="dial-hint">
-            {input.valid ? <><Flag info={info} size={18} /><span>{known ? `${known.name} · ` : ''}{countryLabel(info)}</span><span className="dial-exact" title={t('dialer.exact')}>{input.dialTarget}</span></>
+            {input.valid ? <><Flag info={info} size={18} /><span>{known ? `${known.name} · ` : ''}{countryLabel(info)}</span><ClientTime number={input.dialTarget} /></>
               : dial && suggestions.length === 0 ? <span>{t('dialer.allowed')}</span>
               : null}
           </p>
@@ -300,7 +303,7 @@ function CallCard({ call }: { call: CallSnapshot }) {
         <Avatar name={name} size={84} ring />
         {maybe && <span className="chip-maybe" title={t('directory.hint')}>{t('directory.maybe')}</span>}
         <h2 className={maybe ? 'with-maybe' : undefined}>{name ?? info.display}</h2>
-        <p className="call-number"><Flag info={info} size={18} />{name ? info.display : countryLabel(info)}</p>
+        <p className="call-number"><Flag info={info} size={18} />{name ? info.display : countryLabel(info)}{call.phase !== 'ended' && <ClientTime number={call.dialTarget} direction={call.direction} />}</p>
         {maybe && (maybe.address || maybe.email) && (
           // One readable card instead of a run-on line (Franck, 19 December 2026): street, then postcode and city, then e-mail.
           <div className="call-maybe" aria-label={t('directory.card')}>

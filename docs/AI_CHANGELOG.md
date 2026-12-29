@@ -1,5 +1,13 @@
 # Journal des changements
 
+## Heure chez le client — 29 décembre 2026
+
+Demande de Franck (« Oui, ajoute »). À côté du drapeau, pendant la saisie et pendant l’appel : « 09:42 chez le client », calculé
+d’après le préfixe ; orange avant 8 h et à partir de 20 h, aucun appel n’est bloqué. Idée de Franck reprise : l’heure vient du
+serveur, pas de l’ordinateur. Table de préfixes générée (`scripts/build-timezones.mjs`), croisée le 29 décembre avec la liste
+officielle nord-américaine. Seize indicatifs canadiens en service, affichés jusque-là avec le drapeau américain (873, 807, 942…),
+ont maintenant le bon drapeau. Le numéro exactement composé passe sur la ligne du titre, pour que le clavier ne bouge pas.
+
 ## Guide V4, en trois langues — 28 décembre 2026 (pas publié sur le site)
 
 Guide utilisateur **V4** (constante `GUIDE_EDITION`) avec captures refaites en FR/EN/ES : date et calendrier en haut,

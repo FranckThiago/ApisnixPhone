@@ -71,11 +71,12 @@ export function countrySearchCodes(query: string, language: string): string[] {
     .map(country => getCountryCallingCode(country)))];
 }
 
-/** Canadian area codes supplied by APISNIX; any other +1 code is read as the United States unless the metadata knows better. */
+/** Canadian area codes supplied by APISNIX, completed with those in service at the North American administrator (nanpa.com, 29 December 2026); any other +1 code is read as the United States unless the metadata knows better. */
 const CANADIAN_AREA_CODES = new Set([
-  '204', '226', '236', '249', '250', '289', '306', '343', '365', '367', '368', '403', '416', '418', '431', '437', '438', '450',
-  '506', '514', '519', '548', '579', '581', '587', '600', '604', '613', '639', '647', '672', '705', '709', '778', '780', '782',
-  '819', '825', '879', '888', '902', '905',
+  '204', '226', '236', '249', '250', '257', '263', '289', '306', '343', '354', '365', '367', '368', '382', '403', '416', '418',
+  '428', '431', '437', '438', '450', '468', '474', '506', '514', '519', '548', '579', '581', '584', '587', '600', '604', '613',
+  '639', '647', '672', '683', '705', '709', '742', '753', '778', '780', '782', '807', '819', '825', '867', '873', '879', '888',
+  '902', '905', '942',
 ]);
 
 /** Country of the PBX's national dial plan: a number typed `06…` is a French national number here. */

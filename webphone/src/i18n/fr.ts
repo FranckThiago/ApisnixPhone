@@ -355,6 +355,9 @@ export const fr = {
   'dial.busy': 'Un appel est déjà en cours.',
   'number.internal': 'Numéro interne',
   'number.national': 'Numéro national',
+  'number.clientTime': '{time} chez le client',
+  'number.clientTimeHint': 'Heure estimée d’après le numéro',
+  'number.clientTimeLate': 'Heure estimée d’après le numéro : il est tôt ou tard chez le client',
   'number.unknownCountry': 'Pays non déterminé',
 
   // Phone

@@ -40,7 +40,7 @@ function renderDialer(dial: string, lastDial: string, connection = 'ready') {
     useRef: () => ({ current: null }), useMemo: (fn: () => unknown) => fn(), parseDialInput, describeNumber,
     findContact: () => undefined, searchContacts: () => [],
     ConnectionPill: 'connection', Keypad: 'keypad', DueCallbacks: 'callbacks', ListeningVolume: 'volume', Phone: 'phone', Kbd: 'kbd',
-    Flag: 'flag', Delete: 'delete', countryLabel: () => '',
+    Flag: 'flag', ClientTime: 'client-time', Delete: 'delete', countryLabel: () => '',
   }) as Node;
   const nodes: Node[] = [];
   function visit(value: unknown) {

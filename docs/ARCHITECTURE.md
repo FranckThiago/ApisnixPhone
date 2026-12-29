@@ -287,6 +287,12 @@ reste utilisée, y compris pour les fichiers sans appel associé. Le champ atten
 300 ms, remet la page à 1, ignore les réponses devenues obsolètes et conserve
 le lecteur. Les indicatifs partagés peuvent correspondre à plusieurs pays.
 
+**Heure chez le client.** `src/domain/timezones.data.ts` est générée par `scripts/build-timezones.mjs` (libphonenumber de Google,
+Apache 2.0, complétée par la liste de l’administrateur nord-américain) : ne pas l’éditer, relancer le script. Colombie-Britannique,
+Alberta et Manitoba ne changent plus d’heure depuis 2026 : leur décalage y est fixe, pour un navigateur pas à jour. Une nouvelle
+règle dans un autre pays suit la mise à jour du navigateur. L’heure est celle de l’en-tête `Date` de la page (`HEAD /`), relue au
+plus toutes les 30 minutes : aucune tâche programmée, aucun service en plus.
+
 `src/domain/callbacks.ts` porte les rappels planifiés.
 `src/storage/DataStore.ts` maintient le profil en mémoire et regroupe les écritures
 pendant 300 ms. En ligne réelle, `ServerPersistence` charge puis sauvegarde le

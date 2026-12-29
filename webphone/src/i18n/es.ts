@@ -357,6 +357,9 @@ export const es: Record<MessageKey, string> = {
   'dial.busy': 'Ya hay una llamada en curso.',
   'number.internal': 'Número interno',
   'number.national': 'Número nacional',
+  'number.clientTime': '{time} donde el cliente',
+  'number.clientTimeHint': 'Hora estimada según el número',
+  'number.clientTimeLate': 'Hora estimada según el número: es temprano o tarde para el cliente',
   'number.unknownCountry': 'País no determinado',
 
   // Phone

@@ -357,6 +357,9 @@ export const en: Record<MessageKey, string> = {
   'dial.busy': 'A call is already in progress.',
   'number.internal': 'Internal number',
   'number.national': 'National number',
+  'number.clientTime': '{time} for the customer',
+  'number.clientTimeHint': 'Time estimated from the number',
+  'number.clientTimeLate': 'Time estimated from the number: it is early or late for the customer',
   'number.unknownCountry': 'Country unknown',
 
   // Phone
