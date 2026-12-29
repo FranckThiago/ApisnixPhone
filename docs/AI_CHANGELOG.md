@@ -1,6 +1,6 @@
 # Journal des changements
 
-## Heure chez le client — 29 décembre 2026
+## Heure chez le client — 29 décembre 2026 (pas encore publié)
 
 Demande de Franck (« Oui, ajoute »). À côté du drapeau, pendant la saisie et pendant l’appel : « 09:42 chez le client », calculé
 d’après le préfixe ; orange avant 8 h et à partir de 20 h, aucun appel n’est bloqué. Idée de Franck reprise : l’heure et le
