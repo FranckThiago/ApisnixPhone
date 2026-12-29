@@ -21,6 +21,7 @@ import { findContact, searchContacts } from '../../storage/DataStore';
 import { useDirectoryEntry } from '../../directory/client';
 import { keypadTone } from '../../telephony/audio';
 import type { CallSnapshot, ConnectionState } from '../../telephony/types';
+import { noteFeature } from '../../telephony/usageCounter';
 
 const KEYS: Array<[string, string]> = [
   ['1', ''], ['2', 'ABC'], ['3', 'DEF'], ['4', 'GHI'], ['5', 'JKL'], ['6', 'MNO'],
@@ -92,7 +93,7 @@ function Dialer() {
   const redialLabel = recall ? t('dialer.redial', { number: recall }) : undefined;
   const callOrRecall = () => {
     if (!ready) return;
-    if (recall) { setDial(recall); field.current?.focus(); } else placeCall(dial);
+    if (recall) { noteFeature('bis'); setDial(recall); field.current?.focus(); } else placeCall(dial);
   };
 
   const press = (key: string) => {
@@ -273,6 +274,8 @@ function CallCard({ call }: { call: CallSnapshot }) {
   // The remote identity is untrusted: React renders it as text, never as markup.
   // APISNIX directory: only without a saved contact, and always flagged as a guess.
   const maybe = useDirectoryEntry(directory, call.dialTarget, !contact);
+  const guessed = Boolean(maybe);
+  useEffect(() => { if (guessed) noteFeature('annuaire'); }, [guessed]);
   const name = contact?.name ?? maybe?.name ?? call.remoteName;
   const live = call.phase === 'active' || call.phase === 'held';
   // « K » opens and closes the in-call keypad, like the hint on the button says.

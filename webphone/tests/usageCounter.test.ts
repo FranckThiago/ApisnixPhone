@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
-import { countUsage, httpUsageReporter, watchVolume, type UsageAction } from '../src/telephony/usageCounter';
+import { countUsage, httpUsageReporter, noteFeature, noteFeatures, oncePerDay, setFeatureSink, watchVolume, type UsageAction } from '../src/telephony/usageCounter';
 import type { PhoneController } from '../src/telephony/types';
+import { DataStore } from '../src/storage/DataStore';
 
 function fakePhone(phase: string, holdPending = false) {
   const calls: unknown[] = [];
@@ -77,5 +78,38 @@ describe('listening volume', () => {
       tell(900); vi.advanceTimersByTime(2000);
       expect(seen).toEqual([['volume', 100], ['volume', 150], ['volume', 200]]);
     } finally { vi.useRealTimers(); }
+  });
+});
+
+describe('functions of the phone', () => {
+  it('reports each function once a day, again the next day, and survives a failing reporter', () => {
+    const seen: UsageAction[] = [];
+    let at = new Date(2026, 11, 29, 10);
+    const note = oncePerDay(action => { seen.push(action); if (action === 'bis') throw new Error('down'); }, () => at);
+    note('carnet'); note('carnet'); note('bis'); note('bis');
+    expect(seen).toEqual(['carnet', 'bis']);
+    at = new Date(2026, 11, 30, 8);
+    note('carnet');
+    expect(seen).toEqual(['carnet', 'bis', 'carnet']);
+  });
+
+  it('notes the name of the function only, and passes every order on', () => {
+    const seen: unknown[][] = [];
+    setFeatureSink((...args) => { seen.push(args); });
+    try {
+      const calls: unknown[] = [];
+      const phone = { setMuted: (on: boolean) => { calls.push(on); }, sendDtmf: (key: string) => { calls.push(key); } } as unknown as PhoneController;
+      const store = new DataStore();
+      noteFeatures(phone, store);
+      phone.setMuted(true); phone.setMuted(false); phone.sendDtmf('5');
+      expect(calls).toEqual([true, false, '5']);
+      store.scheduleCallback({ number: '0600000000', dueAt: Date.now() + 1000 });
+      const contact = store.saveContact({ name: 'Test', numbers: [{ label: 'Mobile', value: '0600000000' }], favorite: false });
+      expect(contact.name).toBe('Test');
+      expect(store.getSnapshot().callbacks).toHaveLength(1);
+      store.updateCall('x', { tags: ['Vente'] }); store.updateCall('x', { note: '  ' }); store.updateCall('x', { note: 'Rappeler' });
+      noteFeature('script');
+      expect(seen).toEqual([['muet'], ['clavier'], ['rappel'], ['contact'], ['note_appel'], ['script']]);
+    } finally { setFeatureSink(() => {}); }
   });
 });

@@ -1,5 +1,5 @@
 import { markRemoteSignOut, watchSignOut } from '../connection/signOutOrder';
-import { countUsage, httpUsageReporter, watchVolume } from '../telephony/usageCounter';
+import { countUsage, httpUsageReporter, noteFeature, noteFeatures, oncePerDay, setFeatureSink, watchVolume } from '../telephony/usageCounter';
 import { isEmbeddedSession } from '../http/embeddedSession';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, useSyncExternalStore, type ReactNode } from 'react';
 import { parseDialInput } from '../domain/numbers';
@@ -96,6 +96,8 @@ const reportUsage = httpUsageReporter(apiBase);
 const phone: PhoneController = demoPhone ?? countUsage(new CallWaitingPhoneController(sipConfig!, browserSipEnvironment), reportUsage);
 const volumeUsed = demoPhone ? () => {} : watchVolume(reportUsage);
 const store = new DataStore(demoPhone ? (typeof indexedDB === 'undefined' ? undefined : indexedDbPersistence) : new ServerPersistence(apiBase));
+noteFeatures(phone, store);
+if (!demoPhone) setFeatureSink(oncePerDay(reportUsage));
 // Same origin by default (`/api` behind the site's reverse proxy); the demonstration never calls the network.
 // The voicemail of the signed-in phone, read by the same service as the recordings.
 const voicemail: VoicemailSource = demoPhone ? new DemoVoicemailSource(() => recordingsDemoTone()) : new HttpVoicemailSource(apiBase);
@@ -121,6 +123,8 @@ export function AppProvider({ children, embedded = false, recordCalls = true }: 
   const [dial, setDial] = useState('');
   const [lastDial, setLastDial] = useState('');
   const [paletteOpen, setPaletteOpen] = useState(false);
+  useEffect(() => { if (paletteOpen) noteFeature('recherche'); }, [paletteOpen]);
+  useEffect(() => { if (view === 'contacts') noteFeature('carnet'); else if (view === 'callbacks') noteFeature('agenda'); }, [view]);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [wrapUpRecordId, setWrapUpRecordId] = useState<string | null>(null);
   const [selectedContactId, setSelectedContactId] = useState<string | null>(null);

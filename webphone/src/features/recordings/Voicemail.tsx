@@ -1,5 +1,6 @@
 import { CheckCheck, Clock3, Download, Play, RefreshCw, Square, Trash2, Voicemail as VoicemailIcon } from 'lucide-react';
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react';
+import { noteFeature } from '../../telephony/usageCounter';
 import { useApp, useData } from '../../app/AppContext';
 import { Avatar } from '../../components/Avatar';
 import { Flag } from '../../components/Flag';
@@ -53,6 +54,7 @@ export function Voicemail({ tabs, onCount }: { tabs: ReactNode; onCount(unread: 
       const src = await voicemail.audioUrl(message.id);
       if (current !== generation.current) { if (src.startsWith('blob:')) URL.revokeObjectURL(src); return; }
       setPlaying({ id: message.id, src, label: `${label(message)} · ${formatDay(message.receivedAt)} ${formatTime(message.receivedAt)}` });
+      noteFeature('messagerie');
       // Listening is reading: the badge follows at once, the service remembers it.
       if (message.unread) void voicemail.markRead([message.id]).then(load).catch(() => undefined);
     } catch (raised) { if (current === generation.current) notify(raised instanceof Error ? raised.message : t('rec.fileError'), 'danger'); }

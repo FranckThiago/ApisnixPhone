@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useApp, usePhone } from '../../app/AppContext';
 import { useI18n } from '../../i18n';
+import { noteFeature } from '../../telephony/usageCounter';
 import { isMobileLayout, onLayoutChange } from '../../app/layout';
 
 
@@ -42,7 +43,7 @@ export function CallScriptCard() {
       {!expanded && <section className="dock-card call-script-card reduced" aria-label={t('script.title')}>
         <header><BookOpen size={19} aria-hidden="true" /><div><small>{t('script.title')}</small><b>{script.title}</b></div>
           <button type="button" className="ghost" title={t('script.expand')}
-            onClick={() => setExpanded(true)}><Maximize2 size={16} aria-hidden="true" /> {t('script.open')}</button></header>
+            onClick={() => { noteFeature('script'); setExpanded(true); }}><Maximize2 size={16} aria-hidden="true" /> {t('script.open')}</button></header>
       </section>}
     </>;
   }
@@ -50,7 +51,7 @@ export function CallScriptCard() {
   return <section className="dock-card call-script-card" aria-label={t('script.title')}>
     <header><BookOpen size={19} aria-hidden="true" /><div><small>{t('script.title')}</small><b>{script.title}</b></div>
       <button type="button" className="ghost" aria-expanded={expanded} aria-label={t(expanded ? 'script.collapse' : 'script.expand')}
-        onClick={() => setExpanded(value => !value)}>{expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}</button></header>
+        onClick={() => { if (!expanded) noteFeature('script'); setExpanded(value => !value); }}>{expanded ? <ChevronUp size={18} /> : <ChevronDown size={18} />}</button></header>
     <div className="call-script-text" hidden={!expanded}>{script.content}</div>
   </section>;
 }

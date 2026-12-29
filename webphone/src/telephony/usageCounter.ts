@@ -1,9 +1,13 @@
 import { sessionFetch } from '../http/embeddedSession';
 import { MAX_VOLUME } from '../domain/types';
+import type { DataStore } from '../storage/DataStore';
 import type { PhoneController } from './types';
 
 /** Gestures counted by the supervision service: a measure of use, nothing about the other party. */
-export type UsageAction = 'attente' | 'reprise' | 'transfert' | 'consultation' | 'transfert_accompagne' | 'conference' | 'volume';
+export type UsageAction = 'attente' | 'reprise' | 'transfert' | 'consultation' | 'transfert_accompagne' | 'conference' | 'volume' | UsageFeature;
+/** Functions of the phone counted once a day per phone: who uses them, not how many clicks. */
+export type UsageFeature = 'carnet' | 'contact' | 'rappel' | 'agenda' | 'note_appel' | 'script' | 'enregistrement' | 'messagerie'
+  | 'heure_client' | 'annuaire' | 'muet' | 'clavier' | 'recherche' | 'bis' | 'test_micro';
 export type UsageReporter = (action: UsageAction, value?: number) => void;
 
 /** Posts one gesture to the supervision service; a failure is silent, the call never depends on it. */
@@ -55,4 +59,37 @@ export function countUsage<T extends PhoneController>(phone: T, report: UsageRep
   phone.completeTransfer = after(phone.completeTransfer, 'transfert_accompagne');
   phone.startConference = after(phone.startConference, 'conference');
   return phone;
+}
+
+/**
+ * Lets each function through once a day: the first use is reported, the next ones cost nothing (no request).
+ * The service also keeps a single line a day, so reloading the page does not count twice.
+ */
+export function oncePerDay(report: UsageReporter, now: () => Date = () => new Date()): (feature: UsageFeature) => void {
+  let day = '';
+  const told = new Set<UsageFeature>();
+  return feature => {
+    const today = now().toDateString();
+    if (today !== day) { day = today; told.clear(); }
+    if (told.has(feature)) return;
+    told.add(feature);
+    try { report(feature); } catch { /* never the phone's problem */ }
+  };
+}
+
+let featureSink: (feature: UsageFeature) => void = () => {};
+/** Set once by the real line; the demonstration leaves it empty, so nothing is ever sent. */
+export function setFeatureSink(sink: (feature: UsageFeature) => void) { featureSink = sink; }
+/** Says a function of the phone was used: its name only, never a number, a name or a text. */
+export function noteFeature(feature: UsageFeature) { featureSink(feature); }
+
+/** Functions seen through the phone and the local data, wherever they are used on screen. */
+export function noteFeatures(phone: PhoneController, store: DataStore) {
+  const before = <A extends unknown[], R>(method: (...args: A) => R, owner: unknown, feature: UsageFeature, counts: (...args: A) => boolean = () => true) =>
+    (...args: A): R => { if (counts(...args)) noteFeature(feature); return method.apply(owner, args); };
+  phone.setMuted = before(phone.setMuted, phone, 'muet', muted => muted);
+  phone.sendDtmf = before(phone.sendDtmf, phone, 'clavier');
+  store.scheduleCallback = before(store.scheduleCallback, store, 'rappel');
+  store.saveContact = before(store.saveContact, store, 'contact');
+  store.updateCall = before(store.updateCall, store, 'note_appel', (_id, patch) => Boolean(patch.note?.trim()));
 }

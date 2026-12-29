@@ -1,5 +1,6 @@
 import { Headphones, Mic, Play, RotateCcw, Square } from 'lucide-react';
 import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { noteFeature } from '../../telephony/usageCounter';
 import { useApp, useData, usePhone } from '../../app/AppContext';
 import { AudioOutput } from './AudioOutput';
 import { useDevices } from './useDevices';
@@ -132,6 +133,7 @@ export function MicTest({ onAllowed }: { onAllowed(): void }) {
     }
     if (pipeline.current !== mic) return null;
     onAllowed();
+    noteFeature('test_micro');
     const meter = mic.createMeter();
     const tick = () => { if (meter) setLevel(meter()); frame.current = requestAnimationFrame(tick); };
     tick();

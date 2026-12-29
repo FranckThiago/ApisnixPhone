@@ -34,7 +34,7 @@ function calling() {
 type Node = ReactElement<{ className?: string; id?: string; disabled?: boolean; onClick?: () => void; onKeyDown?: (event: { key: string }) => void; children?: unknown }>;
 function renderDialer(dial: string, lastDial: string, connection = 'ready') {
   const calls: string[] = [], shown: string[] = [];
-  const tree = execute(dialerSource + '\nreturn Dialer();', {
+  const tree = execute(dialerSource + '\nreturn Dialer();', { noteFeature: () => {},
     React: { createElement, Fragment: 'fragment' }, useApp: () => ({ dial, lastDial, setDial: (value: string) => shown.push(value), placeCall: (raw: string) => calls.push(raw) }),
     usePhone: () => ({ connection }), useData: () => ({ contacts: [] }), useI18n: () => ({ t: (s: string) => s }),
     useRef: () => ({ current: null }), useMemo: (fn: () => unknown) => fn(), parseDialInput, describeNumber,

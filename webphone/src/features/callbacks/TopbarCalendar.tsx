@@ -1,3 +1,4 @@
+import { noteFeature } from '../../telephony/usageCounter';
 import { newYearToWish } from '../../app/noel';
 import { CalendarDays, ChevronLeft, ChevronRight, Clock3, Pencil, Plus, Trash2, X } from 'lucide-react';
 import { useEffect, useId, useRef, useState } from 'react';
@@ -67,6 +68,7 @@ function CalendarPanel({ id, now, editing, setEditing, onClose }: { id: string; 
   const { t } = useI18n();
   const { callbacks } = useData();
   const { setView, store } = useApp();
+  useEffect(() => { noteFeature('agenda'); }, []);
   const today = toLocalInput(now).slice(0, 10);
   const [selected, setSelected] = useState(today);
   const [month, setMonth] = useState(today.slice(0, 7));

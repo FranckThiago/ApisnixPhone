@@ -1,5 +1,14 @@
 # État du projet
 
+## Usage des fonctions — 29 décembre 2026 (prêt, **pas encore publié**)
+
+Sur la ligne réelle, le téléphone signale la première utilisation du jour de chaque fonction (`POST /api/phone-usage`, comme le
+compteur d’attente) : carnet, contact enregistré, rappel, agenda, note d’appel, script, enregistrement ou message écouté, heure du
+client, nom « Peut-être », micro coupé, clavier en appel, recherche rapide, dernier numéro, test du micro. Seul le nom de la fonction
+part : ni numéro, ni nom, ni texte. La démonstration n’envoie rien. Pour une nouvelle fonction : ajouter son nom à `UsageFeature`
+(`src/telephony/usageCounter.ts`), appeler `noteFeature`, et l’ajouter à `FEATURES` côté Supervision (`supervision/phone_usage.py`)
+et à la lecture de Maud. **Publier la Supervision avant le téléphone**, sinon ces signalements sont refusés, sans gêne pour l’appel.
+
 ## Heure chez le client — 29 décembre 2026
 
 En service (release **`20261229-heure-client`**, source `9b9169e`, avec la Supervision du même nom). `ClientTime` affiche l’heure du client à côté du drapeau, à la saisie et en appel

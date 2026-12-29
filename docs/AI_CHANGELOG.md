@@ -1,5 +1,11 @@
 # Journal des changements
 
+## Usage des fonctions du téléphone — 29 décembre 2026 (prêt, pas publié)
+
+Demande de Franck (« Oui, prépare-le ») : savoir si les agents se servent des fonctions, pour le bilan mensuel de Maud. Quinze
+fonctions signalées une fois par jour et par poste, par leur seul nom. 464 tests, typage, build ; gestes essayés en démonstration,
+sauf le test du micro.
+
 ## Heure chez le client — 29 décembre 2026 (publié à 12:10, release `20261229-heure-client`)
 
 Demande de Franck (« Oui, ajoute »). À côté du drapeau, pendant la saisie et pendant l’appel : « 09:42 chez le client », calculé

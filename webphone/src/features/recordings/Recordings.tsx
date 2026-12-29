@@ -1,5 +1,6 @@
 import { ArrowDownLeft, ArrowUpRight, AudioLines, Clock3, Download, Info, KeyRound, Play, RefreshCw, Search, Square, X, ArrowDownUp } from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
+import { noteFeature } from '../../telephony/usageCounter';
 import { useApp, useData, usePhone } from '../../app/AppContext';
 import { Avatar } from '../../components/Avatar';
 import { Flag } from '../../components/Flag';
@@ -180,6 +181,7 @@ export function Recordings({ tabs }: { tabs?: ReactNode } = {}) {
       const src = await recordings.audioUrl(fileId, false);
       if (current !== playGeneration.current) { if (src.startsWith('blob:')) URL.revokeObjectURL(src); return; }
       setPlaying({ id: fileId, src, label });
+      noteFeature('enregistrement');
     } catch { if (current === playGeneration.current) notify(t('rec.fileError'), 'danger'); }
   }, [playingId, recordings, notify, t]);
 
