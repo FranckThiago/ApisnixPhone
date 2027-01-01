@@ -63,8 +63,8 @@ again, or explains how to unblock it if the browser remembered the refusal.
 - **On the right**, the phone, its **volume** and your next callbacks. They stay there whatever the page: you can check
   your callbacks or recordings without leaving your call.
 - **At the top**, the search bar, the **date and time** and the line status. Click the date to open the calendar of your callbacks and **New callback**.
-- **When messages are available**, the **APISNIX announcements**: tips, invoices, news. The cross
-  hides an announcement you have read; an updated announcement comes back.
+- **When messages are available**, the **APISNIX announcements**: tips, invoices, news.
+  Each announcement shows only once, the first time you sign in; the cross closes it sooner.
 
 ## 3. Make a call
 
@@ -74,10 +74,11 @@ Type the number on the computer keyboard or on the keypad, then **Call** or
 the **Enter** key. You can also type a **name**: matching contacts are
 suggested.
 
-**A leading `+` is accepted**: `+33` becomes `0033`; for other country codes,
-only `+` is removed. The grey line shows the number actually dialled.
-The country stays visible. Your line’s routing prefixes are still required.
-To enter a `+`, hold **0**.
+> ☎️ To call a **French number**, there are three ways to write it:
+> - **0** then the number: 06 12 34 56 78
+> - **33** then the number without the 0: 33 6 12 34 56 78
+> - **0033** then the number without the 0: 0033 6 12 34 56 78
+> All three work, with or without a **+** in front (+33 6 12 34 56 78).
 
 **Volume**, under the keypad, sets the sound you hear, even during a call. Click the speaker to mute the sound, click again to restore it. Key tones are turned off in Settings → Audio, **Keypad sounds**.
 

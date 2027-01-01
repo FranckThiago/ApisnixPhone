@@ -94,6 +94,13 @@ export function hideAnnouncement(announcement: Announcement, storage: SeenStore 
   }
 }
 
+/** What this browser has not shown yet, remembered as shown at once: an announcement appears at the first connection only. */
+export function takeUnseen(list: Announcement[], storage: SeenStore | null): Announcement[] {
+  const fresh = list.filter(item => !isHidden(item, storage));
+  for (const item of fresh) hideAnnouncement(item, storage);
+  return fresh;
+}
+
 export interface AnnouncementsSource {
   /** The current list, or null when it could not be fetched: the previous list then stays on screen. */
   load(): Promise<Announcement[] | null>;

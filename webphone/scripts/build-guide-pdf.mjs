@@ -9,10 +9,11 @@ import { mkdtemp, readFile, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { miseEnPage } from './mise-en-page.mjs';
 
-const GUIDE_EDITION = 'V4';
+const GUIDE_EDITION = 'V5';
 /** Date de couverture de cette édition : à changer avec son numéro. */
-const GUIDE_DATE = new Date('2026-12-28');
+const GUIDE_DATE = new Date('2027-01-01');
 const DOCS = resolve(import.meta.dirname, '../../docs');
 const CHROME = process.env.CHROME ?? '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const PORT = 9338;
@@ -77,7 +78,17 @@ function toBlocks(source, lang) {
       blocks.push({ html: '<ul>' + items.map(item => `<li>${inline(item, lang)}</li>`).join('') + '</ul>' });
       continue;
     }
-    if (line.startsWith('>')) { blocks.push({ html: `<blockquote>${inline(gather(l => l.startsWith('>')).map(l => l.replace(/^> ?/, '')).join(' '), lang)}</blockquote>` }); continue; }
+    if (line.startsWith('>')) {
+      // « > ☎️ … » is a rule to remember, set in bold blue; « > - … » lines inside the box make a list.
+      const box = gather(l => l.startsWith('>')).map(l => l.replace(/^> ?/, ''));
+      const list = box.filter(l => l.startsWith('- '));
+      const first = box.findIndex(l => l.startsWith('- '));
+      const before = box.slice(0, list.length ? first : undefined).join(' ');
+      const after = list.length ? box.slice(first + list.length).join(' ') : '';
+      blocks.push({ html: `<blockquote${before.startsWith('☎️') ? ' class="key"' : ''}>${inline(before, lang)}`
+        + (list.length ? `<ul>${list.map(item => `<li>${inline(item.slice(2), lang)}</li>`).join('')}</ul>${inline(after, lang)}` : '') + '</blockquote>' });
+      continue;
+    }
     const paragraph = gather(l => l.trim() && !/^(#{1,3} |\||- |>)/.test(l)).join(' ');
     if (!paragraph.replace(IMAGE, '').trim()) { blocks.push({ images: [...paragraph.matchAll(IMAGE)].map(([, alt, src, title]) => ({ alt, src, title })) }); continue; }
     blocks.push({ html: `<p>${inline(paragraph, lang)}</p>` });
@@ -170,6 +181,7 @@ const pageHtml = ({ lang, settings, version, today, contents, intro, body }) => 
   td { padding: 2mm 2.5mm; border-bottom: .3mm solid #e4e8f2; vertical-align: top; } tr:nth-child(even) td { background: #f8f9fd; }
   td:first-child { width: 38%; }
   blockquote { margin: 3mm 0 5mm; padding: 3.5mm 5mm; border-radius: 3mm; background: #eef0ff; border-left: 1.2mm solid #1010ff; page-break-inside: avoid; }
+  blockquote.key { background: #e3e7ff; border: .5mm solid #1010ff; border-left-width: 2mm; color: #1010ff; font-weight: 600; } blockquote.key strong { color: #1010ff; font-weight: 800; } blockquote.key ul { margin: 1.5mm 0; } blockquote.key li { margin-bottom: .6mm; white-space: nowrap; }
 </style></head><body>
   <section class="cover"><div><img src="${logo}" alt="APISNIX"><h1>ApisnixPhone<br><span>${escape(settings.title)}</span></h1>
     <p>${inline(settings.tagline, lang)}</p>
@@ -212,12 +224,17 @@ try {
     socket.send(JSON.stringify({ id, method, params }));
   });
   await send('Page.enable');
+  let voids = null;
   const print = async (html, output, title) => {
     await writeFile(htmlPath, html);
     await send('Page.navigate', { url: pathToFileURL(htmlPath).href });
     await sleep(2500);
     const broken = await send('Runtime.evaluate', { expression: '[...document.images].filter(i => !i.complete || !i.naturalWidth).length', returnByValue: true });
     if (broken.result.value) throw new Error(`${broken.result.value} image(s) introuvable(s)`);
+    // Chooses where pages start and resizes captures a little, so no page is left half empty.
+    const layout = await send('Runtime.evaluate', { expression: miseEnPage(), returnByValue: true });
+    if (layout.exceptionDetails) throw new Error('Mise en page : ' + (layout.exceptionDetails.exception?.description ?? layout.exceptionDetails.text));
+    voids = layout.result.value;
     const { data } = await send('Page.printToPDF', {
       printBackground: true, preferCSSPageSize: true, displayHeaderFooter: true, headerTemplate: '<span></span>',
       footerTemplate: `<div style="width:100%;font:8pt -apple-system,Arial;color:#8f99b0;padding:0 16mm;display:flex;justify-content:space-between"><span>ApisnixPhone — ${escape(title)}</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
@@ -232,7 +249,7 @@ try {
     const pages = sectionPages(output, sections);
     await print(page(pages), output, settings.title);
     if (!pages) console.warn('pdftotext absent : sommaire sans numéros de page');
-    console.log('✓', output, Math.round((await readFile(output)).length / 1024) + ' Ko', pages ? `· sommaire p. ${pages.join(', ')}` : '');
+    console.log('✓', output, Math.round((await readFile(output)).length / 1024) + ' Ko', pages ? `· sommaire p. ${pages.join(', ')}` : '', voids ? `· vide par page : ${voids.map(p => p.vide + ' %').join(', ')}` : '· mise en page simple');
   }
 } finally {
   socket?.close();

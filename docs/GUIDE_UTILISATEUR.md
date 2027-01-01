@@ -76,7 +76,7 @@ le refus.
 - **À droite**, le téléphone, son **volume** et vos prochains rappels. Ils restent là quelle que soit la page : vous pouvez consulter vos rappels ou vos enregistrements sans quitter votre appel.
 - **En haut**, la recherche, la **date et l'heure** et l'état de la ligne. Un clic sur la date ouvre le calendrier de vos rappels et **Nouveau rappel**.
 - **Selon les messages en cours**, les **Annonces APISNIX** : astuces, factures, nouveautés.
-  La croix masque une annonce lue ; une annonce modifiée réapparaît.
+  Chaque annonce s'affiche une seule fois, à votre première connexion ; la croix la ferme avant.
 
 ## 3. Passer un appel
 
@@ -86,10 +86,11 @@ Tapez le numéro au clavier de l'ordinateur ou sur le pavé, puis **Appeler** ou
 la touche **Entrée**. Vous pouvez aussi taper un **nom** : les contacts
 correspondants sont proposés.
 
-**Le `+` est accepté** : `+33` devient `0033` ; pour les autres indicatifs,
-seul le `+` est retiré. La ligne grise montre le numéro réellement composé.
-Le pays reste affiché. Vos préfixes de ligne restent nécessaires. Pour saisir
-un `+`, maintenez **0**.
+> ☎️ Pour joindre un **numéro français**, trois façons d'écrire le numéro :
+> - **0** puis le numéro : 06 12 34 56 78
+> - **33** puis le numéro sans le 0 : 33 6 12 34 56 78
+> - **0033** puis le numéro sans le 0 : 0033 6 12 34 56 78
+> Les trois formes fonctionnent, avec ou sans le **+** devant (+33 6 12 34 56 78).
 
 **Volume**, sous le clavier, règle le son que vous entendez, même pendant l'appel. Un clic sur le haut-parleur coupe le son, un autre le rétablit. La tonalité des touches se coupe dans Réglages → Audio, **Sons du clavier**.
 

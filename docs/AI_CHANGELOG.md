@@ -1,5 +1,11 @@
 # Journal des changements
 
+## 1er janvier 2027 — Guide V5 sans grands vides ; annonces une seule fois (Claude, téléphone pas publié)
+
+Demandes de Franck. Guide : trois façons d'écrire un numéro français en encadré bleu, à la place du bloc sur le « + » ;
+`scripts/mise-en-page.mjs` (copie de celui des manuels du CRM) remplit les pages. Application : une annonce s'affiche à la
+première connexion seulement (`takeUnseen`), sauf alerte ou modification. 465 tests, typage.
+
 ## 1er janvier 2027 — Guide ApisnixPhone V4 : net dans l'Aperçu du Mac (Claude)
 
 Demande de Franck. Les ombres floues et les dégradés transparents s'affichaient en bandes grises sur Mac : couleurs pleines

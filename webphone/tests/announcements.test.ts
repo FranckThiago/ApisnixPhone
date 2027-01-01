@@ -1,7 +1,7 @@
 import { createElement } from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { announcementsUrlFromEnv, DemoAnnouncementsSource, hideAnnouncement, HttpAnnouncementsSource, isHidden, loadAnnouncements, MAX_ANNOUNCEMENTS, parseAnnouncements, SEEN_KEY_PREFIX, type Announcement, type SeenStore } from '../src/announcements/client';
+import { announcementsUrlFromEnv, DemoAnnouncementsSource, hideAnnouncement, HttpAnnouncementsSource, isHidden, loadAnnouncements, MAX_ANNOUNCEMENTS, parseAnnouncements, SEEN_KEY_PREFIX, takeUnseen, type Announcement, type SeenStore } from '../src/announcements/client';
 import { AnnouncementList } from '../src/features/announcements/Announcements';
 import { setLanguage } from '../src/i18n';
 
@@ -64,6 +64,15 @@ describe('announcements hiding', () => {
     expect(storage.map.get(SEEN_KEY_PREFIX + 'a1')).toBe('2026-10-13 11:43');
     expect(isHidden(tip, storage)).toBe(true);
     expect(isHidden({ ...tip, updatedAt: '2026-10-14 09:00' }, storage)).toBe(false);
+  });
+
+  it('shows each announcement at the first connection only, and alerts every time', () => {
+    const storage = memoryStore();
+    expect(takeUnseen([tip, alert], storage)).toEqual([tip, alert]);
+    expect(takeUnseen([tip, alert], storage)).toEqual([alert]);
+    const edited = { ...tip, updatedAt: '2027-01-01 16:25' };
+    expect(takeUnseen([edited, alert], storage)).toEqual([edited, alert]);
+    expect(takeUnseen([tip], null)).toEqual([tip]);
   });
 
   it('never hides an alert', () => {

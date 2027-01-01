@@ -69,8 +69,8 @@ recordó el rechazo.
 - **A la derecha**, el teléfono, su **volumen** y tus próximas devoluciones. Permanecen ahí sea cual sea la página: puedes
   consultar tus devoluciones o tus grabaciones sin dejar la llamada.
 - **Arriba**, la búsqueda, la **fecha y la hora** y el estado de la línea. Un clic en la fecha abre el calendario de tus devoluciones y **Nueva llamada**.
-- **Cuando hay mensajes**, los **Anuncios APISNIX**: consejos, facturas, novedades. La
-  cruz oculta un anuncio leído; un anuncio modificado vuelve a aparecer.
+- **Cuando hay mensajes**, los **Anuncios APISNIX**: consejos, facturas, novedades.
+  Cada anuncio aparece una sola vez, en tu primera conexión; la cruz lo cierra antes.
 
 ## 3. Hacer una llamada
 
@@ -80,10 +80,11 @@ Escribe el número con el teclado del ordenador o en el teclado numérico y
 pulsa **Llamar** o la tecla **Intro**. También puedes escribir un **nombre**:
 se proponen los contactos que coinciden.
 
-**Se acepta el `+`**: `+33` pasa a `0033`; en los demás indicativos solo
-se elimina el `+`. La línea gris muestra el número que se marcará.
-El país sigue visible. Los prefijos de tu línea siguen siendo necesarios.
-Para introducir un `+`, mantén pulsada la tecla **0**.
+> ☎️ Para llamar a un **número francés**, hay tres formas de escribirlo:
+> - **0** y el número: 06 12 34 56 78
+> - **33** y el número sin el 0: 33 6 12 34 56 78
+> - **0033** y el número sin el 0: 0033 6 12 34 56 78
+> Las tres funcionan, con o sin el **+** delante (+33 6 12 34 56 78).
 
 **Volumen**, bajo el teclado, ajusta el sonido que oyes, incluso durante la llamada. Un clic en el altavoz lo silencia, otro lo restablece. El tono de las teclas se quita en Ajustes → Audio, **Sonidos del teclado**.
 
