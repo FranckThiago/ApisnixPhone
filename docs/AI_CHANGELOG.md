@@ -1,6 +1,6 @@
 # Journal des changements
 
-## 1er janvier 2027 — Guide V5 sans grands vides ; annonces une seule fois (Claude, téléphone pas publié)
+## 1er janvier 2027 — Guide V5 sans grands vides ; annonces une seule fois (Claude, publié à 16:38)
 
 Demandes de Franck. Guide : trois façons d'écrire un numéro français en encadré bleu, à la place du bloc sur le « + » ;
 `scripts/mise-en-page.mjs` (copie de celui des manuels du CRM) remplit les pages. Application : une annonce s'affiche à la

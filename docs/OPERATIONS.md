@@ -1,8 +1,16 @@
 # Construction et validation
 
+## Annonces une seule fois — 1er janvier 2027
+
+Release active **`20270101-annonces`**, depuis **16:38 Douala** sur Hermes, sur demande de Franck (« Oui, publie »). Source : **`main` à
+`5b7ed7a`**. Même procédure, 465 tests, 271 fichiers vérifiés par manifeste, `main-ceFCA7QK.js` servi identique au build (feuille
+inchangée) ; la release précédente, reconstruite pour contrôle, est identique octet pour octet. Archive SHA-256
+`8b27ce67516a5c79a9052e84585bbad267f952b4940a5b339b054ced3fe10047`. Retour (vers `20261229-usage`, refuse si une autre release est
+active) : `/root/apisnix-phone-backups/20270101-annonces/rollback.sh`.
+
 ## Usage des fonctions — 29 décembre 2026
 
-Release active **`20261229-usage`**, depuis **17:25 Douala** sur Hermes, sur demande de Franck (« okay publies »). Source : **`main` à
+Release **`20261229-usage`** (remplacée le 1er janvier à 16:38), depuis **17:25 Douala** sur Hermes, sur demande de Franck (« okay publies »). Source : **`main` à
 `d3e0678`**. Même procédure, 464 tests, 271 fichiers vérifiés par manifeste, `main-CA7uwZ-i.js` servi identique au build (feuille
 inchangée). Archive SHA-256 `51ac394510e593f865b4b73b2de46e161c90d640ad507dece4d3e2ccb1d6aa2a`. Demande la Supervision
 `20261229-usage`. Retour (vers `20261229-heure-client`, refuse si une autre release est active) :

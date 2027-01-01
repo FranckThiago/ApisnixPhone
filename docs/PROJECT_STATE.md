@@ -2,7 +2,7 @@
 
 ## Usage des fonctions — 29 décembre 2026
 
-En service (release **`20261229-usage`**, source `d3e0678`, avec la Supervision du même nom). Sur la ligne réelle, le téléphone signale la première utilisation du jour de chaque fonction (`POST /api/phone-usage`, comme le
+En service (release **`20270101-annonces`**, source `5b7ed7a` : une annonce s'affiche une seule fois). Depuis `20261229-usage`, avec la Supervision du même nom : Sur la ligne réelle, le téléphone signale la première utilisation du jour de chaque fonction (`POST /api/phone-usage`, comme le
 compteur d’attente) : carnet, contact enregistré, rappel, agenda, note d’appel, script, enregistrement ou message écouté, heure du
 client, nom « Peut-être », micro coupé, clavier en appel, recherche rapide, dernier numéro, test du micro. Seul le nom de la fonction
 part : ni numéro, ni nom, ni texte. La démonstration n’envoie rien. Pour une nouvelle fonction : ajouter son nom à `UsageFeature`
