@@ -80,11 +80,11 @@ Escribe el número con el teclado del ordenador o en el teclado numérico y
 pulsa **Llamar** o la tecla **Intro**. También puedes escribir un **nombre**:
 se proponen los contactos que coinciden.
 
-> ☎️ Para llamar a un **número francés**, hay tres formas de escribirlo:
-> - **0** y el número: 06 12 34 56 78
-> - **33** y el número sin el 0: 33 6 12 34 56 78
-> - **0033** y el número sin el 0: 0033 6 12 34 56 78
-> Las tres funcionan, con o sin el **+** delante (+33 6 12 34 56 78).
+> ☎️ Cómo escribir el número:
+> - **Francia**, 0 y el número: 06 12 34 56 78
+> - **Francia**, 33 sin el 0: 33 6 12 34 56 78
+> - **Canadá**, 1 y el número: 1 514 734 7699
+> Con 33 o 1, se acepta el **+** delante (+33 6 12 34 56 78).
 
 **Volumen**, bajo el teclado, ajusta el sonido que oyes, incluso durante la llamada. Un clic en el altavoz lo silencia, otro lo restablece. El tono de las teclas se quita en Ajustes → Audio, **Sonidos del teclado**.
 

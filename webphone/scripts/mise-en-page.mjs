@@ -30,7 +30,8 @@ function repartir({ hauteur, largeur, min, max }) {
     poser(n, k); const h = bloc.getBoundingClientRect().height; return h - nus[n];
   }));
   captures.forEach((_, n) => poser(n, 1));
-  const titre = b => b.matches('h1,h2,h3');
+  // Ni un titre ni une phrase qui annonce une liste (« : ») ne finissent une page.
+  const titre = b => b.matches('h1,h2,h3') || (b.matches('p') && /:\s*$/.test(b.textContent));
   const N = blocs.length, meilleur = Array(N + 1).fill(null); meilleur[N] = { cout: 0 };
   for (let i = N - 1; i >= 0; i--) {
     for (let j = i + 1; j <= N; j++) {
@@ -41,7 +42,7 @@ function repartir({ hauteur, largeur, min, max }) {
         let h = base; for (let n = i; n < j; n++) { const g = gains[n][e] ?? Math.max(...gains[n].filter(x => x !== null)); h += g; }
         if (h > H) return;
         const vide = (H - h) / H, ecart = k - 1;
-        const cout = meilleur[j].cout + (j === N ? 0 : 12 * vide * vide) + ecart * ecart * (ecart < 0 ? 1.6 : 1) + 0.02;
+        const cout = meilleur[j].cout + (j === N ? 12 * Math.max(0, vide - 0.2) ** 2 : 12 * vide * vide) + ecart * ecart * (ecart < 0 ? 1.6 : 1) + 0.02;
         if (!meilleur[i] || cout < meilleur[i].cout) meilleur[i] = { cout, j, e, vide };
       });
     }

@@ -11,7 +11,7 @@ import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { miseEnPage } from './mise-en-page.mjs';
 
-const GUIDE_EDITION = 'V5';
+const GUIDE_EDITION = 'V6';
 /** Date de couverture de cette édition : à changer avec son numéro. */
 const GUIDE_DATE = new Date('2027-01-01');
 const DOCS = resolve(import.meta.dirname, '../../docs');

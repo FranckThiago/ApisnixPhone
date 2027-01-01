@@ -86,11 +86,11 @@ Tapez le numéro au clavier de l'ordinateur ou sur le pavé, puis **Appeler** ou
 la touche **Entrée**. Vous pouvez aussi taper un **nom** : les contacts
 correspondants sont proposés.
 
-> ☎️ Pour joindre un **numéro français**, trois façons d'écrire le numéro :
-> - **0** puis le numéro : 06 12 34 56 78
-> - **33** puis le numéro sans le 0 : 33 6 12 34 56 78
-> - **0033** puis le numéro sans le 0 : 0033 6 12 34 56 78
-> Les trois formes fonctionnent, avec ou sans le **+** devant (+33 6 12 34 56 78).
+> ☎️ Comment écrire le numéro :
+> - **France**, 0 puis le numéro : 06 12 34 56 78
+> - **France**, 33 sans le 0 : 33 6 12 34 56 78
+> - **Canada**, 1 puis le numéro : 1 514 734 7699
+> Avec 33 ou 1, le **+** devant est accepté (+33 6 12 34 56 78).
 
 **Volume**, sous le clavier, règle le son que vous entendez, même pendant l'appel. Un clic sur le haut-parleur coupe le son, un autre le rétablit. La tonalité des touches se coupe dans Réglages → Audio, **Sons du clavier**.
 

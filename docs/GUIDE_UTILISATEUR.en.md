@@ -74,11 +74,11 @@ Type the number on the computer keyboard or on the keypad, then **Call** or
 the **Enter** key. You can also type a **name**: matching contacts are
 suggested.
 
-> ☎️ To call a **French number**, there are three ways to write it:
-> - **0** then the number: 06 12 34 56 78
-> - **33** then the number without the 0: 33 6 12 34 56 78
-> - **0033** then the number without the 0: 0033 6 12 34 56 78
-> All three work, with or without a **+** in front (+33 6 12 34 56 78).
+> ☎️ How to write the number:
+> - **France**, 0 then the number: 06 12 34 56 78
+> - **France**, 33 without the 0: 33 6 12 34 56 78
+> - **Canada**, 1 then the number: 1 514 734 7699
+> With 33 or 1, a **+** in front is accepted (+33 6 12 34 56 78).
 
 **Volume**, under the keypad, sets the sound you hear, even during a call. Click the speaker to mute the sound, click again to restore it. Key tones are turned off in Settings → Audio, **Keypad sounds**.
 

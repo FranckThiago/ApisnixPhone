@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 1er janvier 2027 — Guide V6 : France et Canada (Claude)
+
+Demande de Franck. L'encadré bleu donne France (0, ou 33 sans le 0) et Canada (1 puis le numéro) ; la forme 0033 n'y figure
+plus, l'application l'accepte toujours. `mise-en-page.mjs` : une phrase qui annonce une liste ne finit plus une page. Trois langues.
+
 ## 1er janvier 2027 — Guide V5 sans grands vides ; annonces une seule fois (Claude, publié à 16:38)
 
 Demandes de Franck. Guide : trois façons d'écrire un numéro français en encadré bleu, à la place du bloc sur le « + » ;
