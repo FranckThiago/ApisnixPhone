@@ -1,5 +1,10 @@
 # Journal des changements
 
+## 1er janvier 2027 — Guide ApisnixPhone V4 : net dans l'Aperçu du Mac (Claude)
+
+Demande de Franck. Les ombres floues et les dégradés transparents s'affichaient en bandes grises sur Mac : couleurs pleines
+dans `build-guide-pdf.mjs`, vert de couverture un peu plus soutenu. Trois langues refaites, texte identique, mêmes dix pages.
+
 ## Usage des fonctions du téléphone — 29 décembre 2026 (publié à 17:25, release `20261229-usage`)
 
 Demande de Franck (« Oui, prépare-le ») : savoir si les agents se servent des fonctions, pour le bilan mensuel de Maud. Quinze
